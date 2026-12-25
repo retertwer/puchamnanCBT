@@ -969,6 +969,20 @@
             });
         }
 
+        window.filterLevels = function(query) {
+            const q = query.toLowerCase();
+            const cards = document.querySelectorAll("#levels-container .level-card");
+            cards.forEach(card => {
+                const title = card.querySelector(".level-title").textContent.toLowerCase();
+                const badge = card.querySelector(".level-badge").textContent.toLowerCase();
+                if (title.includes(q) || badge.includes(q)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        };
+
         const DEFAULT_KIIP_LESSONS = {
             "1": [
                 { title: "មេរៀនទី ១ ៖ សួស្ដី និងស្គាល់គ្នា (안녕하세요)", response: `<h3>កម្រិត ១ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ (Vocabulary):</b> 안녕하세요 (សួស្ដី), 감사합니다 (អរគុណ), 안녕히 가세요 (លាហើយ)</p><p><b>២. វេយ្យាករណ៍ (Grammar):</b> -입니다 (គឺជា / គឺហ្នឹង), -습니까? (សួរទម្រង់គួរសម)</p><p><b>៣. លំហាត់សំណួរ៖</b> តើពាក្យ "안녕하세요" មានន័យថាម៉េច? (ចម្លើយ៖ សួស្ដី)</p>` },
@@ -2113,6 +2127,10 @@
                         <div class="banner-icon">
                             <i class="fa-solid fa-camera"></i>
                         </div>
+                    </div>
+
+                    <div class="search-box-row" style="margin-bottom: 16px;">
+                        <input type="text" id="home-search-input" class="form-input" style="padding-left:14px;" placeholder="🔍 ស្វែងរកកម្រិតសិក្សា (ឧ. កម្រិត ១)..." oninput="filterLevels(this.value)">
                     </div>
 
                     <div class="section-header">
