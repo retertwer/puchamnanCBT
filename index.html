@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KIIP Premium - កម្រិតសិក្សា និងវិញ្ញាសាប្រឡង</title>
+    <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,31 +70,10 @@
             box-shadow: 0 10px 25px rgba(251, 133, 0, 0.35);
         }
 
-        .auth-card h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 6px;
-        }
-
-        .auth-card p {
-            font-size: 0.85rem;
-            color: #64748b;
-            margin-bottom: 24px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-            text-align: left;
-        }
-
-        .form-group label {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 6px;
-            display: block;
-        }
+        .auth-card h2 { font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .auth-card p { font-size: 0.85rem; color: #64748b; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; text-align: left; }
+        .form-group label { font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 6px; display: block; }
 
         .input-wrapper {
             position: relative;
@@ -142,33 +121,10 @@
             transition: all 0.2s ease;
         }
 
-        .btn-submit:active {
-            transform: scale(0.98);
-        }
-
-        .auth-toggle {
-            margin-top: 22px;
-            font-size: 0.88rem;
-            color: #64748b;
-        }
-
-        .auth-toggle a {
-            color: #fb8500;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .auth-error {
-            background-color: #fee2e2;
-            color: #dc2626;
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            margin-bottom: 16px;
-            display: none;
-            border: 1px solid #fca5a5;
-        }
+        .btn-submit:active { transform: scale(0.98); }
+        .auth-toggle { margin-top: 22px; font-size: 0.88rem; color: #64748b; }
+        .auth-toggle a { color: #fb8500; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .auth-error { background-color: #fee2e2; color: #dc2626; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 16px; display: none; border: 1px solid #fca5a5; }
 
         /* --- MAIN APP SCREEN --- */
         #app-screen {
@@ -190,11 +146,7 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .user-info { display: flex; align-items: center; gap: 12px; }
 
         .avatar {
             width: 44px;
@@ -210,21 +162,10 @@
             box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
         }
 
-        .greeting h2 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
+        .greeting h2 { font-size: 1rem; font-weight: 700; color: #0f172a; }
+        .greeting p { font-size: 0.8rem; color: #64748b; }
 
-        .greeting p {
-            font-size: 0.8rem;
-            color: #64748b;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
+        .header-actions { display: flex; gap: 10px; }
 
         .icon-btn {
             width: 38px;
@@ -239,6 +180,16 @@
             cursor: pointer;
             position: relative;
             font-size: 1rem;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
         }
 
         .main-content {
@@ -258,6 +209,7 @@
             align-items: center;
             margin-bottom: 24px;
             box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+            cursor: pointer;
         }
 
         .banner-text span {
@@ -270,21 +222,9 @@
             margin-bottom: 8px;
         }
 
-        .banner-text h3 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .banner-text p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-        }
-
-        .banner-icon {
-            font-size: 3.5rem;
-            opacity: 0.85;
-        }
+        .banner-text h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+        .banner-text p { font-size: 0.85rem; opacity: 0.9; }
+        .banner-icon { font-size: 3.5rem; opacity: 0.85; }
 
         .section-header {
             display: flex;
@@ -311,7 +251,7 @@
             display: inline-block;
         }
 
-        /* --- FEATURE 1: STUDY LEVELS GRID --- */
+        /* --- STUDY LEVELS GRID --- */
         .levels-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -338,243 +278,95 @@
             border-color: #3b82f6;
         }
 
-        .level-header {
+        .level-header { display: flex; align-items: center; justify-content: space-between; }
+        .level-icon-box { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+        .level-badge { font-size: 0.75rem; font-weight: 600; color: #64748b; background: #f8fafc; padding: 4px 8px; border-radius: 8px; }
+        .level-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; }
+        .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
+        .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
+
+        /* --- E-BOOKS HORIZONTAL SCROLL --- */
+        .books-scroll {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+            scrollbar-width: none;
         }
+        .books-scroll::-webkit-scrollbar { display: none; }
 
-        .level-icon-box {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .level-badge {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #64748b;
-            background: #f8fafc;
-            padding: 4px 8px;
-            border-radius: 8px;
-        }
-
-        .level-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-
-        .level-status {
-            font-size: 0.75rem;
-            color: #10b981;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 600;
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background-color: #10b981;
-            border-radius: 50%;
-        }
-
-        /* --- FEATURE 1: LESSON LIST VIEW --- */
-        .page-header-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .back-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
+        .book-card {
+            min-width: 140px;
+            max-width: 140px;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            flex-shrink: 0;
             cursor: pointer;
-            font-size: 1.1rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
         }
+        .book-card:hover { transform: translateY(-3px); }
 
-        .lesson-list {
+        .book-cover {
+            height: 120px;
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-radius: 10px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .lesson-card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid #f1f5f9;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.2s;
-        }
-
-        .lesson-card:hover, .lesson-card:active {
-            border-color: #3b82f6;
-            background: #f0f7ff;
-            transform: translateX(3px);
-        }
-
-        .lesson-card-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .lesson-num-badge {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: #e0f2fe;
-            color: #0369a1;
-            display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 0.95rem;
+            padding: 8px;
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
         }
 
-        .lesson-card-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #0f172a;
-        }
+        .book-tag { position: absolute; top: 6px; left: 6px; background: #e6f7ff; color: #1890ff; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+        .book-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; line-height: 1.3; }
 
-        /* --- FEATURE 1: QUIZ VIEW --- */
-        .quiz-view-box {
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
+        /* --- LESSON LIST VIEW --- */
+        .page-header-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .back-btn { width: 38px; height: 38px; border-radius: 12px; background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
 
-        iframe {
-            width: 100%;
-            height: 75vh;
-            border: none;
-            display: block;
-        }
+        .lesson-list { display: flex; flex-direction: column; gap: 12px; }
+        .lesson-card { background: #ffffff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; }
+        .lesson-card:hover, .lesson-card:active { border-color: #3b82f6; background: #f0f7ff; transform: translateX(3px); }
+        .lesson-card-info { display: flex; align-items: center; gap: 12px; }
+        .lesson-num-badge { width: 36px; height: 36px; border-radius: 10px; background: #e0f2fe; color: #0369a1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
+        .lesson-card-title { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
 
-        .related-card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            margin-top: 15px;
-        }
+        /* --- QUIZ VIEW --- */
+        .quiz-view-box { background: #ffffff; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 20px; }
+        iframe { width: 100%; height: 75vh; border: none; display: block; }
+        .related-card { background: #ffffff; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-top: 15px; }
+        .related-card h4 { font-size: 1rem; color: #1565c0; margin-bottom: 12px; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .related-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; font-weight: 600; color: #334155; cursor: pointer; text-align: left; transition: all 0.2s; }
+        .related-btn.active, .related-btn:hover { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
 
-        .related-card h4 {
-            font-size: 1rem;
-            color: #1565c0;
-            margin-bottom: 12px;
-        }
-
-        .related-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 10px;
-        }
-
-        .related-btn {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s;
-        }
-
-        .related-btn.active, .related-btn:hover {
-            background: #3b82f6;
-            color: #ffffff;
-            border-color: #3b82f6;
-        }
+        /* --- AI CHAT VIEW --- */
+        .chat-container { background: #ffffff; border-radius: 16px; padding: 16px; height: 70vh; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 5px; }
+        .chat-bubble { max-width: 80%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.4; }
+        .chat-bubble.ai { background: #f1f5f9; color: #0f172a; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-bubble.user { background: #3b82f6; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-input-bar { display: flex; gap: 10px; margin-top: 12px; }
+        .chat-input { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #cbd5e1; outline: none; font-size: 0.95rem; }
+        .btn-send { background: #3b82f6; color: white; border: none; border-radius: 12px; padding: 0 18px; font-size: 1.1rem; cursor: pointer; }
 
         /* --- BOTTOM NAV --- */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #ffffff;
-            height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
-            z-index: 200;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            color: #94a3b8;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 20%;
-        }
-
-        .nav-item i {
-            font-size: 1.25rem;
-        }
-
-        .nav-item.active {
-            color: #4f46e5;
-        }
-
-        .page-view {
-            display: none;
-        }
-        .page-view.active {
-            display: block;
-        }
-
-        .loading-spinner {
-            text-align: center;
-            padding: 30px;
-            color: #64748b;
-        }
-
-        .btn-logout {
-            width: 100%;
-            padding: 14px;
-            background-color: #fee2e2;
-            color: #dc2626;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; height: 68px; display: flex; align-items: center; justify-content: space-around; box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05); z-index: 200; max-width: 600px; margin: 0 auto; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #94a3b8; font-size: 0.72rem; font-weight: 600; cursor: pointer; width: 20%; }
+        .nav-item i { font-size: 1.25rem; }
+        .nav-item.active { color: #4f46e5; }
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+        .loading-spinner { text-align: center; padding: 30px; color: #64748b; }
+        .btn-logout { width: 100%; padding: 14px; background-color: #fee2e2; color: #dc2626; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 20px; }
     </style>
 
     <!-- Firebase SDK v10 (Auth & Firestore) -->
@@ -589,7 +381,7 @@
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, setDoc, getDoc, query, where, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Firebase Credentials របស់ Project myapplicationquiz2
+        // Firebase Credentials
         const firebaseConfig = {
             apiKey: "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk",
             authDomain: "myapplicationquiz2.firebaseapp.com",
@@ -622,7 +414,7 @@
             return `${safeId}@kiip.app`;
         }
 
-        // 1. តាមដាន Auth State (ទាល់តែបាន Login ដោយ Student ID & Password ពិតប្រាកដ)
+        // 1. តាមដាន Auth State
         onAuthStateChanged(auth, async (user) => {
             const authScreen = document.getElementById("auth-screen");
             const appScreen = document.getElementById("app-screen");
@@ -632,7 +424,8 @@
                 appScreen.style.display = "block";
 
                 updateUserUI(user);
-                loadStudyLevels(); // ដំណើការ មុខងារទី ១ (Study Levels 1 to 5)
+                loadStudyLevels();
+                loadPdfBooks();
             } else {
                 authScreen.style.display = "flex";
                 appScreen.style.display = "none";
@@ -738,11 +531,8 @@
             }
         }
 
-        /* =========================================================
-           FEATURE #1: 📚 ប្រព័ន្ធកម្រិតសិក្សា (STUDY LEVELS 1 TO 5)
-           ========================================================= */
+        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES --- */
 
-        // 1.1 ទាញយកកម្រិតសិក្សា 1 ដល់ 5 ពី Firebase Firestore
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
             container.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកកម្រិតសិក្សា...</div>`;
@@ -756,21 +546,18 @@
                         const data = docSnap.data();
                         cachedLevels.push({
                             docId: docSnap.id,
-                            ref: docSnap.ref,
                             levelNumber: data.levelNumber || data.id || "1",
                             levelTitle: data.levelName || `កម្រិត ${data.levelNumber || data.id || '1'}`,
                             color: data.color || "#4CAF50"
                         });
                     });
 
-                    // តម្រៀបតាម Level Number
                     cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
 
                     container.innerHTML = "";
                     cachedLevels.forEach(lvl => {
                         const card = document.createElement("div");
                         card.className = "level-card";
-                        // ចុចលើ Card ដើម្បីបើកមេរៀន នៃកម្រិតនោះផ្ទាល់ ឥតមាន alert() ឡើយ
                         card.onclick = () => openLevelLessons(lvl);
                         card.innerHTML = `
                             <div class="level-header">
@@ -785,15 +572,14 @@
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = `<p style="color:#64748b;">គ្មានកម្រិតសិក្សាឡើយ</p>`;
+                    container.innerHTML = `<p style="color:#64748b; grid-column:span 2; text-align:center;">គ្មានកម្រិតសិក្សាឡើយ</p>`;
                 }
             } catch (e) {
                 console.error("Error loading study levels:", e);
-                container.innerHTML = `<p style="color:red;">បរាជ័យក្នុងការទាញយកកម្រិតសិក្សា: ${e.message}</p>`;
+                container.innerHTML = `<p style="color:red; grid-column:span 2;">បរាជ័យក្នុងការទាញយកកម្រិតសិក្សា: ${e.message}</p>`;
             }
         }
 
-        // 1.2 បើកបញ្ជីមេរៀន នៃកម្រិតសិក្សាដែលបានជ្រើសរើស (កែប្រែឱ្យសុីជម្រៅ និងរហ័សបំផុត)
         async function openLevelLessons(lvl) {
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
@@ -803,23 +589,21 @@
             try {
                 let lessonsDocs = [];
 
-                // វិធីទី ១៖ ទាញយក Subcollection "lessons" ដោយផ្ទាល់
-                if (lvl.ref) {
-                    try {
-                        const subSnap = await getDocs(collection(lvl.ref, "lessons"));
-                        lessonsDocs = subSnap.docs;
-                    } catch (e) { console.warn(e); }
-                }
+                // 1. Direct path study_levels/{docId}/lessons
+                try {
+                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId, "lessons"));
+                    lessonsDocs = subSnap.docs;
+                } catch (e) { console.warn(e); }
 
-                // វិធីទី ២ (Fallback)៖ ទាញយកតាម collectionGroup("lessons") ប្រសិនបើវិធីទី ១ ទទេ
+                // 2. Fallback collectionGroup
                 if (lessonsDocs.length === 0) {
                     try {
                         const groupSnap = await getDocs(collectionGroup(db, "lessons"));
-                        const levelNumStr = lvl.levelNumber.toString();
+                        const numStr = lvl.levelNumber.toString();
                         lessonsDocs = groupSnap.docs.filter(d => {
                             const levelVal = d.data().level?.toString() || "";
                             const path = d.ref.path;
-                            return levelVal === levelNumStr || path.includes(`study_levels/${lvl.docId}/`) || path.includes(`study_levels/${levelNumStr}/`);
+                            return levelVal === numStr || path.includes(`study_levels/${lvl.docId}/`) || path.includes(`study_levels/${numStr}/`);
                         });
                     } catch (e) { console.warn(e); }
                 }
@@ -845,15 +629,14 @@
                         index++;
                     });
                 } else {
-                    listContainer.innerHTML = `<p style="color:#64748b; padding:20px; text-align:center;">គ្មានមេរៀនក្នុង ${lvl.levelTitle} ឡើយ</p>`;
+                    listContainer.innerHTML = `<p style="color:#64748b; padding:25px; text-align:center;">គ្មានមេរៀនក្នុង ${lvl.levelTitle} ឡើយ</p>`;
                 }
             } catch (err) {
                 console.error("Error loading lessons:", err);
-                listContainer.innerHTML = `<p style="color:red; padding:20px; text-align:center;">បរាជ័យក្នុងការទាញយកមេរៀន: ${err.message}</p>`;
+                listContainer.innerHTML = `<p style="color:red; padding:25px; text-align:center;">បរាជ័យក្នុងការទាញយកមេរៀន: ${err.message}</p>`;
             }
         }
 
-        // 1.3 បើកធ្វើវិញ្ញាសាប្រឡង / ធ្វើលំហាត់ (Quiz & Response Reader)
         async function openQuizPractice(lessonDocSnap, lessonTitle) {
             switchSubView('view-quiz');
             document.getElementById("quiz-title-display").textContent = lessonTitle;
@@ -864,14 +647,12 @@
 
             const lessonData = lessonDocSnap.data();
 
-            // ១. បង្ហាញ HTML Quiz ពី field "response"
             if (lessonData.response) {
                 renderHtmlToIframe(iframe, lessonData.response);
             } else if (lessonData.url) {
                 iframe.src = lessonData.url;
             }
 
-            // ២. ទាញយក Subcollection "related_quizzes" ប្រសិនបើមាន
             try {
                 const relatedRef = collection(lessonDocSnap.ref, "related_quizzes");
                 const relatedSnap = await getDocs(relatedRef);
@@ -880,7 +661,6 @@
                     relatedSection.style.display = "block";
                     relatedGrid.innerHTML = "";
 
-                    // ប៊ូតុងដើម (Main Quiz)
                     const mainBtn = document.createElement("button");
                     mainBtn.className = "related-btn active";
                     mainBtn.textContent = "📘 " + lessonTitle;
@@ -890,7 +670,6 @@
                     };
                     relatedGrid.appendChild(mainBtn);
 
-                    // ប៊ូតុងសំណួររង (Related Quizzes)
                     relatedSnap.forEach((rDoc, i) => {
                         const rData = rDoc.data();
                         const btn = document.createElement("button");
@@ -912,6 +691,36 @@
             }
         }
 
+        /* --- FEATURE 3: 📖 E-BOOKS LOADER --- */
+        async function loadPdfBooks() {
+            const container = document.getElementById("books-container");
+            try {
+                const snap = await getDocs(collection(db, "pdf_books"));
+                if (!snap.empty) {
+                    container.innerHTML = "";
+                    snap.forEach(docSnap => {
+                        const data = docSnap.data();
+                        const title = data.title || "KIIP Book";
+
+                        const card = document.createElement("div");
+                        card.className = "book-card";
+                        card.onclick = () => {
+                            const openUrl = data.url || data.downloadUrl;
+                            if (openUrl) window.open(openUrl, '_blank');
+                        };
+                        card.innerHTML = `
+                            <div class="book-cover">
+                                <span class="book-tag">E-BOOK</span>
+                                <i class="fa-solid fa-book" style="font-size:2.2rem; color:#e67e22; margin-top:8px;"></i>
+                            </div>
+                            <div class="book-title">${title}</div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            } catch (e) { console.warn("Books error:", e); }
+        }
+
         function renderHtmlToIframe(iframe, htmlString) {
             const doc = iframe.contentWindow.document;
             doc.open();
@@ -924,7 +733,6 @@
             activeBtn.classList.add("active");
         }
 
-        // Navigation Subviews inside Feature 1
         window.switchSubView = function(viewId) {
             document.getElementById("subview-home").style.display = (viewId === 'subview-home') ? 'block' : 'none';
             document.getElementById("view-lessons").style.display = (viewId === 'view-lessons') ? 'block' : 'none';
@@ -988,12 +796,12 @@
 
         <main class="main-content">
 
-            <!-- TAB 1: HOME PAGE (FEATURE 1: STUDY LEVELS & QUIZZES) -->
+            <!-- TAB 1: HOME PAGE -->
             <div id="tab-home" class="page-view active">
                 
-                <!-- VIEW 1.1: HOME SCREEN (LEVELS LIST 1 TO 5) -->
+                <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
-                    <div class="banner-card">
+                    <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
                         <div class="banner-text">
                             <span>AR SCANNER</span>
                             <h3>AR SCANNER</h3>
@@ -1008,13 +816,19 @@
                         <h3>📚 កម្រិតសិក្សាទាំងអស់ (Study Levels 1-5)</h3>
                     </div>
                     
-                    <!-- កន្លែងបង្ហាញ Level Cards 1 ដល់ 5 -->
                     <div id="levels-container" class="levels-grid">
+                        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយក...</div>
+                    </div>
+
+                    <div class="section-header">
+                        <h3>📖 សៀវភៅសិក្សា (KIIP Study Books)</h3>
+                    </div>
+                    <div id="books-container" class="books-scroll">
                         <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយក...</div>
                     </div>
                 </div>
 
-                <!-- VIEW 1.2: LESSON LIST SCREEN (បញ្ជីមេរៀន នៃកម្រិតនីមួយៗ) -->
+                <!-- VIEW 1.2: LESSON LIST SCREEN -->
                 <div id="view-lessons" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1023,7 +837,7 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN (ធ្វើវិញ្ញាសាប្រឡង interactive) -->
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN -->
                 <div id="view-quiz" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1042,14 +856,30 @@
 
             <!-- TAB 2: AI TEACHER -->
             <div id="tab-ai" class="page-view">
-                <h2>🤖 គ្រូ AI (AI Teacher)</h2>
-                <p style="margin-top:10px; color:#64748b;">ជំនួយការឆ្លាតវៃសម្រាប់រៀនភាសាកូរ៉េ 24/7</p>
+                <h2 style="margin-bottom:12px;">🤖 គ្រូ AI (AI Teacher 24/7)</h2>
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="chat-bubble ai">
+                            សួស្ដី! ខ្ញុំជាគ្រូ AI សម្រាប់ជួយបកប្រែ ពន្យល់វេយ្យាករណ៍ និងបង្កើតសំណួរប្រឡង KIIP។ តើអ្នកចង់សួរអ្វីដែរ?
+                        </div>
+                    </div>
+                    <div class="chat-input-bar">
+                        <input type="text" id="ai-input" class="chat-input" placeholder="សួរគ្រូ AI ទីនេះ...">
+                        <button class="btn-send" onclick="sendAiMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
             </div>
 
             <!-- TAB 3: SCAN -->
             <div id="tab-scan" class="page-view">
-                <h2>📷 ស្កេនមេរៀន</h2>
-                <p style="margin-top:10px; color:#64748b;">ប្រើប្រាស់កាមេរ៉ាស្កេនបកប្រែភាសាកូរ៉េ</p>
+                <h2>📷 ស្កេនមេរៀន (AR Camera Scanner)</h2>
+                <div style="background:#fff; border-radius:16px; padding:30px; margin-top:15px; text-align:center; border:1px solid #f1f5f9;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:3rem; color:#3b82f6; margin-bottom:15px;"></i>
+                    <h3>Upload រូបថតមេរៀនដើម្បបកប្រែ</h3>
+                    <p style="color:#64748b; font-size:0.85rem; margin-top:6px;">ជ្រើសរើសរូបថតទំព័រសៀវភៅ ឬរូបថតមេរៀន</p>
+                    <input type="file" id="scan-file-input" accept="image/*" style="display:none;" onchange="handleScanFile(event)">
+                    <button class="btn-submit" style="margin-top:20px;" onclick="document.getElementById('scan-file-input').click()">ជ្រើសរើសរូបថត</button>
+                </div>
             </div>
 
             <!-- TAB 4: ACCOUNT -->
@@ -1064,8 +894,17 @@
 
             <!-- TAB 5: SETTINGS -->
             <div id="tab-settings" class="page-view">
-                <h2>⚙️ កំណត់</h2>
-                <p style="margin-top:10px; color:#64748b;">ការកំណត់កម្មវិធី និងភាសា</p>
+                <h2>⚙️ កំណត់ (Settings)</h2>
+                <div style="background:#fff; border-radius:16px; padding:20px; margin-top:15px; border:1px solid #f1f5f9; display:flex; flex-direction:column; gap:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span><i class="fa-solid fa-globe" style="margin-right:8px; color:#3b82f6;"></i> ភាសាកម្មវិធី</span>
+                        <select style="padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1;">
+                            <option>ភាសាខ្មែរ (Khmer)</option>
+                            <option>한국어 (Korean)</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
         </main>
@@ -1100,9 +939,39 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             
             document.getElementById(tabId).classList.add('active');
-            el.classList.add('active');
+            if (el) el.classList.add('active');
             window.scrollTo(0, 0);
         }
+
+        window.sendAiMessage = function() {
+            const input = document.getElementById("ai-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messagesBox = document.getElementById("chat-messages");
+
+            const userBubble = document.createElement("div");
+            userBubble.className = "chat-bubble user";
+            userBubble.textContent = text;
+            messagesBox.appendChild(userBubble);
+
+            input.value = "";
+
+            setTimeout(() => {
+                const aiBubble = document.createElement("div");
+                aiBubble.className = "chat-bubble ai";
+                aiBubble.textContent = `ខ្ញុំបានទទួលសំណួរ "${text}" រួចហើយ! ខ្ញុំកំពុងដំណើរការវិភាគមេរៀន...`;
+                messagesBox.appendChild(aiBubble);
+                messagesBox.scrollTop = messagesBox.scrollHeight;
+            }, 600);
+        };
+
+        window.handleScanFile = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                alert(`បានជ្រើសរើសរូបភាព៖ ${file.name}\nកំពុងដំណើរការស្កេនវិភាគ...`);
+            }
+        };
     </script>
 
 </body>
