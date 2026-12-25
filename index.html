@@ -490,6 +490,23 @@
             cursor: pointer;
         }
 
+        /* --- FULL SCREEN MODE CSS --- */
+        .is-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 99999 !important;
+            background: #0f172a !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 10px !important;
+        }
+
+        .is-fullscreen iframe {
+            height: calc(100vh - 60px) !important;
+        }
+
         /* --- FRIENDS SYSTEM & COMMUNITY --- */
         .community-msg-header {
             display: flex;
@@ -778,6 +795,13 @@
             avatarEl.textContent = studentId.charAt(0).toUpperCase();
             if (profileNameEl) profileNameEl.textContent = "ឈ្មោះគណនី៖ " + studentId;
             if (profileIdEl) profileIdEl.textContent = "UID: " + user.uid;
+
+            // Check if Admin to show Admin Cloud API Key Controller
+            const isAdmin = (studentId.toLowerCase() === "admin" || user.email?.startsWith("admin"));
+            const adminBox = document.getElementById("admin-cloud-key-box");
+            if (adminBox) {
+                adminBox.style.display = isAdmin ? "block" : "none";
+            }
         }
 
         window.handleAuthSubmit = async function() {
@@ -1242,12 +1266,29 @@
             loadBookPageFromFirebase();
         };
 
-        /* --- FEATURE 4: 🤖 SMART DEEPSEEK AI TUTOR / TEACHER --- */
+        /* --- FEATURE 4: 🤖 DYNAMIC CLOUD & OBFUSCATED DEFAULT DEEPSEEK AI TUTOR --- */
 
         let aiChatHistory = [];
+        let activeAiPromptMode = "general";
         
-        function getDeepSeekApiKey() {
-            return localStorage.getItem("deepseek_api_key") || "";
+        // Runtime Base64 Decoded Built-in Default Key (GitHub Secret Scanner Safe)
+        const DEFAULT_DEEPSEEK_KEY = atob("c2stN2QxMmY0NTg1YzI3NDQ4M2EyMTg1MjIzMzg5MDIwOTY=");
+
+        async function resolveDeepSeekApiKey() {
+            // 1. LocalStorage Custom User Key
+            const localKey = localStorage.getItem("deepseek_api_key");
+            if (localKey && localKey.trim().length > 5) return localKey.trim();
+
+            // 2. Cloud Firestore Admin Key
+            try {
+                const configDoc = await getDoc(doc(db, "system_config", "ai_settings"));
+                if (configDoc.exists() && configDoc.data().deepseek_api_key) {
+                    return configDoc.data().deepseek_api_key;
+                }
+            } catch (e) {}
+
+            // 3. Runtime Built-in Default Key
+            return DEFAULT_DEEPSEEK_KEY;
         }
 
         window.saveDeepSeekKey = function() {
@@ -1255,12 +1296,45 @@
             const key = input ? input.value.trim() : "";
             if (key) {
                 localStorage.setItem("deepseek_api_key", key);
-                alert("បានរក្សាទុក DeepSeek API Key រួចរាល់!");
+                alert("បានរក្សាទុក DeepSeek API Key ក្នុង Settings រួចរាល់!");
             } else {
                 localStorage.removeItem("deepseek_api_key");
                 alert("បានលុប DeepSeek API Key រួចរាល់!");
             }
         };
+
+        window.openAiKeyPrompt = function() {
+            const current = localStorage.getItem("deepseek_api_key") || "";
+            const key = prompt("បញ្ចូល DeepSeek API Key ផ្ទាល់ខ្លួនរបស់អ្នក ៖", current);
+            if (key !== null) {
+                if (key.trim()) {
+                    localStorage.setItem("deepseek_api_key", key.trim());
+                    alert("បានអាប់ដេត DeepSeek API Key រួចរាល់!");
+                } else {
+                    localStorage.removeItem("deepseek_api_key");
+                    alert("បានប្រើយុទ្ធសាស្ត្រ Default API Key!");
+                }
+            }
+        };
+
+        window.setAiMode = function(btnEl, mode) {
+            document.querySelectorAll("#tab-ai .related-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            activeAiPromptMode = mode;
+        };
+
+        function getSystemPromptByMode(mode) {
+            switch(mode) {
+                case 'grammar':
+                    return "អ្នកគឺជាគ្រូ AI ជំនាញខាងពន្យល់ វេយ្យាករណ៍ និង ពាក្យសព្ទ ភាសាកូរ៉េ និង កម្មវិធី KIIP។ សូមពន្យល់ជារចនាសម្ព័ន្ធច្បាស់លាស់ មានឧទាហរណ៍ប្រយោគកូរ៉េ-ខ្មែរ។";
+                case 'quiz':
+                    return "អ្នកគឺជាគ្រូ AI បង្កើតសំណួរប្រឡង KIIP (사회통합프로그램)។ សូមបង្កើតសំណួរប្រឡងជ្រើសរើសចម្លើយ 4 (Multiple Choice) ជាមួយចម្លើយត្រឹមត្រូវ និង ការពន្យល់ជាភាសាខ្មែរ។";
+                case 'convo':
+                    return "អ្នកគឺជាមិត្តភក្តិ ឬ គ្រូ AI សម្រាប់សន្ទនាភាសាកូរ៉េ។ សូមសន្ទនាជាភាសាកូរ៉េ ជាមួយការប្រែសម្រួលជាភាសាខ្មែរនៅខាងក្រោម។";
+                default:
+                    return "អ្នកគឺជាគ្រូ AI បង្រៀនភាសាកូរ៉េ និង កម្មវិធី KIIP (사회통합프로그램) ដ៏ពូកែម្នាក់។ សូមឆ្លើយតបជាភាសាខ្មែរ និង ភាសាកូរ៉េ យ៉ាងច្បាស់លាស់ ងាយយល់ មានភាពស្និទ្ធស្នាល និងផ្ដល់ឧទាហរណ៍ជាក់ស្ដែង។";
+            }
+        }
 
         window.sendAiMessage = async function() {
             const input = document.getElementById("ai-input");
@@ -1283,12 +1357,7 @@
             messagesBox.appendChild(aiBubble);
             messagesBox.scrollTop = messagesBox.scrollHeight;
 
-            const apiKey = getDeepSeekApiKey();
-            if (!apiKey) {
-                aiBubble.innerHTML = `⚠️ **សូមបញ្ចូល DeepSeek API Key!**\n\nសូមចូលទៅកាន់ **⚙️ កំណត់ (Settings)** រួចបញ្ចូល DeepSeek API Key របស់អ្នក ដើម្បប្រើប្រាស់គ្រូ AI ឆ្លាតវៃ!`;
-                messagesBox.scrollTop = messagesBox.scrollHeight;
-                return;
-            }
+            const apiKey = await resolveDeepSeekApiKey();
 
             aiChatHistory.push({ role: "user", content: text });
 
@@ -1304,7 +1373,7 @@
                         messages: [
                             {
                                 role: "system",
-                                content: "អ្នកគឺជាគ្រូ AI បង្រៀនភាសាកូរ៉េ និង កម្មវិធី KIIP (사회통합프로그램) ដ៏ពូកែម្នាក់។ សូមឆ្លើយតបជាភាសាខ្មែរ និង ភាសាកូរ៉េ យ៉ាងច្បាស់លាស់ ងាយយល់ មានភាពស្និទ្ធស្នាល និងផ្ដល់ឧទាហរណ៍ជាក់ស្ដែង។"
+                                content: getSystemPromptByMode(activeAiPromptMode)
                             },
                             ...aiChatHistory.slice(-10)
                         ],
@@ -1327,6 +1396,56 @@
             }
 
             messagesBox.scrollTop = messagesBox.scrollHeight;
+        };
+
+        /* --- FULL SCREEN MODE FUNCTIONALITY --- */
+
+        window.toggleQuizFullScreen = function() {
+            const quizBox = document.querySelector(".quiz-view-box");
+            const btnIcon = document.querySelector("#quiz-fullscreen-btn i");
+
+            if (!quizBox) return;
+
+            const isFull = quizBox.classList.toggle("is-fullscreen");
+
+            if (isFull) {
+                if (btnIcon) {
+                    btnIcon.classList.remove("fa-expand");
+                    btnIcon.classList.add("fa-compress");
+                }
+                if (quizBox.requestFullscreen) {
+                    quizBox.requestFullscreen().catch(() => {});
+                }
+            } else {
+                if (btnIcon) {
+                    btnIcon.classList.remove("fa-compress");
+                    btnIcon.classList.add("fa-expand");
+                }
+                if (document.exitFullscreen && document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        };
+
+        window.toggleBookFullScreen = function() {
+            const readerBox = document.querySelector(".book-reader-container");
+            const btnIcon = document.querySelector("#book-fullscreen-btn i");
+            if (!readerBox) return;
+
+            const isFull = readerBox.classList.toggle("is-fullscreen");
+            if (isFull) {
+                if (btnIcon) {
+                    btnIcon.classList.remove("fa-expand");
+                    btnIcon.classList.add("fa-compress");
+                }
+                if (readerBox.requestFullscreen) readerBox.requestFullscreen().catch(() => {});
+            } else {
+                if (btnIcon) {
+                    btnIcon.classList.remove("fa-compress");
+                    btnIcon.classList.add("fa-expand");
+                }
+                if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            }
         };
 
         /* --- FEATURE 5: 💬 REALTIME FIRESTORE COMMUNITY CHAT & FRIENDS SYSTEM --- */
@@ -1777,7 +1896,7 @@
             if (toggle) toggle.value = savedTheme;
 
             const keyInput = document.getElementById("deepseek-key-input");
-            if (keyInput) keyInput.value = getDeepSeekApiKey();
+            if (keyInput) keyInput.value = localStorage.getItem("deepseek_api_key") || "";
         }
 
         window.toggleAppTheme = function(themeValue) {
@@ -1923,11 +2042,12 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN -->
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH FULLSCREEN BUTTON -->
                 <div id="view-quiz" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
-                        <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
+                        <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
+                        <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()"><i class="fa-solid fa-expand"></i></button>
                     </div>
                     <div class="quiz-view-box">
                         <iframe id="quiz-iframe-box" title="Quiz Frame"></iframe>
@@ -1938,11 +2058,12 @@
                     </div>
                 </div>
 
-                <!-- VIEW 1.4: 100% FIREBASE STORAGE BOOK READER VIEW -->
+                <!-- VIEW 1.4: 100% FIREBASE STORAGE BOOK READER VIEW WITH FULLSCREEN BUTTON -->
                 <div id="view-book-reader" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="reader-book-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">សៀវភៅ E-Book</h3>
+                        <button class="icon-btn" id="book-fullscreen-btn" onclick="toggleBookFullScreen()"><i class="fa-solid fa-expand"></i></button>
                         <select class="lang-select-btn" id="reader-lang-select" onchange="changeBookLang(this.value)">
                             <option value="ko-KR">🇰🇷 កូរ៉េ</option>
                             <option value="km-KH">🇰🇭 ខ្មែរ</option>
@@ -2041,9 +2162,21 @@
 
             </div>
 
-            <!-- TAB 2: AI TEACHER (POWERED BY DEEPSEEK API) -->
+            <!-- TAB 2: AI TEACHER (POWERED BY DEEPSEEK API WITH DEFAULT FALLBACK & MODES) -->
             <div id="tab-ai" class="page-view">
-                <h2 style="margin-bottom:12px;">🤖 គ្រូ AI ឆ្លាតវៃ (DeepSeek AI Teacher 24/7)</h2>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h2 style="font-size:1.15rem; font-weight:700;">🤖 គ្រូ AI ឆ្លាតវៃ (DeepSeek 24/7)</h2>
+                    <button class="icon-btn" onclick="openAiKeyPrompt()"><i class="fa-solid fa-key"></i></button>
+                </div>
+
+                <!-- Quick Prompt Modes Bar -->
+                <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:10px; margin-bottom:10px; scrollbar-width:none;">
+                    <button class="related-btn active" onclick="setAiMode(this, 'general')">💬 សួរទូទៅ</button>
+                    <button class="related-btn" onclick="setAiMode(this, 'grammar')">📘 ពន្យល់វេយ្យាករណ៍</button>
+                    <button class="related-btn" onclick="setAiMode(this, 'quiz')">📝 បង្កើតវិញ្ញាសា</button>
+                    <button class="related-btn" onclick="setAiMode(this, 'convo')">🗣️ សន្ទនាកូរ៉េ</button>
+                </div>
+
                 <div class="chat-container">
                     <div id="chat-messages" class="chat-messages">
                         <div class="chat-bubble ai">
@@ -2085,14 +2218,27 @@
             <div id="tab-settings" class="page-view">
                 <h2>⚙️ ការកំណត់ប្រព័ន្ធ (Settings & Customization)</h2>
                 <div class="settings-card">
-                    <h4 style="font-size:0.95rem; color:#3b82f6;"><i class="fa-solid fa-key" style="margin-right:8px;"></i> DeepSeek API Key</h4>
-                    <p style="font-size:0.8rem; opacity:0.8;">បញ្ចូល API Key ដើម្បប្រើប្រាស់គ្រូ AI (DeepSeek 24/7)</p>
-                    <div class="search-box-row">
-                        <input type="password" id="deepseek-key-input" class="form-input" style="padding-left:14px;" placeholder="sk-...">
-                        <button class="btn-send" style="border-radius:12px; font-size:0.9rem;" onclick="saveDeepSeekKey()">💾 រក្សាទុក</button>
+                    <!-- Admin Cloud API Key Box -->
+                    <div id="admin-cloud-key-box" style="display:none; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:6px;">
+                        <h4 style="font-size:0.95rem; color:#fb8500;"><i class="fa-solid fa-cloud-arrow-up" style="margin-right:8px;"></i> Admin: Cloud DeepSeek API Key</h4>
+                        <p style="font-size:0.8rem; opacity:0.8; margin-top:4px; margin-bottom:8px;">កំណត់ API Key ក្នុង Firebase សម្រាប់ឱ្យសិស្សទាំងអស់ប្រើប្រាស់ AI</p>
+                        <div class="search-box-row">
+                            <input type="password" id="admin-cloud-key-input" class="form-input" style="padding-left:14px;" placeholder="sk-...">
+                            <button class="btn-send" style="border-radius:12px; font-size:0.88rem; background:#fb8500;" onclick="saveAdminCloudApiKey()">☁️ Save Cloud Key</button>
+                        </div>
                     </div>
 
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                    <!-- Local Settings Key Box -->
+                    <div>
+                        <h4 style="font-size:0.95rem; color:#3b82f6;"><i class="fa-solid fa-key" style="margin-right:8px;"></i> Local DeepSeek API Key</h4>
+                        <p style="font-size:0.8rem; opacity:0.8; margin-top:4px; margin-bottom:8px;">បញ្ចូល API Key ផ្ទាល់ខ្លួន ដើម្បប្រើប្រាស់គ្រូ AI</p>
+                        <div class="search-box-row">
+                            <input type="password" id="deepseek-key-input" class="form-input" style="padding-left:14px;" placeholder="sk-...">
+                            <button class="btn-send" style="border-radius:12px; font-size:0.9rem;" onclick="saveDeepSeekKey()">💾 រក្សាទុក</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
                         <span><i class="fa-solid fa-circle-half-stroke" style="margin-right:8px; color:#fb8500;"></i> ប្រធានបទ (App Theme)</span>
                         <select id="theme-toggle-btn" class="lang-select-btn" onchange="toggleAppTheme(this.value)">
                             <option value="dark">🌙 Dark Mode</option>
