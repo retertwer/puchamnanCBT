@@ -8,7 +8,7 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -285,48 +285,106 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL (EXACT APP COVER DESIGN) --- */
         .books-scroll {
             display: flex;
-            gap: 14px;
+            gap: 16px;
             overflow-x: auto;
-            padding-bottom: 10px;
+            padding: 6px 4px 16px 4px;
             margin-bottom: 24px;
             scrollbar-width: none;
         }
         .books-scroll::-webkit-scrollbar { display: none; }
 
-        .book-card {
-            min-width: 140px;
-            max-width: 140px;
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            border: 1px solid #f1f5f9;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .book-card:hover { transform: translateY(-3px); }
-
-        .book-cover {
-            height: 120px;
-            background: #fffbe6;
-            border: 1px solid #ffe58f;
-            border-radius: 10px;
+        .book-card-item {
+            min-width: 145px;
+            max-width: 145px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 8px;
-            text-align: center;
-            margin-bottom: 10px;
-            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
         }
 
-        .book-tag { position: absolute; top: 6px; left: 6px; background: #e6f7ff; color: #1890ff; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-        .book-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; line-height: 1.3; }
+        .book-card-item:hover, .book-card-item:active {
+            transform: translateY(-4px);
+        }
+
+        .book-cover-frame {
+            width: 145px;
+            height: 195px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 12px 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-top-tags {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .tag-ebook {
+            background: #ffc107;
+            color: #0f172a;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-level {
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .book-body {
+            text-align: center;
+            margin: auto 0;
+        }
+
+        .book-subtext {
+            font-size: 0.55rem;
+            color: #ef4444;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.2px;
+        }
+
+        .book-main-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #1e293b;
+            line-height: 1.25;
+        }
+
+        .book-footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 0.52rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .book-card-label {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+        }
 
         /* --- LESSON LIST VIEW --- */
         .page-header-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
@@ -398,7 +456,6 @@
         let isRegisterMode = false;
         let cachedLevels = [];
 
-        // HashCode function ដូចគ្នា ១០០% ជាមួយ Android App (Kotlin String.hashCode())
         function getSafeId(str) {
             let hash = 0;
             for (let i = 0; i < str.length; i++) {
@@ -414,7 +471,6 @@
             return `${safeId}@kiip.app`;
         }
 
-        // 1. តាមដាន Auth State
         onAuthStateChanged(auth, async (user) => {
             const authScreen = document.getElementById("auth-screen");
             const appScreen = document.getElementById("app-screen");
@@ -425,7 +481,7 @@
 
                 updateUserUI(user);
                 loadStudyLevels();
-                loadPdfBooks();
+                renderAppBooks();
             } else {
                 authScreen.style.display = "flex";
                 appScreen.style.display = "none";
@@ -689,86 +745,59 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 E-BOOKS LOADER WITH OFFICIAL FALLBACK (NO MORE 404!) --- */
+        /* --- FEATURE 3: 📖 E-BOOKS & WORKBOOKS COVER RENDERER --- */
 
-        function getOfficialBookUrl(title, firebaseUrl) {
-            if (firebaseUrl && firebaseUrl.startsWith("http") && !firebaseUrl.includes("firebasestorage.app/o/")) {
-                return firebaseUrl;
-            }
+        const STUDY_BOOKS_DATA = [
+            { title: "Study Book Level 1", badge: "초급1", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
+            { title: "Study Book Level 2", badge: "초급2", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
+            { title: "Study Book Level 3", badge: "중급1", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
+            { title: "Study Book Level 4", badge: "중급2", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" },
+            { title: "Study Book Level 5", badge: "5단계", color: "#ef4444", url: "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979" }
+        ];
 
-            const t = (title || "").toLowerCase();
-            if (t.includes("초급1") || t.includes("step1") || t.includes("level 1") || t.includes("១")) {
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
-            }
-            if (t.includes("초급2") || t.includes("step2") || t.includes("level 2") || t.includes("២")) {
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html";
-            }
-            if (t.includes("중급1") || t.includes("step3") || t.includes("level 3") || t.includes("៣")) {
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html";
-            }
-            if (t.includes("중급2") || t.includes("step4") || t.includes("level 4") || t.includes("៤")) {
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html";
-            }
-            if (t.includes("level 5") || t.includes("៥") || t.includes("5")) {
-                return "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979";
-            }
+        const WORK_BOOKS_DATA = [
+            { title: "WB Level 1", badge: "초급1 익힘책", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html" },
+            { title: "WB Level 2", badge: "초급2 익힘책", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step2/index.html" },
+            { title: "WB Level 3", badge: "중급1 익힘책", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step3/index.html" },
+            { title: "WB Level 4", badge: "중급2 익힘책", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step4/index.html" }
+        ];
 
-            return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
-        }
+        function renderAppBooks() {
+            const studyContainer = document.getElementById("study-books-container");
+            const workContainer = document.getElementById("work-books-container");
 
-        async function loadPdfBooks() {
-            const container = document.getElementById("books-container");
-            try {
-                const snap = await getDocs(collection(db, "pdf_books"));
-                if (!snap.empty) {
-                    container.innerHTML = "";
-                    snap.forEach(docSnap => {
-                        const data = docSnap.data();
-                        const title = data.title || "KIIP Book";
-                        const bookUrl = getOfficialBookUrl(title, data.url || data.downloadUrl);
-
-                        const card = document.createElement("div");
-                        card.className = "book-card";
-                        card.onclick = () => openBookReader(title, bookUrl);
-                        card.innerHTML = `
-                            <div class="book-cover">
-                                <span class="book-tag">E-BOOK</span>
-                                <i class="fa-solid fa-book" style="font-size:2.2rem; color:#e67e22; margin-top:8px;"></i>
-                            </div>
-                            <div class="book-title">${title}</div>
-                        `;
-                        container.appendChild(card);
-                    });
-                } else {
-                    renderDefaultBooks(container);
-                }
-            } catch (e) {
-                console.warn("Books error:", e);
-                renderDefaultBooks(container);
-            }
-        }
-
-        function renderDefaultBooks(container) {
-            const defaultBooks = [
-                { title: "한국어와 한국문화 초급1", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
-                { title: "한국어와 한국문화 초급2", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
-                { title: "한국어와 한국문화 중급1", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
-                { title: "한국어와 한국문화 중급2", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" }
-            ];
-            container.innerHTML = "";
-            defaultBooks.forEach(b => {
-                const card = document.createElement("div");
-                card.className = "book-card";
-                card.onclick = () => openBookReader(b.title, b.url);
-                card.innerHTML = `
-                    <div class="book-cover">
-                        <span class="book-tag">E-BOOK</span>
-                        <i class="fa-solid fa-book" style="font-size:2.2rem; color:#e67e22; margin-top:8px;"></i>
-                    </div>
-                    <div class="book-title">${b.title}</div>
-                `;
-                container.appendChild(card);
+            studyContainer.innerHTML = "";
+            STUDY_BOOKS_DATA.forEach(book => {
+                studyContainer.appendChild(createBookCoverElement(book));
             });
+
+            workContainer.innerHTML = "";
+            WORK_BOOKS_DATA.forEach(book => {
+                workContainer.appendChild(createBookCoverElement(book));
+            });
+        }
+
+        function createBookCoverElement(book) {
+            const item = document.createElement("div");
+            item.className = "book-card-item";
+            item.onclick = () => openBookReader(book.title, book.url);
+            item.innerHTML = `
+                <div class="book-cover-frame">
+                    <div class="book-top-tags">
+                        <span class="tag-ebook">E-BOOK</span>
+                        <span class="tag-level" style="color:${book.color};">${book.badge}</span>
+                    </div>
+                    <div class="book-body">
+                        <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
+                        <div class="book-main-title">한국어와<br>한국문화</div>
+                    </div>
+                    <div class="book-footer-logo">
+                        <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
+                    </div>
+                </div>
+                <div class="book-card-label">${book.title}</div>
+            `;
+            return item;
         }
 
         function openBookReader(title, url) {
@@ -881,9 +910,12 @@
                     <div class="section-header">
                         <h3>📖 សៀវភៅសិក្សា (KIIP Study Books)</h3>
                     </div>
-                    <div id="books-container" class="books-scroll">
-                        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយក...</div>
+                    <div id="study-books-container" class="books-scroll"></div>
+
+                    <div class="section-header">
+                        <h3>📗 សៀវភៅលំហាត់ (KIIP Work Books)</h3>
                     </div>
+                    <div id="work-books-container" class="books-scroll"></div>
                 </div>
 
                 <!-- VIEW 1.2: LESSON LIST SCREEN -->
