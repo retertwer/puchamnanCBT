@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KIIP Level 4 - Lesson 1 Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Freehand&family=Kantumruy+Pro:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kantumruy Pro', 'Noto Sans KR', sans-serif; background: #f0f2f5; }
+        .korean { font-family: 'Noto Sans KR', sans-serif; }
+        .khmer { font-family: 'Kantumruy Pro', sans-serif; }
+        .glass-morphism { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .answer-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); border: 2px solid #e5e7eb; }
+        .answer-btn:active { transform: scale(0.98); }
+        .answer-btn.correct { background-color: #d1fae5; border-color: #10b981; color: #065f46; }
+        .answer-btn.wrong { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .power-up-active { box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); transform: translateY(-2px); border-color: #3b82f6; }
+    </style>
+</head>
+<body class="min-h-screen pb-10">
+    <div id="app" class="max-w-2xl mx-auto px-4 pt-6">
+        <div class="glass-morphism rounded-3xl p-6 mb-6 shadow-xl text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <h1 class="text-xl font-bold text-gray-800 mb-1">វិញ្ញាសាសាកល្បង KIIP កម្រិត ៤</h1>
+            <p class="text-blue-600 font-semibold mb-2">មេរៀនទី ១៖ 성격 (ចរិតលក្ខណៈ)</p>
+            <div class="flex justify-between items-center bg-gray-50 rounded-full px-4 py-2 border border-gray-100">
+                <span class="text-sm font-medium text-gray-500">សំណួរ: <span id="current-q" class="text-blue-600">1</span>/30</span>
+                <div class="flex-1 mx-4 h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 3.33%"></div>
+                </div>
+                <span id="score" class="text-sm font-bold text-green-600">ពិន្ទុ: 0</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+            <button onclick="powerUp('translate')" id="btn-p-trans" class="glass-morphism rounded-2xl p-2 flex flex-col items-center justify-center border-2 border-transparent hover:border-blue-400 transition-all shadow-sm">
+                <span class="text-xl mb-1">🇰🇭</span>
+                <span class="text-[10px] font-bold text-gray-600">បកប្រែសំណួរ</span>
+            </button>
+            <button onclick="powerUp('fiftyFifty')" id="btn-p-50" class="glass-morphism rounded-2xl p-2 flex flex-col items-center justify-center border-2 border-transparent hover:border-blue-400 transition-all shadow-sm">
+                <span class="text-xl mb-1">🌓</span>
+                <span class="text-[10px] font-bold text-gray-600">កាត់ ៥០/៥០</span>
+            </button>
+            <button onclick="powerUp('hints')" id="btn-p-hints" class="glass-morphism rounded-2xl p-2 flex flex-col items-center justify-center border-2 border-transparent hover:border-blue-400 transition-all shadow-sm">
+                <span class="text-xl mb-1">💡</span>
+                <span class="text-[10px] font-bold text-gray-600">បកប្រែចម្លើយ</span>
+            </button>
+        </div>
+
+        <div id="question-card" class="glass-morphism rounded-3xl p-6 shadow-xl mb-6">
+            <div class="flex justify-between items-start mb-4">
+                <span id="section-label" class="bg-blue-100 text-blue-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Vocabulary</span>
+                <div class="flex gap-2">
+                    <button onclick="playAudio('kr')" class="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center hover:bg-blue-100 transition-colors shadow-sm">🇰🇷</button>
+                    <button onclick="playAudio('km')" class="w-10 h-10 bg-red-50 text-red-600 rounded-full flex items-center justify-center hover:bg-red-100 transition-colors shadow-sm">🇰🇭</button>
+                </div>
+            </div>
+            
+            <p id="question-text" class="korean text-lg font-medium text-gray-800 mb-2 leading-relaxed"></p>
+            <p id="question-trans" class="khmer text-blue-600 text-sm hidden border-t border-blue-50 pt-2"></p>
+
+            <div id="options-container" class="space-y-3 mt-6">
+                </div>
+        </div>
+
+        <div id="explanation-box" class="hidden mb-6 animate-grow">
+            <div class="glass-morphism rounded-3xl p-6 border-l-8 border-green-500 shadow-lg">
+                <h3 class="font-bold text-green-700 mb-3 flex items-center">
+                    <span class="mr-2">📝</span> ការពន្យល់លម្អិត
+                </h3>
+                <div id="explanation-content" class="text-sm text-gray-700 space-y-4">
+                    </div>
+                <button onclick="nextQuestion()" class="w-full mt-6 bg-blue-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-blue-700 transition-all transform active:scale-95 flex items-center justify-center">
+                    បន្តទៅសំណួរបន្ទាប់ <span class="ml-2">➔</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="review-screen" class="hidden max-w-2xl mx-auto px-4 pt-6">
+        <div class="glass-morphism rounded-3xl p-8 shadow-xl text-center">
+            <div class="text-6xl mb-4">🎉</div>
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">អបអរសាទរ! អ្នកបានបញ្ចប់ហើយ</h1>
+            <p class="text-gray-600 mb-6">ពិន្ទុសរុបរបស់អ្នកគឺ: <span id="final-score" class="text-3xl font-bold text-blue-600">0</span>/30</p>
+            
+            <button onclick="location.reload()" class="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl mb-4 shadow-md">ធ្វើតេស្តម្ដងទៀត</button>
+            <div id="review-list" class="text-left space-y-4 mt-8">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Part 1: Vocabulary & Grammar (1-10)
+            {
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                question: "저는 성격이 (   ) 일을 빨리 끝내는 것을 좋아해요.",
+                translation: "ខ្ញុំមានចរិត (   ) ចូលចិត្តបញ្ចប់ការងារឱ្យបានឆាប់រហ័ស។",
+                options: ["느긋해서", "꼼꼼해서", "급해서", "내성적이어서"],
+                optionsKm: ["ដោយសារចរិតយឺតៗ/ធូរៗ", "ដោយសារហ្មត់ចត់", "ដោយសារប្រញាប់/ឆាប់រហ័ស", "ដោយសារអៀនខ្មាស/មិនសូវនិយាយ"],
+                correct: 2,
+                explanation: "ពាក្យ <b>급하다</b> មានន័យថា ប្រញាប់ ឬឆាប់រហ័ស។ មនុស្សដែលមានចរិតបែបនេះ តែងតែចង់ធ្វើអ្វីមួយឱ្យឆាប់ចប់។",
+                breakdown: [
+                    {kr: "성격", km: "ចរិតលក្ខណៈ"},
+                    {kr: "급하다", km: "ប្រញាប់/ឆាប់រហ័ស"},
+                    {kr: "빨리 끝내다", km: "បញ្ចប់ឱ្យឆាប់"}
+                ]
+            },
+            {
+                question: "동생은 처음 보는 사람하고 말을 잘 못하는 (   ).",
+                translation: "ប្អូនរបស់ខ្ញុំ (   ) មិនសូវចេះនិយាយជាមួយអ្នកដែលទើបតែជួបគ្នាដំបូងទេ។",
+                options: ["편이에요", "적이 있어요", "것 같아요", "줄 알아요"],
+                optionsKm: ["មានចរិតបែប.../ប្រភេទ...", "ធ្លាប់មានបទពិសោធន៍...", "ហាក់ដូចជា...", "ចេះធ្វើអ្វីមួយ..."],
+                correct: 0,
+                explanation: "វេយ្យាករណ៍ <b>-는/ㄴ 편이다</b> ប្រើសម្រាប់បង្ហាញពីប្រភេទ ឬចរិតលក្ខណៈដែលលម្អៀងទៅរកខាងណាមួយ។",
+                breakdown: [
+                    {kr: "처음 보다", km: "ជួបដំបូង"},
+                    {kr: "말을 못하다", km: "មិនសូវចេះនិយាយ/និយាយមិនចេញ"},
+                    {kr: "ㄴ/은 편이다", km: "ប្រភេទដែល.../ខាង..."}
+                ]
+            },
+            {
+                question: "가: 흐ឿង 씨는 참 (   ) 것 같아요.<br>나: 맞아요. 매사에 꼼꼼하게 잘 챙겨요.",
+                translation: "ក៖ ហឿង ពិតជា (   ) ណាស់។<br>ខ៖ ត្រូវហើយ គាត់រៀបចំគ្រប់យ៉ាងយ៉ាងហ្មត់ចត់។",
+                options: ["느긋한", "야무진", "고집이 센", "적극적인"],
+                optionsKm: ["ធូរៗ/យឺតៗ", "ប៉ិនប្រសប់/ម៉ត់ចត់", "មានមានៈ", "សកម្ម"],
+                correct: 1,
+                explanation: "ពាក្យ <b>야무지다</b> ប្រើសម្រាប់អ្នកដែលធ្វើការងារបានល្អឥតខ្ចោះ និងហ្មត់ចត់ (Smart/Skillful)។",
+                breakdown: [
+                    {kr: "매사", km: "គ្រប់កិច្ចការ"},
+                    {kr: "꼼꼼하다", km: "ហ្មត់ចត់"},
+                    {kr: "챙기다", km: "រៀបចំ/រៀបទុកដាក់"}
+                ]
+            },
+            {
+                question: "선생님은 학생들을 교실 밖으로 (   ).",
+                translation: "គ្រូ (   ) សិស្សឱ្យចេញទៅក្រៅបន្ទប់រៀន។",
+                options: ["나가게 했어요", "나가는 편이에요", "나갈 것 같아요", "나가기로 했어요"],
+                optionsKm: ["បានឱ្យ/បង្គាប់ឱ្យចេញ", "ប្រភេទដែលចេញ", "ប្រហែលជាចេញ", "សម្រេចចិត្តចេញ"],
+                correct: 0,
+                explanation: "វេយ្យាករណ៍ <b>-게 하다</b> ប្រើដើម្បីបង្ហាញពីការបង្គាប់ ឬអនុញ្ញាតឱ្យនរណាម្នាក់ធ្វើអ្វីមួយ (Causative)។",
+                breakdown: [
+                    {kr: "교실 밖", km: "ក្រៅបន្ទប់រៀន"},
+                    {kr: "나가다", km: "ចេញទៅ"},
+                    {kr: "-게 하다", km: "ធ្វើឱ្យ/បង្គាប់ឱ្យ..."}
+                ]
+            },
+            {
+                question: "제 친구는 항상 약속 시간에 늦게 와요. 오늘도 저를 1시간이나 (   ).",
+                translation: "មិត្តភក្តិខ្ញុំតែងតែមកយឺតពេលណាត់ជួប។ ថ្ងៃនេះក៏ធ្វើឱ្យខ្ញុំ (   ) រហូតដល់ ១ ម៉ោងដែរ។",
+                options: ["기다리는 편이에요", "기다리게 했어요", "기다릴 거예요", "기다린 적이 있어요"],
+                optionsKm: ["ប្រភេទដែលរង់ចាំ", "បានធ្វើឱ្យរង់ចាំ", "នឹងរង់ចាំ", "ធ្លាប់រង់ចាំ"],
+                correct: 1,
+                explanation: "<b>-게 하다</b> ក្នុងប្រយោគនេះបង្ហាញពីសកម្មភាពដែលអ្នកផ្សេងធ្វើមកលើម្ចាស់ប្រយោគ (ធ្វើឱ្យរង់ចាំ)។",
+                breakdown: [
+                    {kr: "항상", km: "តែងតែ"},
+                    {kr: "약속 시간", km: "ពេលណាត់ជួប"},
+                    {kr: "기다리다", km: "រង់ចាំ"}
+                ]
+            },
+            {
+                question: "지수 씨는 (   ) 성격이라서 친구가 아주 많아요.",
+                translation: "ជីស៊ូមានចរិត (   ) ទើបមានមិត្តភក្តិច្រើនណាស់។",
+                options: ["내성적인", "외향적인", "느긋한", "고집이 센"],
+                optionsKm: ["អៀនខ្មាស", "រួសរាយ/ចូលចិត្តសង្គម", "ធូរៗ", "មានមានៈ"],
+                correct: 1,
+                explanation: "អ្នកដែលមានចរិត <b>외향적</b> (Extroverted) ចូលចិត្តសេពគប់ និងសកម្មក្នុងសង្គម ទើបមានមិត្តភក្តិច្រើន។",
+                breakdown: [
+                    {kr: "외향적", km: "រួសរាយ/ចូលចិត្តសង្គម"},
+                    {kr: "내성적", km: "អៀនខ្មាស/មិនសូវនិយាយ"},
+                    {kr: "~라서", km: "ដោយសារតែ"}
+                ]
+            },
+            {
+                question: "일을 할 때는 실수하지 않도록 (   ) 처리해야 합니다.",
+                translation: "ពេលធ្វើការងារ ត្រូវតែដោះស្រាយឱ្យបាន (   ) ដើម្បីកុំឱ្យមានកំហុស។",
+                options: ["꼼꼼하게", "급하게", "느긋하게", "단순하게"],
+                optionsKm: ["យ៉ាងហ្មត់ចត់", "យ៉ាងប្រញាប់", "យ៉ាងធូរៗ", "យ៉ាងសាមញ្ញ"],
+                correct: 0,
+                explanation: "ដើម្បីកុំឱ្យមានកំហុស (실수) យើងត្រូវធ្វើការងារឱ្យបាន <b>꼼꼼하다</b> (ហ្មត់ចត់)។",
+                breakdown: [
+                    {kr: "실수하다", km: "ធ្វើខុស/មានកំហុស"},
+                    {kr: "~도록", km: "ដើម្បីឱ្យ/កុំឱ្យ"},
+                    {kr: "처리하다", km: "ដោះស្រាយ/ចាត់ចែង"}
+                ]
+            },
+            {
+                question: "민수 씨는 다른 사람의 말을 잘 듣지 않아요. 정말 (   ).",
+                translation: "មីនស៊ូមិនសូវស្តាប់សម្តីអ្នកដទៃទេ។ ពិតជា (   ) មែន។",
+                options: ["추진력이 있어요", "고집이 세요", "성격이 밝아요", "야무져요"],
+                optionsKm: ["មានកម្លាំងរុញច្រាន", "មានមានៈខ្លាំង", "ចរិតស្រស់ស្រាយ", "ប៉ិនប្រសប់"],
+                correct: 1,
+                explanation: "<b>고집이 세다</b> មានន័យថា មនុស្សមានមានៈ ឬរឹងរូស មិនងាយស្តាប់យោបល់អ្នកដទៃ។",
+                breakdown: [
+                    {kr: "다른 사람", km: "អ្នកដទៃ"},
+                    {kr: "듣다", km: "ស្តាប់"},
+                    {kr: "고집", km: "ការមានមានៈ/ភាពរឹងរូស"}
+                ]
+            },
+            {
+                question: "저는 보통 주말에 집에서 (   ) 쉬는 것을 좋아해요.",
+                translation: "ជាធម្មតា ខ្ញុំចូលចិត្ត (   ) សម្រាកនៅផ្ទះនាចុងសប្តាហ៍។",
+                options: ["급하게", "야무지게", "느긋하게", "적극적으로"],
+                optionsKm: ["យ៉ាងប្រញាប់", "យ៉ាងប៉ិនប្រសប់", "យ៉ាងធូរៗ/មិនប្រញាប់", "យ៉ាងសកម្ម"],
+                correct: 2,
+                explanation: "<b>느긋하게</b> គឺសម្រាកបែបធូរៗអារម្មណ៍ មិនបាច់ប្រញាប់ប្រញាល់ទៅណា។",
+                breakdown: [
+                    {kr: "보통", km: "ជាធម្មតា"},
+                    {kr: "주말", km: "ចុងសប្តាហ៍"},
+                    {kr: "쉬다", km: "សម្រាក"}
+                ]
+            },
+            {
+                question: "우리 아이는 운동하는 것을 좋아해서 매일 밖에서 (   ).",
+                translation: "កូនរបស់ខ្ញុំចូលចិត្តហាត់ប្រាណណាស់ ទើបធ្វើឱ្យគាត់ (   ) នៅខាងក្រៅរាល់ថ្ងៃ។",
+                options: ["놀게 해요", "노는 편이에요", "놀기로 했어요", "놀 것 같아요"],
+                optionsKm: ["ឱ្យគាត់លេង/បណ្តោយឱ្យលេង", "ប្រភេទដែលលេង", "សម្រេចចិត្តលេង", "ហាក់ដូចជាលេង"],
+                correct: 0,
+                explanation: "<b>-게 하다</b> ក្នុងន័យអនុញ្ញាតឱ្យកូនលេងខាងក្រៅ។",
+                breakdown: [
+                    {kr: "운동", km: "កីឡា/ហាត់ប្រាណ"},
+                    {kr: "매일", km: "រាល់ថ្ងៃ"},
+                    {kr: "놀다", km: "លេង"}
+                ]
+            },
+
+            // Part 2: Reading (11-25) - Simplified for demo
+            {
+                section: "ការអានយល់ន័យ",
+                question: "[អានអត្ថបទខាងក្រោម]<br>저는 어렸을 때 수줍음이 많아서 친구들 앞에서 말도 잘 못했습니다. 하지만 지금은 운동 동호회 활동을 하면서 성격이 많이 변했습니다. 이제는 모르는 사람에게도 먼저 말을 걸고 활동적으로 변했습니다.<br><br>질문: 이 사람의 예전 성격은 어떻습니까?",
+                translation: "កាលនៅក្មេងខ្ញុំអៀនច្រើន ទើបមិនសូវនិយាយនៅមុខមិត្តភក្តិ។ ប៉ុន្តែឥឡូវនេះបន្ទាប់ពីចូលរួមក្នុងក្លឹបកីឡា ចរិតខ្ញុំបានប្តូរច្រើន។ ឥឡូវខ្ញុំចេះនិយាយទៅកាន់អ្នកមិនស្គាល់មុន និងប្រែជាសកម្ម។<br><br>សំណួរ៖ តើចរិតពីមុនរបស់គាត់យ៉ាងម៉េច?",
+                options: ["내성적이었습니다", "외향적이었습니다", "꼼꼼했습니다", "급했습니다"],
+                optionsKm: ["អៀនខ្មាស/មិនសូវនិយាយ", "រួសរាយ", "ហ្មត់ចត់", "ប្រញាប់"],
+                correct: 0,
+                explanation: "ក្នុងអត្ថបទបញ្ជាក់ថា ពីមុនគាត់ <b>수줍음이 많다</b> (អៀនច្រើន) និង <b>말도 잘 못하다</b> (មិនសូវនិយាយ) ដែលជាលក្ខណៈនៃមនុស្ស <b>내성적</b>។",
+                breakdown: [
+                    {kr: "수줍음", km: "ភាពអៀនខ្មាស"},
+                    {kr: "동호회", km: "ក្លឹប/សមាគម"},
+                    {kr: "변하다", km: "ផ្លាស់ប្តូរ"}
+                ]
+            },
+            {
+                question: "[អានអត្ថបទខាងក្រោម]<br>제 친구 미나 씨는 성격이 아주 밝고 웃음이 많습니다. 그래서 미나 씨와 같이 있으면 저도 기분이 좋아집니다. 미나 씨는 어려운 일이 생겨도 항상 긍정적으로 생각합니다.<br><br>질문: 미나 씨에 대한 설명으로 맞는 것은 무엇입니까?",
+                translation: "មិត្តភក្តិខ្ញុំ មីណា មានចរិតស្រស់ស្រាយ និងសើចច្រើន។ ពេលនៅជាមួយគាត់ ខ្ញុំមានអារម្មណ៍ល្អ។ ទោះជួបរឿងពិបាក ក៏គាត់គិតក្នុងផ្លូវល្អជានិច្ច។<br><br>សំណួរ៖ តើការរៀបរាប់មួយណាត្រូវនឹងមីណា?",
+                options: ["성격이 어둡습니다", "고집이 센 편입니다", "긍정적인 성격입니다", "내성적인 사람입니다"],
+                optionsKm: ["ចរិតស្រពោន/មិនស្រស់ស្រាយ", "ជាមនុស្សមានមានៈ", "ជាមនុស្សគិតក្នុងផ្លូវល្អ", "ជាមនុស្សអៀនខ្មាស"],
+                correct: 2,
+                explanation: "អត្ថបទបញ្ជាក់ថា <b>긍정적으로 생각합니다</b> (គិតក្នុងផ្លូវវិជ្ជមាន)។",
+                breakdown: [
+                    {kr: "밝다", km: "ស្រស់ស្រាយ/ភ្លឺស្វាង"},
+                    {kr: "긍정적", km: "វិជ្ជមាន/ផ្លូវល្អ"},
+                    {kr: "기분", km: "អារម្មណ៍"}
+                ]
+            },
+
+            // Part 3: Culture (26-30)
+            {
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គមកូរ៉េ",
+                question: "한국 사람들은 성격을 이야기할 때 무엇에 대해 자주 이야기합니까?",
+                translation: "តើជនជាតិកូរ៉េចូលចិត្តនិយាយអំពីអ្វី នៅពេលពួកគេនិយាយពីចរិតលក្ខណៈ?",
+                options: ["좋아하는 음식", "혈액형이나 MBTI", "사는 동네", "가족 수"],
+                optionsKm: ["អាហារដែលចូលចិត្ត", "ប្រភេទឈាម ឬ MBTI", "តំបន់ដែលរស់នៅ", "ចំនួនសមាជិកគ្រួសារ"],
+                correct: 1,
+                explanation: "ជនជាតិកូរ៉េនិយមប្រើ <b>혈액형</b> (ប្រភេទឈាម) ឬ <b>MBTI</b> ដើម្បីទាយពីចរិតលក្ខណៈរបស់មនុស្សម្នាក់ៗ។",
+                breakdown: [
+                    {kr: "혈액형", km: "ប្រភេទឈាម"},
+                    {kr: "자주", km: "ញឹកញាប់"},
+                    {kr: "이야기하다", km: "និយាយ/ជជែក"}
+                ]
+            }
+            // Add more questions here to reach 30...
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        let isAnswered = false;
+        let userAnswers = [];
+        let activePowerUps = { translate: false, fiftyFifty: false, hints: false };
+
+        function init() {
+            const q = quizData[currentIdx];
+            document.getElementById('current-q').innerText = currentIdx + 1;
+            document.getElementById('progress-bar').style.width = ((currentIdx + 1) / 30 * 100) + '%';
+            document.getElementById('section-label').innerText = q.section || "General";
+            document.getElementById('question-text').innerHTML = q.question;
+            document.getElementById('question-trans').innerText = q.translation;
+            document.getElementById('question-trans').classList.add('hidden');
+            document.getElementById('explanation-box').classList.add('hidden');
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn w-full p-4 rounded-2xl text-left bg-white font-medium flex justify-between items-center';
+                btn.innerHTML = `<span class="korean">${i + 1}. ${opt}</span> <span class="khmer-hint text-[10px] text-gray-400 hidden">${q.optionsKm[i]}</span>`;
+                btn.onclick = () => checkAnswer(i);
+                container.appendChild(btn);
+            });
+
+            isAnswered = false;
+            resetPowerUps();
+        }
+
+        function checkAnswer(idx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            
+            const q = quizData[currentIdx];
+            const btns = document.querySelectorAll('.answer-btn');
+            
+            if (idx === q.correct) {
+                btns[idx].classList.add('correct');
+                score++;
+                document.getElementById('score').innerText = `ពិន្ទុ: ${score}`;
+            } else {
+                btns[idx].classList.add('wrong');
+                btns[q.correct].classList.add('correct');
+            }
+
+            userAnswers.push({ q: q.question, user: idx, correct: q.correct, ok: idx === q.correct });
+            showReveal();
+        }
+
+        function showReveal() {
+            const q = quizData[currentIdx];
+            const box = document.getElementById('explanation-box');
+            const content = document.getElementById('explanation-content');
+            
+            document.getElementById('question-trans').classList.remove('hidden');
+            document.querySelectorAll('.khmer-hint').forEach(el => el.classList.remove('hidden'));
+            
+            let breakdownHtml = q.breakdown.map(item => `
+                <div class="flex items-center justify-between bg-blue-50 p-2 rounded-xl">
+                    <span class="korean font-bold text-blue-700">${item.kr}</span>
+                    <button onclick="playCustomAudio('${item.kr}')" class="text-xs text-blue-400">🔈</button>
+                    <span class="khmer text-gray-600">${item.km}</span>
+                </div>
+            `).join('');
+
+            content.innerHTML = `
+                <p class="khmer leading-relaxed border-b border-gray-100 pb-3">${q.explanation}</p>
+                <div class="space-y-2">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">បំបែកពាក្យសព្ទ (Word Breakdown)</p>
+                    ${breakdownHtml}
+                </div>
+            `;
+            
+            box.classList.remove('hidden');
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            if (currentIdx < quizData.length) {
+                init();
+            } else {
+                showReview();
+            }
+        }
+
+        function powerUp(type) {
+            if (isAnswered) return;
+            const btn = document.getElementById(`btn-p-${type === 'translate' ? 'trans' : type === 'fiftyFifty' ? '50' : 'hints'}`);
+            
+            if (type === 'translate') {
+                document.getElementById('question-trans').classList.toggle('hidden');
+            } else if (type === 'fiftyFifty') {
+                const q = quizData[currentIdx];
+                const btns = document.querySelectorAll('.answer-btn');
+                let count = 0;
+                btns.forEach((btn, i) => {
+                    if (i !== q.correct && count < 2) {
+                        btn.style.opacity = '0.3';
+                        btn.disabled = true;
+                        count++;
+                    }
+                });
+            } else if (type === 'hints') {
+                document.querySelectorAll('.khmer-hint').forEach(el => el.classList.toggle('hidden'));
+            }
+            btn.classList.add('power-up-active');
+        }
+
+        function resetPowerUps() {
+            document.querySelectorAll('[id^="btn-p-"]').forEach(b => b.classList.remove('power-up-active'));
+        }
+
+        function playAudio(lang) {
+            const q = quizData[currentIdx];
+            const text = lang === 'kr' ? q.question.replace(/<br>/g, ' ') : q.translation.replace(/<br>/g, ' ');
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang === 'kr' ? 'ko' : 'km'}&client=gtx`;
+            const audio = new Audio(url);
+            audio.play();
+        }
+
+        function playCustomAudio(text) {
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ko&client=gtx`;
+            new Audio(url).play();
+        }
+
+        function showReview() {
+            document.getElementById('app').classList.add('hidden');
+            document.getElementById('review-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            
+            const list = document.getElementById('review-list');
+            userAnswers.forEach((ans, i) => {
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border-l-4 ${ans.ok ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`;
+                item.innerHTML = `
+                    <p class="text-xs font-bold text-gray-400">សំណួរទី ${i+1}</p>
+                    <p class="korean text-sm mb-1">${ans.q}</p>
+                    <p class="text-xs ${ans.ok ? 'text-green-700' : 'text-red-700'}">ចម្លើយរបស់អ្នក: ${ans.user + 1} | ត្រឹមត្រូវ: ${ans.correct + 1}</p>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
