@@ -121,12 +121,12 @@
         }
     </style>
 
-    <!-- Firebase SDK v10 (ទាញយកតាម CDN ដោយផ្ទាល់) -->
+    <!-- Firebase SDK v10 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collectionGroup, query, where, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collectionGroup, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ១. ការកំណត់ Firebase Credentials របស់ Project myapplicationquiz2
+        // ១. Firebase Credentials
         const firebaseConfig = {
             apiKey: "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk",
             authDomain: "myapplicationquiz2.firebaseapp.com",
@@ -140,7 +140,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Document ID គោលដៅ
+        // Document ID ដែលត្រូវស្វែងរក
         const TARGET_DOC_ID = "ZK8tDdrTXvL5QSHmjxCF";
 
         async function initApp() {
@@ -152,20 +152,30 @@
             const quizGrid = document.getElementById("quiz-grid");
 
             try {
-                // ៣. ចាប់យក Document ពី Firestore ដោយស្វែងរក ID "ZK8tDdrTXvL5QSHmjxCF" ក្នុង collectionGroup "lessons"
-                const q = query(
-                    collectionGroup(db, "lessons"),
-                    where("__name__", "==", TARGET_DOC_ID)
-                );
-
-                const snapshot = await getDocs(q);
+                // ៣. ទាញយក Collection Group "lessons" រួចតម្រៀបរក Document ID "ZK8tDdrTXvL5QSHmjxCF" (កែសម្រួលដើម្បីការពារ Error Path)
+                const snapshot = await getDocs(collectionGroup(db, "lessons"));
 
                 if (snapshot.empty) {
+                    loadingBox.innerHTML = `<div class="error-msg">❌ គ្មានទិន្នន័យក្នុង Firebase (Collection "lessons" ទទេ)</div>`;
+                    return;
+                }
+
+                // ស្វែងរក Document ដោយប្រើ Document ID ឬ Field ID
+                let lessonDoc = snapshot.docs.find(d => d.id === TARGET_DOC_ID);
+
+                // បើរកមិនឃើញតាម doc.id ស្វែងរកតាម field `id: "4-6-2"` ឬ ចំណងជើង
+                if (!lessonDoc) {
+                    lessonDoc = snapshot.docs.find(d => 
+                        d.data().id === "4-6-2" || 
+                        (d.data().title && d.data().title.includes("사회통합프로그램 중간평가"))
+                    );
+                }
+
+                if (!lessonDoc) {
                     loadingBox.innerHTML = `<div class="error-msg">❌ រកមិនឃើញទិន្នន័យ (Document ID: ${TARGET_DOC_ID})</div>`;
                     return;
                 }
 
-                const lessonDoc = snapshot.docs[0];
                 const data = lessonDoc.data();
 
                 // បង្ហាញចំណងជើង
@@ -173,12 +183,12 @@
                 headerTitle.textContent = titleText;
                 document.title = titleText;
 
-                // បង្ហាញកូដ HTML ពី Field "response" ចូលក្នុង iFrame
+                // បង្ហាញ HTML ពី field "response"
                 if (data.response) {
                     renderHtmlToIframe(quizIframe, data.response);
                 }
 
-                // ៤. ទាញយក Subcollection "related_quizzes" ប្រសិនបើមាន
+                // ៤. ទាញយក Subcollection "related_quizzes" នៃ Document នោះ
                 const relatedRef = collection(lessonDoc.ref, "related_quizzes");
                 const relatedSnap = await getDocs(relatedRef);
 
@@ -186,7 +196,7 @@
                     relatedSection.style.display = "block";
                     quizGrid.innerHTML = "";
 
-                    // បង្កើតប៊ូតុងដើម (Main Quiz)
+                    // ប៊ូតុងដើម (Main Quiz)
                     const mainBtn = document.createElement("button");
                     mainBtn.className = "quiz-btn active";
                     mainBtn.textContent = "📘 " + titleText;
@@ -196,7 +206,7 @@
                     };
                     quizGrid.appendChild(mainBtn);
 
-                    // បង្កើតប៊ូតុងសំណួររង (Related Quizzes)
+                    // ប៊ូតុងសំណួររង (Related Quizzes)
                     relatedSnap.forEach((rDoc, index) => {
                         const rData = rDoc.data();
                         const btn = document.createElement("button");
@@ -212,7 +222,7 @@
                     });
                 }
 
-                // បង្ហាញផ្ទាំង Content
+                // បង្ហាញ Content
                 loadingBox.style.display = "none";
                 contentBox.style.display = "block";
 
@@ -249,12 +259,10 @@
     </div>
 
     <main id="content-box" class="container">
-        <!-- ផ្ទាំង iFrame បង្ហាញ HTML Quiz -->
         <div class="quiz-view-box">
             <iframe id="quiz-iframe" title="Quiz Content"></iframe>
         </div>
 
-        <!-- ផ្នែកប៊ូតុងផ្លាស់ប្តូរ Quiz (Related Quizzes) -->
         <div id="related-section" class="related-card" style="display: none;">
             <h3>📌 បញ្ជីសំណួរប្រឡង (Quizzes)</h3>
             <div id="quiz-grid" class="quiz-grid"></div>
