@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
-    
+
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,62 +196,88 @@
             padding-bottom: 75px;
         }
 
+        /* --- MODERN PREMIUM APP HEADER REDESIGN --- */
         .app-header {
-            padding: 16px 20px;
+            padding: 16px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        body.dark-theme .app-header {
+            background: rgba(30, 41, 59, 0.85) !important;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.8) !important;
         }
 
-        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-info { display: flex; align-items: center; gap: 14px; }
 
         .avatar {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            background: linear-gradient(135deg, #ffb703, #fb8500);
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+            font-weight: 800;
+            font-size: 1.25rem;
+            box-shadow: 0 6px 16px rgba(251, 133, 0, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.4);
         }
 
-        .greeting h2 { font-size: 1rem; font-weight: 700; }
-        .greeting p { font-size: 0.8rem; opacity: 0.7; }
+        .greeting h2 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px; }
+        .greeting p { font-size: 0.78rem; opacity: 0.75; font-weight: 500; margin-top: 2px; }
 
-        .header-actions { display: flex; gap: 10px; }
+        .header-actions { display: flex; gap: 8px; }
 
         .icon-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
             background: #f1f5f9;
-            border: none;
+            border: 1px solid #e2e8f0;
             color: #475569;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             position: relative;
-            font-size: 1rem;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+        body.dark-theme .icon-btn {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        .icon-btn:hover {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
 
         .badge-dot {
             position: absolute;
-            top: 8px;
-            right: 8px;
+            top: 9px;
+            right: 9px;
             width: 8px;
             height: 8px;
             background-color: #ef4444;
             border-radius: 50%;
+            border: 1.5px solid #ffffff;
         }
+        body.dark-theme .badge-dot { border-color: #1e293b; }
 
         .main-content {
             padding: 16px 20px;
@@ -632,17 +658,102 @@
         .related-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; font-weight: 600; color: #334155; cursor: pointer; text-align: left; transition: all 0.2s; }
         .related-btn.active, .related-btn:hover { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
 
-        /* --- AI CHAT VIEW (DEEPSEEK POWERED) --- */
-        .chat-container { border-radius: 16px; padding: 16px; height: 70vh; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 5px; }
-        .chat-bubble { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; }
-        .chat-bubble.ai { background: #f1f5f9; color: #0f172a; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; }
-        .chat-bubble.user { background: #3b82f6; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .chat-input-bar { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
-        .chat-input { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1.5px solid #cbd5e1; outline: none; font-size: 0.95rem; }
-        .chat-input:focus { border-color: #3b82f6; }
-        .btn-send { background: #3b82f6; color: white; border: none; border-radius: 12px; padding: 12px 18px; font-size: 1.1rem; cursor: pointer; transition: background 0.2s; }
-        .btn-send:hover { background: #2563eb; }
+        /* --- AI & COMMUNITY CHAT VIEW (MODERN SLEEK REDESIGN) --- */
+        .chat-container {
+            border-radius: 20px;
+            padding: 16px;
+            height: 72vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 10px 6px;
+            scroll-behavior: smooth;
+        }
+        .chat-messages::-webkit-scrollbar { width: 5px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(150,150,150,0.3); border-radius: 10px; }
+
+        .chat-bubble {
+            max-width: 82%;
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            animation: fadeInBubble 0.25s ease-out;
+        }
+        @keyframes fadeInBubble {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-bubble.ai, .chat-bubble.other {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            color: #0f172a;
+            align-self: flex-start;
+            border-bottom-left-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        body.dark-theme .chat-bubble.ai, body.dark-theme .chat-bubble.other {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #f8fafc;
+            border-color: #334155;
+        }
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+        .chat-input-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 8px;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+        }
+        body.dark-theme .chat-input-bar {
+            border-color: #334155;
+            background: #1e293b;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            background: transparent;
+            color: inherit;
+        }
+        .btn-send {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-send:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4); }
+        .btn-send:active { transform: scale(0.95); }
 
         /* --- BOTTOM NAV --- */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; display: flex; align-items: center; justify-content: space-around; box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05); z-index: 200; max-width: 600px; margin: 0 auto; }
@@ -658,29 +769,29 @@
     <!-- Firebase SDK v10 (Auth, Firestore, Realtime Sync) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getAuth, 
-            onAuthStateChanged, 
-            signInWithEmailAndPassword, 
-            createUserWithEmailAndPassword, 
-            sendPasswordResetEmail, 
-            signOut 
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail,
+            signOut
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { 
-            getFirestore, 
-            collection, 
-            getDocs, 
-            doc, 
-            setDoc, 
-            getDoc, 
-            addDoc, 
-            deleteDoc, 
-            query, 
-            where, 
-            orderBy, 
-            onSnapshot, 
-            serverTimestamp, 
-            collectionGroup 
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            doc,
+            setDoc,
+            getDoc,
+            addDoc,
+            deleteDoc,
+            query,
+            where,
+            orderBy,
+            onSnapshot,
+            serverTimestamp,
+            collectionGroup
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // Firebase Credentials
@@ -969,6 +1080,20 @@
             });
         }
 
+        window.filterLevels = function(query) {
+            const q = query.toLowerCase();
+            const cards = document.querySelectorAll("#levels-container .level-card");
+            cards.forEach(card => {
+                const title = card.querySelector(".level-title").textContent.toLowerCase();
+                const badge = card.querySelector(".level-badge").textContent.toLowerCase();
+                if (title.includes(q) || badge.includes(q)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        };
+
         async function openLevelLessons(lvl) {
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
@@ -1009,38 +1134,14 @@
                     index++;
                 });
             } else {
-                // Instant Lightning-Fast Demo Lessons (No Loading Lag)
-                const demoLessons = [
-                    { title: `មេរៀនទី ១ ៖ សួស្ដី និងស្គាល់គ្នា (안녕하세요)`, response: `<h3>កម្រិត ${levelNumStr} - មេរៀនទី ១</h3><p>១. អានអត្ថបទសន្ទនា និងរៀនពាក្យសព្ទថ្មី</p><p>២. លំហាត់វេយ្យាករណ៍ និងសំណួរពាក់ព័ន្ធ</p>` },
-                    { title: `មេរៀនទី ២ ៖ ជីវិតប្រចាំថ្ងៃ (일상 생활)`, response: `<h3>កម្រិត ${levelNumStr} - មេរៀនទី ២</h3><p>១. ពេលវេលា និងទីកន្លែង</p><p>២. លំហាត់ប្រឡងសំណួរជ្រើសរើស</p>` },
-                    { title: `មេរៀនទី ៣ ៖ ការទិញទំនិញ និងសេវាកម្ម (쇼핑)`, response: `<h3>កម្រិត ${levelNumStr} - មេរៀនទី ३</h3><p>១. ការសន្ទនាពេលទិញទំនិញ</p><p>២. វិញ្ញាសាអនុវត្តផ្ទាល់</p>` },
-                    { title: `មេរៀនទី ៤ ៖ វប្បធម៌ និងទំនៀមទម្លាប់កូរ៉េ (한국 문화)`, response: `<h3>កម្រិត ${levelNumStr} - មេរៀនទី ៤</h3><p>១. ស្វែងយល់ពីពិធីបុណ្យជាតិកូរ៉េ</p><p>២. សំណួរប្រឡង KIIP ផ្លូវការ</p>` }
-                ];
-
-                demoLessons.forEach((demo, i) => {
-                    const item = document.createElement("div");
-                    item.className = "lesson-card";
-                    item.onclick = () => {
-                        switchSubView('view-quiz');
-                        document.getElementById("quiz-title-display").textContent = demo.title;
-                        renderHtmlToIframe(document.getElementById("quiz-iframe-box"), demo.response);
-                    };
-                    item.innerHTML = `
-                        <div class="lesson-card-info">
-                            <div class="lesson-num-badge">${i + 1}</div>
-                            <div class="lesson-card-title">${demo.title}</div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
-                    `;
-                    listContainer.appendChild(item);
-                });
+                listContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
             }
         }
 
         async function openQuizPractice(lessonDocSnap, lessonTitle) {
             switchSubView('view-quiz');
             document.getElementById("quiz-title-display").textContent = lessonTitle;
-            
+
             const iframe = document.getElementById("quiz-iframe-box");
             const relatedSection = document.getElementById("related-section-box");
             const relatedGrid = document.getElementById("related-grid-box");
@@ -1310,7 +1411,7 @@
 
         let aiChatHistory = [];
         let activeAiPromptMode = "general";
-        
+
         // Runtime Base64 Decoded Built-in Default Key (GitHub Secret Scanner Safe)
         const DEFAULT_DEEPSEEK_KEY = atob("c2stN2QxMmY0NTg1YzI3NDR4M2EyMTg1MjIzMzg5MDIwOTY=");
 
@@ -1508,7 +1609,7 @@
                 onSnapshot(q, (snapshot) => {
                     const msgContainer = document.getElementById("community-chat-messages");
                     if (!msgContainer) return;
-                    
+
                     msgContainer.innerHTML = "";
                     if (snapshot.empty) {
                         msgContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">💬 មិនទាន់មានការពិភាក្សានៅឡើយទេ...<br>ចាប់ផ្ដើមសួរសំណួរមេរៀនដំបូងគេ!</div>`;
@@ -1536,7 +1637,7 @@
             if (!isMe) {
                 const header = document.createElement("div");
                 header.className = "community-msg-header";
-                
+
                 const author = document.createElement("span");
                 author.className = "community-msg-author";
                 author.textContent = "👤 " + (msg.studentId || "សមាជិក KIIP");
@@ -2052,7 +2153,7 @@
 
             <!-- TAB 1: HOME PAGE -->
             <div id="tab-home" class="page-view active">
-                
+
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
                     <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
@@ -2066,10 +2167,14 @@
                         </div>
                     </div>
 
+                    <div class="search-box-row" style="margin-bottom: 16px;">
+                        <input type="text" id="home-search-input" class="form-input" style="padding-left:14px;" placeholder="🔍 ស្វែងរកកម្រិតសិក្សា (ឧ. កម្រិត ១)..." oninput="filterLevels(this.value)">
+                    </div>
+
                     <div class="section-header">
                         <h3>📚 កម្រិតសិក្សាទាំងអស់ (Study Levels 1-5)</h3>
                     </div>
-                    
+
                     <div id="levels-container" class="levels-grid">
                         <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយក...</div>
                     </div>
@@ -2083,6 +2188,10 @@
                         <h3>📗 សៀវភៅលំហាត់ (KIIP Work Books)</h3>
                     </div>
                     <div id="work-books-container" class="books-scroll"></div>
+
+                    <div style="text-align: center; padding: 20px 0; opacity: 0.6; font-size: 0.78rem;">
+                        ✨ KIIP Premium App & Web • Pro Edition 2027
+                    </div>
                 </div>
 
                 <!-- VIEW 1.2: LESSON LIST SCREEN -->
@@ -2338,7 +2447,7 @@
         function switchTab(tabId, el) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            
+
             document.getElementById(tabId).classList.add('active');
             if (el) el.classList.add('active');
             window.scrollTo(0, 0);
