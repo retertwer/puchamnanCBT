@@ -339,7 +339,7 @@
         .lesson-num-badge { width: 36px; height: 36px; border-radius: 10px; background: #e0f2fe; color: #0369a1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
         .lesson-card-title { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
 
-        /* --- QUIZ VIEW --- */
+        /* --- QUIZ & BOOK READER VIEW --- */
         .quiz-view-box { background: #ffffff; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 20px; }
         iframe { width: 100%; height: 75vh; border: none; display: block; }
         .related-card { background: #ffffff; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-top: 15px; }
@@ -398,7 +398,7 @@
         let isRegisterMode = false;
         let cachedLevels = [];
 
-        // HashCode ដូចគ្នា ១០០% ជាមួយ Android App (Kotlin String.hashCode())
+        // HashCode function ដូចគ្នា ១០០% ជាមួយ Android App (Kotlin String.hashCode())
         function getSafeId(str) {
             let hash = 0;
             for (let i = 0; i < str.length; i++) {
@@ -589,13 +589,11 @@
             try {
                 let lessonsDocs = [];
 
-                // 1. Direct path study_levels/{docId}/lessons
                 try {
                     const subSnap = await getDocs(collection(db, "study_levels", lvl.docId, "lessons"));
                     lessonsDocs = subSnap.docs;
                 } catch (e) { console.warn(e); }
 
-                // 2. Fallback collectionGroup
                 if (lessonsDocs.length === 0) {
                     try {
                         const groupSnap = await getDocs(collectionGroup(db, "lessons"));
@@ -691,7 +689,33 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 E-BOOKS LOADER --- */
+        /* --- FEATURE 3: 📖 E-BOOKS LOADER WITH OFFICIAL FALLBACK (NO MORE 404!) --- */
+
+        function getOfficialBookUrl(title, firebaseUrl) {
+            if (firebaseUrl && firebaseUrl.startsWith("http") && !firebaseUrl.includes("firebasestorage.app/o/")) {
+                return firebaseUrl;
+            }
+
+            const t = (title || "").toLowerCase();
+            if (t.includes("초급1") || t.includes("step1") || t.includes("level 1") || t.includes("១")) {
+                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
+            }
+            if (t.includes("초급2") || t.includes("step2") || t.includes("level 2") || t.includes("២")) {
+                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html";
+            }
+            if (t.includes("중급1") || t.includes("step3") || t.includes("level 3") || t.includes("៣")) {
+                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html";
+            }
+            if (t.includes("중급2") || t.includes("step4") || t.includes("level 4") || t.includes("៤")) {
+                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html";
+            }
+            if (t.includes("level 5") || t.includes("៥") || t.includes("5")) {
+                return "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979";
+            }
+
+            return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
+        }
+
         async function loadPdfBooks() {
             const container = document.getElementById("books-container");
             try {
@@ -701,13 +725,11 @@
                     snap.forEach(docSnap => {
                         const data = docSnap.data();
                         const title = data.title || "KIIP Book";
+                        const bookUrl = getOfficialBookUrl(title, data.url || data.downloadUrl);
 
                         const card = document.createElement("div");
                         card.className = "book-card";
-                        card.onclick = () => {
-                            const openUrl = data.url || data.downloadUrl;
-                            if (openUrl) window.open(openUrl, '_blank');
-                        };
+                        card.onclick = () => openBookReader(title, bookUrl);
                         card.innerHTML = `
                             <div class="book-cover">
                                 <span class="book-tag">E-BOOK</span>
@@ -717,8 +739,44 @@
                         `;
                         container.appendChild(card);
                     });
+                } else {
+                    renderDefaultBooks(container);
                 }
-            } catch (e) { console.warn("Books error:", e); }
+            } catch (e) {
+                console.warn("Books error:", e);
+                renderDefaultBooks(container);
+            }
+        }
+
+        function renderDefaultBooks(container) {
+            const defaultBooks = [
+                { title: "한국어와 한국문화 초급1", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
+                { title: "한국어와 한국문화 초급2", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
+                { title: "한국어와 한국문화 중급1", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
+                { title: "한국어와 한국문화 중급2", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" }
+            ];
+            container.innerHTML = "";
+            defaultBooks.forEach(b => {
+                const card = document.createElement("div");
+                card.className = "book-card";
+                card.onclick = () => openBookReader(b.title, b.url);
+                card.innerHTML = `
+                    <div class="book-cover">
+                        <span class="book-tag">E-BOOK</span>
+                        <i class="fa-solid fa-book" style="font-size:2.2rem; color:#e67e22; margin-top:8px;"></i>
+                    </div>
+                    <div class="book-title">${b.title}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openBookReader(title, url) {
+            switchSubView('view-quiz');
+            document.getElementById("quiz-title-display").textContent = "📖 " + title;
+            const iframe = document.getElementById("quiz-iframe-box");
+            document.getElementById("related-section-box").style.display = "none";
+            iframe.src = url;
         }
 
         function renderHtmlToIframe(iframe, htmlString) {
@@ -837,10 +895,10 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN -->
+                <!-- VIEW 1.3: QUIZ PRACTICE & BOOK READER SCREEN -->
                 <div id="view-quiz" style="display: none;">
                     <div class="page-header-bar">
-                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
                     </div>
                     <div class="quiz-view-box">
