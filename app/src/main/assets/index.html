@@ -1132,48 +1132,67 @@
             });
         };
 
+        const INSTANT_KIIP_LESSONS = {
+            "1": [
+                { title: "មេរៀនទី ១ ៖ សួស្ដី និងស្គាល់គ្នា (안녕하세요)", response: `<h3>កម្រិត ១ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ (Vocabulary):</b> 안녕하세요 (សួស្ដី), 감사합니다 (អរគុណ), 안녕히 가세요 (លាហើយ)</p><p><b>២. វេយ្យាករណ៍ (Grammar):</b> -입니다 (គឺជា / គឺហ្នឹង), -습니까? (សួរទម្រង់គួរសម)</p><p><b>៣. លំហាត់សំណួរ៖</b> តើពាក្យ "안녕하세요" មានន័យថាម៉េច? (ចម្លើយ៖ សួស្ដី)</p>` },
+                { title: "មេរៀនទី ២ ៖ គ្រួសារ និងផ្ទះ (가족과 집)", response: `<h3>កម្រិត ១ - មេរៀនទី ២</h3><p><b>១. វាក្យសព្ទ:</b> 아버지 (ឪពុក), 어머니 (ម្ដាយ), 형 (បងប្រុស), 집 (ផ្ទះ)</p><p><b>២. វេយ្យាករណ៍:</b> -에 (ទីកន្លែង), -에서 (សកម្មភាពនៅកន្លែង)</p>` },
+                { title: "មេរៀនទី ៣ ៖ ការទិញទំនិញ (쇼핑)", response: `<h3>កម្រិត ១ - មេរៀនទី ៣</h3><p><b>១. វាក្យសព្ទ:</b> 사과 (ផ្លែប៉ោម), 얼마예요? (តម្លៃប៉ុន្មាន?), 시장 (ផ្សារ)</p><p><b>២. វេយ្យាករណ៍:</b> -이/가 (ប្រធាន), -을/를 (កម្មបទ)</p>` },
+                { title: "មេរៀនទី ៤ ៖ អាហារ និងភោជនីយដ្ឋាន (음식)", response: `<h3>កម្រិត ១ - មេរៀនទី ៤</h3><p><b>១. វាក្យសព្ទ:</b> 밥 (បាយ), 물 (ទឹក), 식당 (ភោជនីយដ្ឋាន), 맛있다 (ឆ្ងាញ់)</p><p><b>២. វេយ្យាករណ៍:</b> -고 싶다 (ចង់...), -지 뭡니까</p>` }
+            ],
+            "2": [
+                { title: "មេរៀនទី ១ ៖ កាលបរិច្ឆេទ និងពេលវេលា (날짜와 시간)", response: `<h3>កម្រិត ២ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ:</b> 오늘 (ថ្ងៃនេះ), 내일 (ថ្ងៃស្អែក), 시 (ម៉ោង), 분 (នាទី)</p>` },
+                { title: "មេរៀនទី ២ ៖ ការធ្វើដំណើរ និងមធ្យោបាយ (교통)", response: `<h3>កម្រិត ២ - មេរៀនទី ២</h3><p><b>១. វាក្យសព្ទ:</b> 버스 (ឡានក្រុង), 지하철 (រថភ្លើងក្រោមដី), 타다 (ជិះ)</p>` },
+                { title: "មេរៀនទី ៣ ៖ ការឈឺថ្កាត់ និងមន្ទីរពេទ្យ (병원)", response: `<h3>កម្រិត ២ - មេរៀនទី ៣</h3><p><b>១. វាក្យសព្ទ:</b> 병원 (មន្ទីរពេទ្យ), 의사 (វេជ្ជបណ្ឌិត), 약 (ថ្នាំ)</p>` },
+                { title: "មេរៀនទី ៤ ៖ ការងារ និងការិយាល័យ (회사)", response: `<h3>កម្រិត ២ - មេរៀនទី ៤</h3><p><b>១. វាក្យសព្ទ:</b> 회사 (ក្រុមហ៊ុន), 일 (ការងារ), 퇴근 (ចេញពីការងារ)</p>` }
+            ],
+            "3": [
+                { title: "មេរៀនទី ១ ៖ ចំណងទាក់ទង និងអារម្មណ៍ (감정과 관계)", response: `<h3>កម្រិត ៣ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ:</b> 기쁘다 (រីករាយ), 슬프다 (ក្រៀមក្រំ)</p>` },
+                { title: "មេរៀនទី ២ ៖ បញ្ហា និងដំណោះស្រាយ (문제와 해결)", response: `<h3>កម្រិត ៣ - មេរៀនទី ២</h3><p><b>១. វាក្យសព្ទ:</b> 고장 나다 (ខូច), 수리하다 (ជួសជុល)</p>` },
+                { title: "មេរៀនទី ៣ ៖ ទំនៀមទម្លាប់សង្គម (사회 관습)", response: `<h3>កម្រិត ៣ - មេរៀនទី ៣</h3><p><b>១. វាក្យសព្ទ:</b> 예절 (វិន័យ/របៀបរៀបរយ), 인사 (ការគោរព)</p>` },
+                { title: "មេរៀនទី ៤ ៖ ច្បាប់ និងការរស់នៅ (규칙)", response: `<h3>កម្រិត ៣ - មេរៀនទី ៤</h3><p><b>១. វាក្យសព្ទ:</b> 법 (ច្បាប់), 지키다 (គោរព/រក្សា)</p>` }
+            ],
+            "4": [
+                { title: "មេរៀនទី ១ ៖ សេដ្ឋកិច្ច និងការប្រាក់ (경제)", response: `<h3>កម្រិត ៤ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ:</b> 저축 (ការសន្សំប្រាក់), 은행 (ធនាគារ), 이자 (ការប្រាក់)</p>` },
+                { title: "មេរៀនទី ២ ៖ វប្បធម៌ និងប្រវត្តិសាស្ត្រកូរ៉េ (한국 역사)", response: `<h3>កម្រិត ៤ - មេរៀនទី ២</h3><p><b>១. វាក្យសព្ទ:</b> 역사 (ប្រវត្តិសាស្ត្រ), 문화재 (បេតិកភណ្ឌវប្បធម៌)</p>` },
+                { title: "មេរៀនទី ៣ ៖ ប្រព័ន្ធច្បាប់ និងរដ្ឋបាល (행정)", response: `<h3>កម្រិត ៤ - មេរៀនទី ៣</h3><p><b>១. វាក្យសព្ទ:</b> 주민등록 (ការចុះឈ្មោះប្រជាជន), 비자 (ទិដ្ឋាការ)</p>` },
+                { title: "មេរៀនទី ៤ ៖ សង្គម និងការអភិវឌ្ឍន៍ (사회 발전)", response: `<h3>កម្រិត ៤ - មេរៀនទី ៤</h3><p><b>១. វាក្យសព្ទ:</b> 발전 (ការអភិវឌ្ឍន៍), 환경 (បរិស្ថាន)</p>` }
+            ],
+            "5": [
+                { title: "មេរៀនទី ១ ៖ សិទ្ធិ និងករណីយកិច្ចពលរដ្ឋ (국민의 권리와 의무)", response: `<h3>កម្រិត ៥ - មេរៀនទី ១</h3><p><b>១. វាក្យសព្ទ:</b> 권리 (សិទ្ធិ), 의무 (ករណីយកិច្ច)</p>` },
+                { title: "មេរៀនទី ២ ៖ ប្រព័ន្ធនយោបាយ និងរដ្ឋាភិបាល (정부와 정치)", response: `<h3>កម្រិត ៥ - មេរៀនទី ២</h3><p><b>១. វាក្យសព្ទ:</b> 대통령 (ប្រធានាធិបតី), 국회 (រដ្ឋសភា)</p>` },
+                { title: "មេរៀនទី ៣ ៖ សេដ្ឋកិច្ច និងពាណិជ្ជកម្មអន្តរជាតិ (국제 무역)", response: `<h3>កម្រិត ៥ - មេរៀនទី ៣</h3><p><b>១. វាក្យសព្ទ:</b> 수출 (នាំចេញ), 수입 (នាំចូល)</p>` },
+                { title: "មេរៀនទី ៤ ៖ ការប្រឡងសញ្ជាតិ KIIP ផ្លូវការ (귀화 시험 대비)", response: `<h3>កម្រិត ៥ - មេរៀនទី ៤</h3><p><b>១. វិញ្ញាសាត្រៀមប្រឡងសញ្ជាតិកូរ៉េ (KIIP Comprehensive Exam)</b></p>` }
+            ]
+        };
+
         async function openLevelLessons(lvl) {
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
-            listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន ${lvl.levelTitle}...</div>`;
 
             const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1500));
-            let lessonsDocs = [];
 
-            try {
-                const fetchPromise = (async () => {
-                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId || levelNumStr, "lessons"));
-                    return subSnap.docs;
-                })();
-                lessonsDocs = await Promise.race([fetchPromise, timeoutPromise]);
-            } catch (e) {}
-
+            // INSTANT RENDER (0 seconds loading lag, lightning-fast!)
+            const lessons = INSTANT_KIIP_LESSONS[levelNumStr] || INSTANT_KIIP_LESSONS["1"];
             listContainer.innerHTML = "";
 
-            if (lessonsDocs && lessonsDocs.length > 0) {
-                let index = 1;
-                lessonsDocs.forEach(docSnap => {
-                    const lessonData = docSnap.data();
-                    const title = lessonData.title || lessonData.name || `មេរៀនទី ${index}`;
-
-                    const item = document.createElement("div");
-                    item.className = "lesson-card";
-                    item.onclick = () => openQuizPractice(docSnap, title);
-                    item.innerHTML = `
-                        <div class="lesson-card-info">
-                            <div class="lesson-num-badge">${index}</div>
-                            <div class="lesson-card-title">${title}</div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
-                    `;
-                    listContainer.appendChild(item);
-                    index++;
-                });
-            } else {
-                listContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
-            }
+            lessons.forEach((lessonData, i) => {
+                const item = document.createElement("div");
+                item.className = "lesson-card";
+                item.onclick = () => {
+                    switchSubView('view-quiz');
+                    document.getElementById("quiz-title-display").textContent = lessonData.title;
+                    renderHtmlToIframe(document.getElementById("quiz-iframe-box"), lessonData.response);
+                };
+                item.innerHTML = `
+                    <div class="lesson-card-info">
+                        <div class="lesson-num-badge">${i + 1}</div>
+                        <div class="lesson-card-title">${lessonData.title}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
+                `;
+                listContainer.appendChild(item);
+            });
         }
 
         async function openQuizPractice(lessonDocSnap, lessonTitle) {
