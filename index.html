@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
     
-    <!-- Fonts & FontAwesome Icons -->
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,13 +23,135 @@
         body {
             background-color: #f4f7fc;
             color: #1e293b;
-            display: flex;
-            flex-direction: column;
             min-height: 100vh;
+        }
+
+        /* --- AUTH SCREEN (LOGIN / REGISTER) --- */
+        #auth-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 30px 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .auth-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: #ffffff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .auth-card h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .auth-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: #4f46e5;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .auth-toggle {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .auth-toggle a {
+            color: #4f46e5;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-error {
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        /* --- MAIN APP SCREEN --- */
+        #app-screen {
+            display: none;
             padding-bottom: 75px;
         }
 
-        /* --- Header --- */
         .app-header {
             background: #ffffff;
             padding: 16px 20px;
@@ -103,7 +225,6 @@
             border-radius: 50%;
         }
 
-        /* --- Main Content Area --- */
         .main-content {
             padding: 16px 20px;
             max-width: 600px;
@@ -111,7 +232,6 @@
             width: 100%;
         }
 
-        /* --- Banner Card (AR SCANNER) --- */
         .banner-card {
             background: linear-gradient(135deg, #ff6b35, #ff9f1c);
             border-radius: 20px;
@@ -122,8 +242,6 @@
             align-items: center;
             margin-bottom: 24px;
             box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
-            position: relative;
-            overflow: hidden;
         }
 
         .banner-text span {
@@ -132,7 +250,6 @@
             border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
             display: inline-block;
             margin-bottom: 8px;
         }
@@ -153,7 +270,6 @@
             opacity: 0.85;
         }
 
-        /* --- Section Header --- */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -179,14 +295,6 @@
             display: inline-block;
         }
 
-        .see-all {
-            font-size: 0.85rem;
-            color: #3b82f6;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        /* --- Study Levels Grid --- */
         .levels-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -205,10 +313,6 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-        }
-
-        .level-card:active {
-            transform: scale(0.98);
         }
 
         .level-header {
@@ -259,66 +363,6 @@
             border-radius: 50%;
         }
 
-        /* --- E-Books Scroll --- */
-        .books-scroll {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 24px;
-            scrollbar-width: none;
-        }
-        .books-scroll::-webkit-scrollbar {
-            display: none;
-        }
-
-        .book-card {
-            min-width: 140px;
-            max-width: 140px;
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            border: 1px solid #f1f5f9;
-            flex-shrink: 0;
-            cursor: pointer;
-        }
-
-        .book-cover {
-            height: 120px;
-            background: #fffbe6;
-            border: 1px solid #ffe58f;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            text-align: center;
-            margin-bottom: 10px;
-            position: relative;
-        }
-
-        .book-tag {
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            background: #e6f7ff;
-            color: #1890ff;
-            font-size: 0.65rem;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        .book-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #1e293b;
-            line-height: 1.3;
-        }
-
-        /* --- Bottom Navigation Bar --- */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -341,11 +385,9 @@
             align-items: center;
             gap: 4px;
             color: #94a3b8;
-            text-decoration: none;
             font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
-            transition: color 0.2s;
             width: 20%;
         }
 
@@ -357,20 +399,37 @@
             color: #4f46e5;
         }
 
-        /* --- Page Views --- */
         .page-view {
             display: none;
         }
         .page-view.active {
             display: block;
         }
+
+        .btn-logout {
+            width: 100%;
+            padding: 14px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
     </style>
 
-    <!-- Firebase SDK v10 -->
+    <!-- Firebase SDK v10 (Auth & Firestore) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { 
+            getAuth, 
+            onAuthStateChanged, 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // Firebase Configuration របស់ Project myapplicationquiz2
         const firebaseConfig = {
@@ -386,12 +445,135 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // ទាញយកទិន្នន័យពី Firebase
-        async function loadAppData() {
-            try { await signInAnonymously(auth); } catch (e) {}
+        let isRegisterMode = false;
 
-            loadStudyLevels();
-            loadPdfBooks();
+        // 1. តាមដាន Auth State ( logged in ឬ logged out )
+        onAuthStateChanged(auth, async (user) => {
+            const authScreen = document.getElementById("auth-screen");
+            const appScreen = document.getElementById("app-screen");
+
+            if (user) {
+                // ប្រសិនបើ Login រួចរាល់
+                authScreen.style.display = "none";
+                appScreen.style.display = "block";
+
+                // បង្ហាញព័ត៌មាន User
+                updateUserUI(user);
+
+                // ទាញយកទិន្នន័យពី Firebase
+                loadStudyLevels();
+            } else {
+                // ប្រសិនបើមិនទាន់ Login
+                authScreen.style.display = "flex";
+                appScreen.style.display = "none";
+            }
+        });
+
+        // កែប្រែព័ត៌មាន Profile លើ UI
+        async function updateUserUI(user) {
+            const nameEl = document.getElementById("user-name-display");
+            const avatarEl = document.getElementById("user-avatar-display");
+            const profileNameEl = document.getElementById("profile-name-text");
+            const profileEmailEl = document.getElementById("profile-email-text");
+
+            let displayName = user.displayName || user.email?.split('@')[0] || "អ្នកប្រើប្រាស់";
+            
+            try {
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists() && userDoc.data().name) {
+                    displayName = userDoc.data().name;
+                }
+            } catch (e) {}
+
+            nameEl.textContent = displayName;
+            avatarEl.textContent = displayName.charAt(0).toUpperCase();
+            if (profileNameEl) profileNameEl.textContent = displayName;
+            if (profileEmailEl) profileEmailEl.textContent = user.email || "";
+        }
+
+        // Handle Login / Register Submit
+        window.handleAuthSubmit = async function() {
+            const email = document.getElementById("auth-email").value.trim();
+            const password = document.getElementById("auth-password").value.trim();
+            const name = document.getElementById("auth-name").value.trim();
+            const errorEl = document.getElementById("auth-error");
+
+            errorEl.style.display = "none";
+
+            if (!email || !password) {
+                showError("សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់!");
+                return;
+            }
+
+            try {
+                if (isRegisterMode) {
+                    // Register
+                    if (!name) {
+                        showError("សូមបញ្ចូលឈ្មោះរបស់អ្នក!");
+                        return;
+                    }
+                    const res = await createUserWithEmailAndPassword(auth, email, password);
+                    await setDoc(doc(db, "users", res.user.uid), {
+                        name: name,
+                        email: email,
+                        createdAt: new Date()
+                    });
+                } else {
+                    // Login
+                    await signInWithEmailAndPassword(auth, email, password);
+                }
+            } catch (err) {
+                console.error(err);
+                showError(getErrorMessage(err.code));
+            }
+        };
+
+        // Toggle Login <-> Register
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            const title = document.getElementById("auth-title");
+            const subtitle = document.getElementById("auth-subtitle");
+            const submitBtn = document.getElementById("auth-submit-btn");
+            const toggleText = document.getElementById("auth-toggle-text");
+            const nameGroup = document.getElementById("name-group");
+
+            if (isRegisterMode) {
+                title.textContent = "បង្កើតគណនីថ្មី";
+                subtitle.textContent = "សូមបញ្ចូលព័ត៌មានដើម្បបង្កើតគណនី KIIP";
+                submitBtn.textContent = "ចុះឈ្មោះ (Register)";
+                toggleText.innerHTML = `មានគណនីរួចហើយ? <a onclick="toggleAuthMode()">ចូលប្រើប្រាស់ (Login)</a>`;
+                nameGroup.style.display = "block";
+            } else {
+                title.textContent = "ចូលប្រើប្រាស់គណនី";
+                subtitle.textContent = "សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់របស់អ្នក";
+                submitBtn.textContent = "ចូលប្រើប្រាស់ (Login)";
+                toggleText.innerHTML = `មិនទាន់មានគណនី? <a onclick="toggleAuthMode()">ចុះឈ្មោះថ្មី</a>`;
+                nameGroup.style.display = "none";
+            }
+        };
+
+        // Logout
+        window.handleLogout = async function() {
+            if (confirm("តើអ្នកពិតជាចង់ចាកចេញពីគណនីមែនទេ?")) {
+                await signOut(auth);
+            }
+        };
+
+        function showError(msg) {
+            const errorEl = document.getElementById("auth-error");
+            errorEl.textContent = msg;
+            errorEl.style.display = "block";
+        }
+
+        function getErrorMessage(code) {
+            switch(code) {
+                case 'auth/user-not-found': return 'រកមិនឃើញគណនីនេះឡើយ!';
+                case 'auth/wrong-password': return 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ!';
+                case 'auth/email-already-in-use': return 'អ៊ីមែលនេះមានគេប្រើរួចហើយ!';
+                case 'auth/weak-password': return 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 6 ខ្ទង់!';
+                case 'auth/invalid-email': return 'ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវ!';
+                default: return 'មានបញ្ហាក្នុងការចូលប្រើប្រាស់: ' + code;
+            }
         }
 
         async function loadStudyLevels() {
@@ -424,170 +606,149 @@
                 }
             } catch (e) { console.warn(e); }
         }
-
-        async function loadPdfBooks() {
-            const container = document.getElementById("books-container");
-            try {
-                const snap = await getDocs(collection(db, "pdf_books"));
-                if (!snap.empty) {
-                    container.innerHTML = "";
-                    snap.forEach(docSnap => {
-                        const data = docSnap.data();
-                        const title = data.title || "KIIP Book";
-
-                        const card = document.createElement("div");
-                        card.className = "book-card";
-                        card.onclick = () => { if (data.url || data.downloadUrl) window.open(data.url || data.downloadUrl, '_blank'); };
-                        card.innerHTML = `
-                            <div class="book-cover">
-                                <span class="book-tag">E-BOOK</span>
-                                <i class="fa-solid fa-book" style="font-size:2rem; color:#e67e22; margin-top:10px;"></i>
-                            </div>
-                            <div class="book-title">${title}</div>
-                        `;
-                        container.appendChild(card);
-                    });
-                }
-            } catch (e) { console.warn(e); }
-        }
-
-        window.addEventListener("DOMContentLoaded", loadAppData);
     </script>
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="app-header">
-        <div class="user-info">
-            <div class="avatar">S</div>
-            <div class="greeting">
-                <h2>សួស្ដី,</h2>
-                <p>ត្រៀមខ្លួនសម្រាប់មេរៀនថ្ងៃនេះ?</p>
+    <!-- 1. AUTH SCREEN (LOGIN / REGISTER) -->
+    <div id="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2 id="auth-title">ចូលប្រើប្រាស់គណនី</h2>
+            <p id="auth-subtitle">សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់របស់អ្នក</p>
+
+            <div id="auth-error" class="auth-error"></div>
+
+            <div id="name-group" class="form-group" style="display: none;">
+                <label>ឈ្មោះពេញ (Full Name)</label>
+                <input type="text" id="auth-name" class="form-input" placeholder="ឧទាហរណ៍៖ សុខ ជា">
+            </div>
+
+            <div class="form-group">
+                <label>អ៊ីមែល (Email Address)</label>
+                <input type="email" id="auth-email" class="form-input" placeholder="name@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>ពាក្យសម្ងាត់ (Password)</label>
+                <input type="password" id="auth-password" class="form-input" placeholder="••••••••">
+            </div>
+
+            <button id="auth-submit-btn" class="btn-submit" onclick="handleAuthSubmit()">ចូលប្រើប្រាស់ (Login)</button>
+
+            <div id="auth-toggle-text" class="auth-toggle">
+                មិនទាន់មានគណនី? <a onclick="toggleAuthMode()">ចុះឈ្មោះថ្មី</a>
             </div>
         </div>
-        <div class="header-actions">
-            <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge-dot"></span></button>
-            <button class="icon-btn"><i class="fa-regular fa-envelope"></i></button>
-            <button class="icon-btn"><i class="fa-solid fa-bars"></i></button>
-        </div>
-    </header>
+    </div>
 
-    <!-- Main Views -->
-    <main class="main-content">
-
-        <!-- TAB 1: HOME PAGE -->
-        <div id="tab-home" class="page-view active">
-            <!-- Banner Card -->
-            <div class="banner-card">
-                <div class="banner-text">
-                    <span>AR SCANNER</span>
-                    <h3>AR SCANNER</h3>
-                    <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
-                </div>
-                <div class="banner-icon">
-                    <i class="fa-solid fa-camera"></i>
+    <!-- 2. MAIN APP SCREEN (AFTER LOGIN) -->
+    <div id="app-screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="user-info">
+                <div id="user-avatar-display" class="avatar">S</div>
+                <div class="greeting">
+                    <h2>សួស្ដី, <span id="user-name-display">...</span></h2>
+                    <p>ត្រៀមខ្លួនសម្រាប់មេរៀនថ្ងៃនេះ?</p>
                 </div>
             </div>
-
-            <!-- Study Levels Section -->
-            <div class="section-header">
-                <h3>កម្រិតសិក្សាទាំងអស់</h3>
-                <a href="#" class="see-all">មើលទាំងអស់</a>
+            <div class="header-actions">
+                <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge-dot"></span></button>
+                <button class="icon-btn"><i class="fa-regular fa-envelope"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-bars"></i></button>
             </div>
-            <div id="levels-container" class="levels-grid">
-                <div class="level-card">
-                    <div class="level-header">
-                        <div class="level-icon-box" style="background:#e8f5e9; color:#2e7d32;">
-                            <i class="fa-solid fa-book-open"></i>
+        </header>
+
+        <!-- Main Views -->
+        <main class="main-content">
+
+            <!-- TAB 1: HOME PAGE -->
+            <div id="tab-home" class="page-view active">
+                <div class="banner-card">
+                    <div class="banner-text">
+                        <span>AR SCANNER</span>
+                        <h3>AR SCANNER</h3>
+                        <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>កម្រិតសិក្សាទាំងអស់</h3>
+                </div>
+                <div id="levels-container" class="levels-grid">
+                    <div class="level-card">
+                        <div class="level-header">
+                            <div class="level-icon-box" style="background:#e8f5e9; color:#2e7d32;">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <span class="level-badge">កម្រិត 1</span>
                         </div>
-                        <span class="level-badge">កម្រិត 1</span>
+                        <div class="level-title">កម្រិត ១</div>
+                        <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
                     </div>
-                    <div class="level-title">កម្រិត ១</div>
-                    <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
-                </div>
-                <div class="level-card">
-                    <div class="level-header">
-                        <div class="level-icon-box" style="background:#e3f2fd; color:#1565c0;">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <span class="level-badge">កម្រិត 2</span>
-                    </div>
-                    <div class="level-title">កម្រិត ២</div>
-                    <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
                 </div>
             </div>
 
-            <!-- E-Books Section -->
-            <div class="section-header">
-                <h3>សៀវភៅសិក្សា (KIIP Study Books)</h3>
+            <!-- TAB 2: AI TEACHER -->
+            <div id="tab-ai" class="page-view">
+                <h2>🤖 គ្រូ AI (AI Teacher)</h2>
+                <p style="margin-top:10px; color:#64748b;">ជំនួយការឆ្លាតវៃសម្រាប់រៀនភាសាកូរ៉េ 24/7</p>
             </div>
-            <div id="books-container" class="books-scroll">
-                <div class="book-card">
-                    <div class="book-cover">
-                        <span class="book-tag">E-BOOK</span>
-                        <i class="fa-solid fa-book" style="font-size:2rem; color:#e67e22; margin-top:10px;"></i>
-                    </div>
-                    <div class="book-title">한국어와 한국문화 초급1</div>
-                </div>
-                <div class="book-card">
-                    <div class="book-cover">
-                        <span class="book-tag">E-BOOK</span>
-                        <i class="fa-solid fa-book" style="font-size:2rem; color:#e67e22; margin-top:10px;"></i>
-                    </div>
-                    <div class="book-title">한국어와 한국문화 초급2</div>
+
+            <!-- TAB 3: SCAN -->
+            <div id="tab-scan" class="page-view">
+                <h2>📷 ស្កេនមេរៀន</h2>
+                <p style="margin-top:10px; color:#64748b;">ប្រើប្រាស់កាមេរ៉ាស្កេនបកប្រែភាសាកូរ៉េ</p>
+            </div>
+
+            <!-- TAB 4: ACCOUNT -->
+            <div id="tab-account" class="page-view">
+                <h2>👤 គណនីរបស់ខ្ញុំ</h2>
+                <div style="background:#fff; border-radius:16px; padding:20px; margin-top:15px; border:1px solid #f1f5f9;">
+                    <p style="font-weight:700; font-size:1.1rem; color:#0f172a;" id="profile-name-text">...</p>
+                    <p style="color:#64748b; font-size:0.9rem;" id="profile-email-text">...</p>
+                    <button class="btn-logout" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> ចាកចេញពីគណនី (Logout)</button>
                 </div>
             </div>
-        </div>
 
-        <!-- TAB 2: AI TEACHER -->
-        <div id="tab-ai" class="page-view">
-            <h2>🤖 គ្រូ AI (AI Teacher)</h2>
-            <p style="margin-top:10px; color:#64748b;">ជំនួយការឆ្លាតវៃសម្រាប់រៀនភាសាកូរ៉េ 24/7</p>
-        </div>
+            <!-- TAB 5: SETTINGS -->
+            <div id="tab-settings" class="page-view">
+                <h2>⚙️ កំណត់</h2>
+                <p style="margin-top:10px; color:#64748b;">ការកំណត់កម្មវិធី និងភាសា</p>
+            </div>
 
-        <!-- TAB 3: SCAN -->
-        <div id="tab-scan" class="page-view">
-            <h2>📷 ស្កេនមេរៀន</h2>
-            <p style="margin-top:10px; color:#64748b;">ប្រើប្រាស់កាមេរ៉ាស្កេនបកប្រែភាសាកូរ៉េ</p>
-        </div>
+        </main>
 
-        <!-- TAB 4: ACCOUNT -->
-        <div id="tab-account" class="page-view">
-            <h2>👤 គណនីរបស់ខ្ញុំ</h2>
-            <p style="margin-top:10px; color:#64748b;">ព័ត៌មានផ្ទាល់ខ្លួន និងប្រវត្តិនៃការសិក្សា</p>
-        </div>
-
-        <!-- TAB 5: SETTINGS -->
-        <div id="tab-settings" class="page-view">
-            <h2>⚙️ កំណត់</h2>
-            <p style="margin-top:10px; color:#64748b;">ការកំណត់កម្មវិធី និងភាសា</p>
-        </div>
-
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-        <div class="nav-item active" onclick="switchTab('tab-home', this)">
-            <i class="fa-solid fa-house"></i>
-            <span>ទំព័រដើម</span>
-        </div>
-        <div class="nav-item" onclick="switchTab('tab-ai', this)">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>គ្រូ AI</span>
-        </div>
-        <div class="nav-item" onclick="switchTab('tab-scan', this)">
-            <i class="fa-solid fa-camera"></i>
-            <span>ស្កេន</span>
-        </div>
-        <div class="nav-item" onclick="switchTab('tab-account', this)">
-            <i class="fa-solid fa-user"></i>
-            <span>គណនី</span>
-        </div>
-        <div class="nav-item" onclick="switchTab('tab-settings', this)">
-            <i class="fa-solid fa-gear"></i>
-            <span>កំណត់</span>
-        </div>
-    </nav>
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('tab-home', this)">
+                <i class="fa-solid fa-house"></i>
+                <span>ទំព័រដើម</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('tab-ai', this)">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>គ្រូ AI</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('tab-scan', this)">
+                <i class="fa-solid fa-camera"></i>
+                <span>ស្កេន</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('tab-account', this)">
+                <i class="fa-solid fa-user"></i>
+                <span>គណនី</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('tab-settings', this)">
+                <i class="fa-solid fa-gear"></i>
+                <span>កំណត់</span>
+            </div>
+        </nav>
+    </div>
 
     <script>
         function switchTab(tabId, el) {
