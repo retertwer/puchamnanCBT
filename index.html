@@ -285,7 +285,7 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL (COVER FROM FIREBASE STORAGE PAGE 1) --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL --- */
         .books-scroll {
             display: flex;
             gap: 16px;
@@ -351,7 +351,7 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: center; }
 
-        /* --- FIREBASE STORAGE 100% BOOK READER VIEW --- */
+        /* --- FIREBASE STORAGE BOOK READER VIEW --- */
         .book-reader-container {
             background: #ffffff;
             border-radius: 16px;
@@ -425,8 +425,10 @@
             border-radius: 8px;
             border: 1px solid #cbd5e1;
             background: white;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.85rem;
+            color: #0f172a;
+            cursor: pointer;
         }
 
         /* --- LESSON LIST VIEW --- */
@@ -506,6 +508,9 @@
         window.currentBookMaxPages = 250;
         window.currentBookLang = "ko-KR";
 
+        let currentLangIndex = 0;
+        let possibleLangsForCurrentSession = [];
+
         function getSafeId(str) {
             let hash = 0;
             for (let i = 0; i < str.length; i++) {
@@ -519,6 +524,16 @@
             if (u.includes('@')) return u;
             const safeId = getSafeId(u);
             return `${safeId}@kiip.app`;
+        }
+
+        function getPossibleLangFolders(langCode) {
+            const l = (langCode || "").toLowerCase();
+            if (l.startsWith("ko") || l.startsWith("kr")) {
+                return ["ko-KR", "ko", "kr-KR", "kr", "ko_KR"];
+            } else if (l.startsWith("km") || l.startsWith("kh")) {
+                return ["km-KH", "km", "kh", "km_KH"];
+            }
+            return [langCode, "ko-KR", "km-KH"];
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -860,13 +875,16 @@
             return item;
         }
 
-        // 100% Firebase Storage Reader with Page Flip (Page 1, 2, 3...)
+        // 100% Firebase Storage Reader with Page Flip & Multi-Lang Fallback
         window.openFirebaseBookReader = function(bookObj) {
             window.currentBookFolder = bookObj.folder;
             window.currentBookTitle = bookObj.title;
             window.currentBookMaxPages = bookObj.maxPages || 250;
             window.currentBookPage = 1;
             window.currentBookLang = "ko-KR";
+
+            const langSelect = document.getElementById("reader-lang-select");
+            if (langSelect) langSelect.value = "ko-KR";
 
             switchSubView('view-book-reader');
             document.getElementById("reader-book-title-display").textContent = "📖 " + window.currentBookTitle;
@@ -888,7 +906,24 @@
 
             pageIndicator.textContent = `${window.currentBookPage} / ${window.currentBookMaxPages}`;
 
-            const path = `shared_translations/${window.currentBookFolder}/${window.currentBookLang}/page (${window.currentBookPage}).jpg`;
+            possibleLangsForCurrentSession = getPossibleLangFolders(window.currentBookLang);
+            currentLangIndex = 0;
+
+            tryLoadImageWithLangIndex();
+        };
+
+        function tryLoadImageWithLangIndex() {
+            const pageImg = document.getElementById("reader-page-img");
+            const pageSpinner = document.getElementById("reader-spinner");
+
+            if (currentLangIndex >= possibleLangsForCurrentSession.length) {
+                pageSpinner.style.display = "none";
+                pageImg.style.display = "block";
+                return;
+            }
+
+            const langFolder = possibleLangsForCurrentSession[currentLangIndex];
+            const path = `shared_translations/${window.currentBookFolder}/${langFolder}/page (${window.currentBookPage}).jpg`;
             const encoded = encodeURIComponent(path);
             const pageUrl = `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encoded}?alt=media`;
 
@@ -898,15 +933,10 @@
                 pageImg.style.display = "block";
             };
             pageImg.onerror = () => {
-                if (window.currentBookLang === "ko-KR") {
-                    const fallbackPath = `shared_translations/${window.currentBookFolder}/ko/page (${window.currentBookPage}).jpg`;
-                    pageImg.src = `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(fallbackPath)}?alt=media`;
-                } else {
-                    pageSpinner.style.display = "none";
-                    pageImg.style.display = "block";
-                }
+                currentLangIndex++;
+                tryLoadImageWithLangIndex();
             };
-        };
+        }
 
         window.prevBookPage = function() {
             if (window.currentBookPage > 1) {
@@ -1067,7 +1097,7 @@
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="reader-book-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">សៀវភៅ E-Book</h3>
-                        <select class="lang-select-btn" onchange="changeBookLang(this.value)">
+                        <select class="lang-select-btn" id="reader-lang-select" onchange="changeBookLang(this.value)">
                             <option value="ko-KR">🇰🇷 កូរ៉េ</option>
                             <option value="km-KH">🇰🇭 ខ្មែរ</option>
                         </select>
