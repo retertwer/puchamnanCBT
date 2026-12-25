@@ -285,7 +285,7 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL (COVER FROM FIREBASE STORAGE PAGE 1) --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL --- */
         .books-scroll {
             display: flex;
             gap: 16px;
@@ -339,71 +339,94 @@
             justify-content: space-between;
         }
 
-        .no-cover-img .cover-img {
-            display: none;
-        }
+        .no-cover-img .cover-img { display: none; }
+        .no-cover-img .fallback-cover-content { display: flex; }
 
-        .no-cover-img .fallback-cover-content {
-            display: flex;
-        }
+        .book-top-tags { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .tag-ebook { background: #ffc107; color: #0f172a; font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; }
+        .tag-level { font-size: 0.72rem; font-weight: 800; }
+        .book-body { text-align: center; margin: auto 0; }
+        .book-subtext { font-size: 0.55rem; color: #ef4444; font-weight: 700; margin-bottom: 4px; }
+        .book-main-title { font-size: 1.15rem; font-weight: 900; color: #1e293b; line-height: 1.25; }
+        .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
+        .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: center; }
 
-        .book-top-tags {
+        /* --- FIREBASE STORAGE BOOK READER VIEW --- */
+        .book-reader-container {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
+            gap: 14px;
+        }
+
+        .book-page-image-wrapper {
             width: 100%;
-        }
-
-        .tag-ebook {
-            background: #ffc107;
-            color: #0f172a;
-            font-size: 0.62rem;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            letter-spacing: 0.5px;
-        }
-
-        .tag-level {
-            font-size: 0.72rem;
-            font-weight: 800;
-        }
-
-        .book-body {
-            text-align: center;
-            margin: auto 0;
-        }
-
-        .book-subtext {
-            font-size: 0.55rem;
-            color: #ef4444;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .book-main-title {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: #1e293b;
-            line-height: 1.25;
-        }
-
-        .book-footer-logo {
+            min-height: 450px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            font-size: 0.52rem;
-            color: #64748b;
-            font-weight: 600;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            position: relative;
         }
 
-        .book-card-label {
-            margin-top: 10px;
-            font-size: 0.88rem;
+        .book-page-img {
+            max-width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .reader-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #f1f5f9;
+            padding: 10px 14px;
+            border-radius: 12px;
+            gap: 10px;
+        }
+
+        .page-nav-btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #3b82f6;
+            color: white;
+            border: none;
             font-weight: 700;
-            color: #1e293b;
-            text-align: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-nav-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .lang-select-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-weight: 600;
+            font-size: 0.85rem;
         }
 
         /* --- LESSON LIST VIEW --- */
@@ -417,7 +440,7 @@
         .lesson-num-badge { width: 36px; height: 36px; border-radius: 10px; background: #e0f2fe; color: #0369a1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
         .lesson-card-title { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
 
-        /* --- QUIZ & BOOK READER VIEW --- */
+        /* --- QUIZ VIEW --- */
         .quiz-view-box { background: #ffffff; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 20px; }
         iframe { width: 100%; height: 75vh; border: none; display: block; }
         .related-card { background: #ffffff; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-top: 15px; }
@@ -475,6 +498,12 @@
 
         let isRegisterMode = false;
         let cachedLevels = [];
+
+        // Global Reader Variables
+        window.currentBookFolder = "";
+        window.currentBookTitle = "";
+        window.currentBookPage = 1;
+        window.currentBookLang = "ko-KR";
 
         function getSafeId(str) {
             let hash = 0;
@@ -765,21 +794,20 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 FIREBASE STORAGE E-BOOKS & COVER LOADER (PAGE 1 AS COVER) --- */
+        /* --- FEATURE 3: 📖 FIREBASE STORAGE 100% BOOK & PAGE READER --- */
 
         const STUDY_BOOKS_LIST = [
-            { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
-            { title: "Study Book Level 2", folder: "Study_Book_Level_2", badge: "초급2", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
-            { title: "Study Book Level 3", folder: "Study_Book_Level_3", badge: "중급1", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
-            { title: "Study Book Level 4", folder: "Study_Book_Level_4", badge: "중급2", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" },
-            { title: "Study Book Level 5", folder: "Study_Book_Level_5", badge: "5단계", color: "#ef4444", url: "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979" }
+            { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981" },
+            { title: "Study Book Level 2", folder: "Study_Book_Level_2", badge: "초급2", color: "#3b82f6" },
+            { title: "Study Book Level 3", folder: "Study_Book_Level_3", badge: "중급1", color: "#f97316" },
+            { title: "Study Book Level 4", folder: "Study_Book_Level_4", badge: "중급2", color: "#a855f7" }
         ];
 
         const WORK_BOOKS_LIST = [
-            { title: "WB Level 1", folder: "Work_Book_Level_1", badge: "초급1 익힘책", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html" },
-            { title: "WB Level 2", folder: "Work_Book_Level_2", badge: "초급2 익힘책", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step2/index.html" },
-            { title: "WB Level 3", folder: "Work_Book_Level_3", badge: "중급1 익힘책", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step3/index.html" },
-            { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step4/index.html" }
+            { title: "WB Level 1", folder: "Work_Book_Level_1", badge: "초급1 익힘책", color: "#10b981" },
+            { title: "WB Level 2", folder: "Work_Book_Level_2", badge: "초급2 익힘책", color: "#3b82f6" },
+            { title: "WB Level 3", folder: "Work_Book_Level_3", badge: "중급1 익힘책", color: "#f97316" },
+            { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7" }
         ];
 
         function getFirebaseCoverUrl(folder, langCode = "ko-KR") {
@@ -792,20 +820,16 @@
             const workContainer = document.getElementById("work-books-container");
 
             studyContainer.innerHTML = "";
-            STUDY_BOOKS_LIST.forEach(book => {
-                studyContainer.appendChild(createBookCoverElement(book));
-            });
+            STUDY_BOOKS_LIST.forEach(book => studyContainer.appendChild(createBookCoverElement(book)));
 
             workContainer.innerHTML = "";
-            WORK_BOOKS_LIST.forEach(book => {
-                workContainer.appendChild(createBookCoverElement(book));
-            });
+            WORK_BOOKS_LIST.forEach(book => workContainer.appendChild(createBookCoverElement(book)));
         }
 
         function createBookCoverElement(book) {
             const item = document.createElement("div");
             item.className = "book-card-item";
-            item.onclick = () => openBookReader(book.title, book.url);
+            item.onclick = () => openFirebaseBookReader(book);
 
             const primaryCoverUrl = getFirebaseCoverUrl(book.folder, "ko-KR");
             const fallbackCoverUrl = getFirebaseCoverUrl(book.folder, "ko");
@@ -835,13 +859,65 @@
             return item;
         }
 
-        function openBookReader(title, url) {
-            switchSubView('view-quiz');
-            document.getElementById("quiz-title-display").textContent = "📖 " + title;
-            const iframe = document.getElementById("quiz-iframe-box");
-            document.getElementById("related-section-box").style.display = "none";
-            iframe.src = url;
-        }
+        window.openFirebaseBookReader = function(bookObj) {
+            window.currentBookFolder = bookObj.folder;
+            window.currentBookTitle = bookObj.title;
+            window.currentBookPage = 1;
+            window.currentBookLang = "ko-KR";
+
+            switchSubView('view-book-reader');
+            document.getElementById("reader-book-title-display").textContent = "📖 " + window.currentBookTitle;
+            loadBookPageFromFirebase();
+        };
+
+        window.loadBookPageFromFirebase = function() {
+            const pageImg = document.getElementById("reader-page-img");
+            const pageSpinner = document.getElementById("reader-spinner");
+            const pageIndicator = document.getElementById("reader-page-indicator");
+            const prevBtn = document.getElementById("reader-prev-btn");
+
+            pageSpinner.style.display = "block";
+            pageImg.style.display = "none";
+
+            prevBtn.disabled = (window.currentBookPage <= 1);
+            pageIndicator.textContent = `ទំព័រទី ${window.currentBookPage}`;
+
+            const path = `shared_translations/${window.currentBookFolder}/${window.currentBookLang}/page (${window.currentBookPage}).jpg`;
+            const encoded = encodeURIComponent(path);
+            const pageUrl = `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encoded}?alt=media`;
+
+            pageImg.src = pageUrl;
+            pageImg.onload = () => {
+                pageSpinner.style.display = "none";
+                pageImg.style.display = "block";
+            };
+            pageImg.onerror = () => {
+                if (window.currentBookLang === "ko-KR") {
+                    const fallbackPath = `shared_translations/${window.currentBookFolder}/ko/page (${window.currentBookPage}).jpg`;
+                    pageImg.src = `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(fallbackPath)}?alt=media`;
+                } else {
+                    pageSpinner.style.display = "none";
+                    pageImg.style.display = "block";
+                }
+            };
+        };
+
+        window.prevBookPage = function() {
+            if (window.currentBookPage > 1) {
+                window.currentBookPage--;
+                loadBookPageFromFirebase();
+            }
+        };
+
+        window.nextBookPage = function() {
+            window.currentBookPage++;
+            loadBookPageFromFirebase();
+        };
+
+        window.changeBookLang = function(langCode) {
+            window.currentBookLang = langCode;
+            loadBookPageFromFirebase();
+        };
 
         function renderHtmlToIframe(iframe, htmlString) {
             const doc = iframe.contentWindow.document;
@@ -859,6 +935,7 @@
             document.getElementById("subview-home").style.display = (viewId === 'subview-home') ? 'block' : 'none';
             document.getElementById("view-lessons").style.display = (viewId === 'view-lessons') ? 'block' : 'none';
             document.getElementById("view-quiz").style.display = (viewId === 'view-quiz') ? 'block' : 'none';
+            document.getElementById("view-book-reader").style.display = (viewId === 'view-book-reader') ? 'block' : 'none';
             window.scrollTo(0, 0);
         };
     </script>
@@ -962,10 +1039,10 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE & BOOK READER SCREEN -->
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN -->
                 <div id="view-quiz" style="display: none;">
                     <div class="page-header-bar">
-                        <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
                     </div>
                     <div class="quiz-view-box">
@@ -974,6 +1051,31 @@
                     <div id="related-section-box" class="related-card" style="display: none;">
                         <h4>📌 វិញ្ញាសាប្រឡងពាក់ព័ន្ធ (Related Quizzes)</h4>
                         <div id="related-grid-box" class="related-grid"></div>
+                    </div>
+                </div>
+
+                <!-- VIEW 1.4: 100% FIREBASE STORAGE BOOK READER VIEW -->
+                <div id="view-book-reader" style="display: none;">
+                    <div class="page-header-bar">
+                        <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
+                        <h3 id="reader-book-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">សៀវភៅ E-Book</h3>
+                        <select class="lang-select-btn" onchange="changeBookLang(this.value)">
+                            <option value="ko-KR">🇰🇷 កូរ៉េ</option>
+                            <option value="km-KH">🇰🇭 ខ្មែរ</option>
+                        </select>
+                    </div>
+
+                    <div class="book-reader-container">
+                        <div class="book-page-image-wrapper">
+                            <div id="reader-spinner" class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកទំព័រ...</div>
+                            <img id="reader-page-img" class="book-page-img" alt="Page view" style="display: none;">
+                        </div>
+
+                        <div class="reader-controls-bar">
+                            <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
+                            <span id="reader-page-indicator" class="page-indicator">ទំព័រទី 1</span>
+                            <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
                     </div>
                 </div>
 
