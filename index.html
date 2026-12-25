@@ -124,7 +124,7 @@
     <!-- Firebase SDK v10 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collectionGroup, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ១. Firebase Credentials
         const firebaseConfig = {
@@ -140,8 +140,49 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Document ID ដែលត្រូវស្វែងរក
+        // Document ID គោលដៅ
         const TARGET_DOC_ID = "ZK8tDdrTXvL5QSHmjxCF";
+
+        // មុខងារស្វែងរក Document ដោយស្វ័យប្រវត្តិ (Smart Multi-Strategy Search)
+        async function fetchTargetLessonDoc() {
+            // វិធីទី ១៖ ចូលតាម Path `study_levels -> {level} -> lessons` (ដូចរូបក្នុង Firebase Console ផ្ទាល់)
+            try {
+                const levelsSnap = await getDocs(collection(db, "study_levels"));
+                for (const levelDoc of levelsSnap.docs) {
+                    const lessonsSnap = await getDocs(collection(levelDoc.ref, "lessons"));
+                    const found = lessonsSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                    if (found) {
+                        return found;
+                    }
+                }
+            } catch (e) {
+                console.warn("Strategy 1 (study_levels) failed:", e);
+            }
+
+            // វិធីទី ២៖ ស្វែងរកតាម collectionGroup "lessons"
+            try {
+                const groupSnap = await getDocs(collectionGroup(db, "lessons"));
+                const found = groupSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                if (found) {
+                    return found;
+                }
+            } catch (e) {
+                console.warn("Strategy 2 (collectionGroup) failed:", e);
+            }
+
+            // វិធីទី ៣៖ ស្វែងរកតាម Root Collection "lessons"
+            try {
+                const rootSnap = await getDocs(collection(db, "lessons"));
+                const found = rootSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                if (found) {
+                    return found;
+                }
+            } catch (e) {
+                console.warn("Strategy 3 (root lessons) failed:", e);
+            }
+
+            return null;
+        }
 
         async function initApp() {
             const loadingBox = document.getElementById("loading-box");
@@ -152,27 +193,11 @@
             const quizGrid = document.getElementById("quiz-grid");
 
             try {
-                // ៣. ទាញយក Collection Group "lessons" រួចតម្រៀបរក Document ID "ZK8tDdrTXvL5QSHmjxCF" (កែសម្រួលដើម្បីការពារ Error Path)
-                const snapshot = await getDocs(collectionGroup(db, "lessons"));
-
-                if (snapshot.empty) {
-                    loadingBox.innerHTML = `<div class="error-msg">❌ គ្មានទិន្នន័យក្នុង Firebase (Collection "lessons" ទទេ)</div>`;
-                    return;
-                }
-
-                // ស្វែងរក Document ដោយប្រើ Document ID ឬ Field ID
-                let lessonDoc = snapshot.docs.find(d => d.id === TARGET_DOC_ID);
-
-                // បើរកមិនឃើញតាម doc.id ស្វែងរកតាម field `id: "4-6-2"` ឬ ចំណងជើង
-                if (!lessonDoc) {
-                    lessonDoc = snapshot.docs.find(d => 
-                        d.data().id === "4-6-2" || 
-                        (d.data().title && d.data().title.includes("사회통합프로그램 중간평가"))
-                    );
-                }
+                // ទាញយក Document
+                const lessonDoc = await fetchTargetLessonDoc();
 
                 if (!lessonDoc) {
-                    loadingBox.innerHTML = `<div class="error-msg">❌ រកមិនឃើញទិន្នន័យ (Document ID: ${TARGET_DOC_ID})</div>`;
+                    loadingBox.innerHTML = `<div class="error-msg">❌ រកមិនឃើញ Document (ID: ${TARGET_DOC_ID}) ក្នុង Firebase ឡើយ</div>`;
                     return;
                 }
 
@@ -188,7 +213,7 @@
                     renderHtmlToIframe(quizIframe, data.response);
                 }
 
-                // ៤. ទាញយក Subcollection "related_quizzes" នៃ Document នោះ
+                // ទាញយក Subcollection "related_quizzes"
                 const relatedRef = collection(lessonDoc.ref, "related_quizzes");
                 const relatedSnap = await getDocs(relatedRef);
 
