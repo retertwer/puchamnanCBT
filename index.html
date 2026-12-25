@@ -457,7 +457,7 @@
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, doc, setDoc, getDoc, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Firebase Credentials
+        // Firebase Credentials របស់ Project myapplicationquiz2
         const firebaseConfig = {
             apiKey: "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk",
             authDomain: "myapplicationquiz2.firebaseapp.com",
@@ -489,20 +489,20 @@
             return `${safeId}@kiip.app`;
         }
 
-        // 1. តាមដាន Auth State
+        // 1. តាមដាន Auth State ស្វ័យប្រវត្តិ
         onAuthStateChanged(auth, async (user) => {
             const authScreen = document.getElementById("auth-screen");
             const appScreen = document.getElementById("app-screen");
 
-            if (user) {
-                // ប្រសិនបើបាន Login
+            // ឆែកមើលតែ User ដែលបាន Login ពិតប្រាកដ (មិនមែន Anonymous)
+            if (user && !user.isAnonymous) {
                 authScreen.style.display = "none";
                 appScreen.style.display = "block";
 
                 updateUserUI(user);
                 loadStudyLevels();
             } else {
-                // ប្រសិនបើមិនទាន់ Login
+                // ប្រសិនបើមិនទាន់ Login ត្រូវបង្ហាញផ្ទាំង Login ជាប់ជានិច្ច មិនឱ្យរលត់ឡើយ
                 authScreen.style.display = "flex";
                 appScreen.style.display = "none";
             }
