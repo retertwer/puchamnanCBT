@@ -1101,20 +1101,45 @@
             listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន ${lvl.levelTitle}...</div>`;
 
             const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1500));
             let lessonsDocs = [];
 
             try {
-                const fetchPromise = (async () => {
+                // 1. Fetch via Collection Group "lessons" (matching level field or path)
+                const groupSnap = await getDocs(collectionGroup(db, "lessons"));
+                const matchedDocs = [];
+                groupSnap.forEach(d => {
+                    const data = d.data();
+                    const levelVal = (data.level || data.levelNumber || "").toString().split(".")[0];
+                    const path = d.ref.path;
+                    if (levelVal === levelNumStr || path.includes(`study_levels/${levelNumStr}/`) || path.includes(`study_levels/${lvl.docId}/`)) {
+                        matchedDocs.push(d);
+                    }
+                });
+
+                if (matchedDocs.length > 0) {
+                    lessonsDocs = matchedDocs;
+                } else {
+                    // 2. Fetch directly from sub-collection study_levels/{level}/lessons
                     const subSnap = await getDocs(collection(db, "study_levels", lvl.docId || levelNumStr, "lessons"));
-                    return subSnap.docs;
-                })();
-                lessonsDocs = await Promise.race([fetchPromise, timeoutPromise]);
-            } catch (e) {}
+                    lessonsDocs = subSnap.docs;
+                }
+            } catch (e) {
+                try {
+                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId || levelNumStr, "lessons"));
+                    lessonsDocs = subSnap.docs;
+                } catch (err) {}
+            }
 
             listContainer.innerHTML = "";
 
             if (lessonsDocs && lessonsDocs.length > 0) {
+                // Sort by ID or title number if available
+                lessonsDocs.sort((a, b) => {
+                    const idA = parseInt(a.data().id || a.data().lessonNumber || "0") || 0;
+                    const idB = parseInt(b.data().id || b.data().lessonNumber || "0") || 0;
+                    return idA - idB;
+                });
+
                 let index = 1;
                 lessonsDocs.forEach(docSnap => {
                     const lessonData = docSnap.data();
