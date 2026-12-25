@@ -122,13 +122,13 @@
         }
     </style>
 
-    <!-- Firebase SDK v10 (Auth & Firestore) -->
+    <!-- Firebase SDK v10 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, collectionGroup, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ១. Firebase Credentials
+        // ១. Firebase Config របស់ Project myapplicationquiz2
         const firebaseConfig = {
             apiKey: "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk",
             authDomain: "myapplicationquiz2.firebaseapp.com",
@@ -154,47 +154,79 @@
             const relatedSection = document.getElementById("related-section");
             const quizGrid = document.getElementById("quiz-grid");
 
+            const debugLogs = [];
+            function log(msg) {
+                console.log(msg);
+                debugLogs.push(msg);
+            }
+
             try {
-                // ជំហានទី ១៖ ចូល Anonymous Auth ស្វ័យប្រវត្តិ ដើម្បឆ្លងកាត់ Security Rules
+                log("1. Connecting Anonymous Auth...");
                 try {
                     await signInAnonymously(auth);
-                } catch (authErr) {
-                    console.warn("Anonymous Auth Warning:", authErr);
+                    log("-> Auth OK");
+                } catch (aErr) {
+                    log("-> Auth Warning: " + aErr.message);
                 }
 
                 let lessonDoc = null;
 
-                // ជំហានទី ២៖ ស្វែងរកតាម collectionGroup "lessons" មុន (លឿនបំផុត)
+                // វិធីទី ១៖ ឆែកមើលក្នុង study_levels
+                log("2. Fetching 'study_levels'...");
                 try {
-                    const groupSnap = await getDocs(collectionGroup(db, "lessons"));
-                    lessonDoc = groupSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                    const levelsSnap = await getDocs(collection(db, "study_levels"));
+                    log(`-> Found ${levelsSnap.size} study_levels docs.`);
+
+                    for (const levelDoc of levelsSnap.docs) {
+                        // ឆែកមើល direct doc ref មុន (ល្បឿនលឿន)
+                        try {
+                            const directRef = doc(db, "study_levels", levelDoc.id, "lessons", TARGET_DOC_ID);
+                            const directSnap = await getDoc(directRef);
+                            if (directSnap.exists()) {
+                                log(`-> Found direct match in level ${levelDoc.id}!`);
+                                lessonDoc = directSnap;
+                                break;
+                            }
+                        } catch (e) {}
+
+                        // បើ direct ref មិនឃើញ ឆែក subcollection lessons
+                        try {
+                            const lessonsSnap = await getDocs(collection(levelDoc.ref, "lessons"));
+                            log(`   Level ${levelDoc.id} has ${lessonsSnap.size} lessons.`);
+                            const match = lessonsSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                            if (match) {
+                                log(`-> Found match in level ${levelDoc.id}!`);
+                                lessonDoc = match;
+                                break;
+                            }
+                        } catch (e) {
+                            log(`   Fetch lessons error: ` + e.message);
+                        }
+                    }
                 } catch (e) {
-                    console.warn("collectionGroup Search Warning:", e);
+                    log("-> Error fetching study_levels: " + e.message);
                 }
 
-                // ជំហានទី ៣៖ ប្រសិនបើស្វែងរកមិនឃើញ ស្វែងរកក្នុង study_levels -> lessons (Parallel Requests)
+                // វិធីទី ២៖ ឆែក collectionGroup('lessons')
                 if (!lessonDoc) {
+                    log("3. Fetching collectionGroup('lessons')...");
                     try {
-                        const levelsSnap = await getDocs(collection(db, "study_levels"));
-                        const promises = levelsSnap.docs.map(levelDoc => 
-                            getDocs(collection(levelDoc.ref, "lessons"))
-                                .then(snap => snap.docs)
-                                .catch(() => [])
-                        );
-                        const results = await Promise.all(promises);
-                        const allDocs = results.flat();
-                        lessonDoc = allDocs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                        const groupSnap = await getDocs(collectionGroup(db, "lessons"));
+                        log(`-> Found ${groupSnap.size} lessons in collectionGroup.`);
+                        lessonDoc = groupSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
                     } catch (e) {
-                        console.warn("study_levels Search Warning:", e);
+                        log("-> collectionGroup Error: " + e.message);
                     }
                 }
 
                 if (!lessonDoc) {
                     loadingBox.innerHTML = `
                         <div class="error-msg">
-                            ⚠️ <strong>រកមិនឃើញ Document (ID: ${TARGET_DOC_ID})</strong><br>
-                            សូមពិនិត្យមើល Firebase Security Rules ក្នុង Firebase Console ៖<br>
-                            <code>allow read, write: if true;</code>
+                            ⚠️ <strong>រកមិនឃើញ Document (ID: ${TARGET_DOC_ID})</strong><br><br>
+                            <div style="text-align:left; font-family:monospace; font-size:0.85rem; background:#fff; padding:10px; border-radius:6px; border:1px solid #fca5a5; max-height:250px; overflow-y:auto;">
+                                <strong>Debug Logs:</strong><br>
+                                ${debugLogs.join("<br>")}
+                            </div>
                         </div>`;
                     return;
                 }
