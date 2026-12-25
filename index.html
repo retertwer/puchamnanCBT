@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
+    <title>KIIP Premium - ចូលប្រើប្រាស់គណនី</title>
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,57 +16,63 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            background-color: #f4f7fc;
-            color: #1e293b;
-            min-height: 100vh;
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
         }
 
         /* --- AUTH SCREEN (LOGIN / REGISTER) --- */
         #auth-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            z-index: 1000;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .auth-card {
             background: #ffffff;
+            color: #0f172a;
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
             border-radius: 24px;
-            padding: 30px 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            padding: 32px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
+            margin: auto;
         }
 
         .auth-logo {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, #ffb703, #fb8500);
             color: #ffffff;
-            border-radius: 20px;
+            border-radius: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            margin: 0 auto 16px auto;
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+            font-size: 2.2rem;
+            margin: 0 auto 18px auto;
+            box-shadow: 0 10px 25px rgba(251, 133, 0, 0.35);
         }
 
         .auth-card h2 {
             font-size: 1.4rem;
+            font-weight: 700;
             color: #0f172a;
             margin-bottom: 6px;
         }
@@ -78,45 +84,62 @@
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             text-align: left;
         }
 
         .form-group label {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: #475569;
             margin-bottom: 6px;
             display: block;
         }
 
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
         .form-input {
             width: 100%;
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid #cbd5e1;
+            padding: 14px 14px 14px 42px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
             font-size: 0.95rem;
+            background-color: #f8fafc;
+            color: #0f172a;
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.2s ease;
         }
 
         .form-input:focus {
-            border-color: #4f46e5;
+            border-color: #fb8500;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(251, 133, 0, 0.15);
         }
 
         .btn-submit {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            padding: 15px;
+            background: linear-gradient(135deg, #ffb703, #fb8500);
             color: #ffffff;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             margin-top: 10px;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-            transition: transform 0.2s;
+            box-shadow: 0 6px 18px rgba(251, 133, 0, 0.3);
+            transition: all 0.2s ease;
         }
 
         .btn-submit:active {
@@ -124,13 +147,13 @@
         }
 
         .auth-toggle {
-            margin-top: 20px;
-            font-size: 0.85rem;
+            margin-top: 22px;
+            font-size: 0.88rem;
             color: #64748b;
         }
 
         .auth-toggle a {
-            color: #4f46e5;
+            color: #fb8500;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
@@ -140,15 +163,18 @@
             background-color: #fee2e2;
             color: #dc2626;
             padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            margin-bottom: 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
             display: none;
+            border: 1px solid #fca5a5;
         }
 
         /* --- MAIN APP SCREEN --- */
         #app-screen {
             display: none;
+            background-color: #f4f7fc;
+            min-height: 100vh;
             padding-bottom: 75px;
         }
 
@@ -429,9 +455,9 @@
             createUserWithEmailAndPassword, 
             signOut 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, doc, setDoc, getDoc, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Firebase Configuration របស់ Project myapplicationquiz2
+        // Firebase Credentials
         const firebaseConfig = {
             apiKey: "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk",
             authDomain: "myapplicationquiz2.firebaseapp.com",
@@ -447,20 +473,33 @@
 
         let isRegisterMode = false;
 
-        // 1. តាមដាន Auth State ( logged in ឬ logged out )
+        // HashCode function ដូចគ្នា ១០០% ជាមួយ Android App (Kotlin String.hashCode())
+        function getSafeId(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) | 0;
+            }
+            return hash.toString().replace(/-/g, 'n');
+        }
+
+        function getAuthEmail(username) {
+            const u = username.trim();
+            if (u.includes('@')) return u;
+            const safeId = getSafeId(u);
+            return `${safeId}@kiip.app`;
+        }
+
+        // 1. តាមដាន Auth State
         onAuthStateChanged(auth, async (user) => {
             const authScreen = document.getElementById("auth-screen");
             const appScreen = document.getElementById("app-screen");
 
             if (user) {
-                // ប្រសិនបើ Login រួចរាល់
+                // ប្រសិនបើបាន Login
                 authScreen.style.display = "none";
                 appScreen.style.display = "block";
 
-                // បង្ហាញព័ត៌មាន User
                 updateUserUI(user);
-
-                // ទាញយកទិន្នន័យពី Firebase
                 loadStudyLevels();
             } else {
                 // ប្រសិនបើមិនទាន់ Login
@@ -469,58 +508,56 @@
             }
         });
 
-        // កែប្រែព័ត៌មាន Profile លើ UI
         async function updateUserUI(user) {
             const nameEl = document.getElementById("user-name-display");
             const avatarEl = document.getElementById("user-avatar-display");
             const profileNameEl = document.getElementById("profile-name-text");
-            const profileEmailEl = document.getElementById("profile-email-text");
+            const profileIdEl = document.getElementById("profile-id-text");
 
-            let displayName = user.displayName || user.email?.split('@')[0] || "អ្នកប្រើប្រាស់";
-            
+            let studentId = user.email?.split('@')[0] || "User";
+
             try {
                 const userDoc = await getDoc(doc(db, "users", user.uid));
-                if (userDoc.exists() && userDoc.data().name) {
-                    displayName = userDoc.data().name;
+                if (userDoc.exists() && userDoc.data().studentId) {
+                    studentId = userDoc.data().studentId;
                 }
             } catch (e) {}
 
-            nameEl.textContent = displayName;
-            avatarEl.textContent = displayName.charAt(0).toUpperCase();
-            if (profileNameEl) profileNameEl.textContent = displayName;
-            if (profileEmailEl) profileEmailEl.textContent = user.email || "";
+            nameEl.textContent = studentId;
+            avatarEl.textContent = studentId.charAt(0).toUpperCase();
+            if (profileNameEl) profileNameEl.textContent = "ឈ្មោះគណនី៖ " + studentId;
+            if (profileIdEl) profileIdEl.textContent = "UID: " + user.uid;
         }
 
-        // Handle Login / Register Submit
         window.handleAuthSubmit = async function() {
-            const email = document.getElementById("auth-email").value.trim();
+            const username = document.getElementById("auth-username").value.trim();
             const password = document.getElementById("auth-password").value.trim();
-            const name = document.getElementById("auth-name").value.trim();
             const errorEl = document.getElementById("auth-error");
 
             errorEl.style.display = "none";
 
-            if (!email || !password) {
-                showError("សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់!");
+            if (!username || !password) {
+                showError("សូមបញ្ចូលឈ្មោះគណនី និងពាក្យសម្ងាត់!");
                 return;
             }
 
+            const fakeEmail = getAuthEmail(username);
+
             try {
                 if (isRegisterMode) {
-                    // Register
-                    if (!name) {
-                        showError("សូមបញ្ចូលឈ្មោះរបស់អ្នក!");
+                    const existSnap = await getDocs(query(collection(db, "users"), where("studentId", "==", username)));
+                    if (!existSnap.empty) {
+                        showError(`ឈ្មោះគណនី "${username}" ត្រូវបានចុះឈ្មោះរួចហើយ!`);
                         return;
                     }
-                    const res = await createUserWithEmailAndPassword(auth, email, password);
+
+                    const res = await createUserWithEmailAndPassword(auth, fakeEmail, password);
                     await setDoc(doc(db, "users", res.user.uid), {
-                        name: name,
-                        email: email,
+                        studentId: username,
                         createdAt: new Date()
                     });
                 } else {
-                    // Login
-                    await signInWithEmailAndPassword(auth, email, password);
+                    await signInWithEmailAndPassword(auth, fakeEmail, password);
                 }
             } catch (err) {
                 console.error(err);
@@ -528,31 +565,26 @@
             }
         };
 
-        // Toggle Login <-> Register
         window.toggleAuthMode = function() {
             isRegisterMode = !isRegisterMode;
             const title = document.getElementById("auth-title");
             const subtitle = document.getElementById("auth-subtitle");
             const submitBtn = document.getElementById("auth-submit-btn");
             const toggleText = document.getElementById("auth-toggle-text");
-            const nameGroup = document.getElementById("name-group");
 
             if (isRegisterMode) {
                 title.textContent = "បង្កើតគណនីថ្មី";
-                subtitle.textContent = "សូមបញ្ចូលព័ត៌មានដើម្បបង្កើតគណនី KIIP";
+                subtitle.textContent = "សូមបញ្ចូល ឈ្មោះគណនី និង ពាក្យសម្ងាត់";
                 submitBtn.textContent = "ចុះឈ្មោះ (Register)";
                 toggleText.innerHTML = `មានគណនីរួចហើយ? <a onclick="toggleAuthMode()">ចូលប្រើប្រាស់ (Login)</a>`;
-                nameGroup.style.display = "block";
             } else {
                 title.textContent = "ចូលប្រើប្រាស់គណនី";
-                subtitle.textContent = "សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់របស់អ្នក";
+                subtitle.textContent = "សូមបញ្ចូល ឈ្មោះគណនី (Student ID) និង ពាក្យសម្ងាត់";
                 submitBtn.textContent = "ចូលប្រើប្រាស់ (Login)";
                 toggleText.innerHTML = `មិនទាន់មានគណនី? <a onclick="toggleAuthMode()">ចុះឈ្មោះថ្មី</a>`;
-                nameGroup.style.display = "none";
             }
         };
 
-        // Logout
         window.handleLogout = async function() {
             if (confirm("តើអ្នកពិតជាចង់ចាកចេញពីគណនីមែនទេ?")) {
                 await signOut(auth);
@@ -569,10 +601,9 @@
             switch(code) {
                 case 'auth/user-not-found': return 'រកមិនឃើញគណនីនេះឡើយ!';
                 case 'auth/wrong-password': return 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ!';
-                case 'auth/email-already-in-use': return 'អ៊ីមែលនេះមានគេប្រើរួចហើយ!';
+                case 'auth/email-already-in-use': return 'ឈ្មោះគណនីនេះមានគេប្រើរួចហើយ!';
                 case 'auth/weak-password': return 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 6 ខ្ទង់!';
-                case 'auth/invalid-email': return 'ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវ!';
-                default: return 'មានបញ្ហាក្នុងការចូលប្រើប្រាស់: ' + code;
+                default: return 'ព័ត៌មានមិនត្រឹមត្រូវ ឬមានបញ្ហា៖ ' + code;
             }
         }
 
@@ -614,26 +645,27 @@
     <div id="auth-screen">
         <div class="auth-card">
             <div class="auth-logo">
-                <i class="fa-solid fa-graduation-cap"></i>
+                <i class="fa-solid fa-user-graduate"></i>
             </div>
             <h2 id="auth-title">ចូលប្រើប្រាស់គណនី</h2>
-            <p id="auth-subtitle">សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់របស់អ្នក</p>
+            <p id="auth-subtitle">សូមបញ្ចូល ឈ្មោះគណនី (Student ID) និង ពាក្យសម្ងាត់</p>
 
             <div id="auth-error" class="auth-error"></div>
 
-            <div id="name-group" class="form-group" style="display: none;">
-                <label>ឈ្មោះពេញ (Full Name)</label>
-                <input type="text" id="auth-name" class="form-input" placeholder="ឧទាហរណ៍៖ សុខ ជា">
-            </div>
-
             <div class="form-group">
-                <label>អ៊ីមែល (Email Address)</label>
-                <input type="email" id="auth-email" class="form-input" placeholder="name@example.com">
+                <label>ឈ្មោះគណនី (Student ID / Username)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="auth-username" class="form-input" placeholder="ឧទាហរណ៍៖ sok123">
+                </div>
             </div>
 
             <div class="form-group">
                 <label>ពាក្យសម្ងាត់ (Password)</label>
-                <input type="password" id="auth-password" class="form-input" placeholder="••••••••">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="auth-password" class="form-input" placeholder="••••••••">
+                </div>
             </div>
 
             <button id="auth-submit-btn" class="btn-submit" onclick="handleAuthSubmit()">ចូលប្រើប្រាស់ (Login)</button>
@@ -646,7 +678,6 @@
 
     <!-- 2. MAIN APP SCREEN (AFTER LOGIN) -->
     <div id="app-screen">
-        <!-- Header -->
         <header class="app-header">
             <div class="user-info">
                 <div id="user-avatar-display" class="avatar">S</div>
@@ -662,7 +693,6 @@
             </div>
         </header>
 
-        <!-- Main Views -->
         <main class="main-content">
 
             <!-- TAB 1: HOME PAGE -->
@@ -712,7 +742,7 @@
                 <h2>👤 គណនីរបស់ខ្ញុំ</h2>
                 <div style="background:#fff; border-radius:16px; padding:20px; margin-top:15px; border:1px solid #f1f5f9;">
                     <p style="font-weight:700; font-size:1.1rem; color:#0f172a;" id="profile-name-text">...</p>
-                    <p style="color:#64748b; font-size:0.9rem;" id="profile-email-text">...</p>
+                    <p style="color:#64748b; font-size:0.8rem; margin-top:4px;" id="profile-id-text">...</p>
                     <button class="btn-logout" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> ចាកចេញពីគណនី (Logout)</button>
                 </div>
             </div>
@@ -725,7 +755,6 @@
 
         </main>
 
-        <!-- Bottom Navigation Bar -->
         <nav class="bottom-nav">
             <div class="nav-item active" onclick="switchTab('tab-home', this)">
                 <i class="fa-solid fa-house"></i>
