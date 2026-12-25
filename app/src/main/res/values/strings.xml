@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KIIP Study Club</string>
+    <string name="home_title">ជ្រើសរើសកម្រិតសិក្សា</string>
+    <string name="settings_title">ការកំណត់ (Settings)</string>
+    <string name="notifications">ការជូនដំណឹង</string>
+    <string name="notifications_desc">បើក/បិទ ការផ្ដល់ដំណឹងផ្សេងៗ</string>
+    <string name="dark_mode">មុខងារពេលយប់ (Dark Mode)</string>
+    <string name="dark_mode_desc">ផ្លាស់ប្តូរពន្លឺអេក្រង់</string>
+    <string name="sound">សំឡេង</string>
+    <string name="sound_desc">បើក/បិទ សំឡេងនៅក្នុងកម្មវិធី</string>
+    <string name="language">ភាសា (Language)</string>
+    <string name="language_desc">ផ្លាស់ប្តូរភាសារបស់កម្មវិធី</string>
+    <string name="about_app">អំពីកម្មវិធី</string>
+    <string name="about_app_desc">KIIP Study Club គឺជាកម្មវិធីជំនួយការសិក្សាដ៏ឆ្លាតវៃ សម្រាប់សិស្សដែលកំពុងរៀបចំខ្លួនប្រឡងក្នុងកម្មវិធីកែសម្រួលសង្គម (KIIP) នៅប្រទេសកូរ៉េ។\n\nគោលបំណងរបស់យើងគឺផ្ដល់ជូននូវ៖\n• វិញ្ញាសាតេស្តសមត្ថភាព (Quizzes) គ្រប់កម្រិត\n• គ្រូបង្គោល AI សម្រាប់ដោះស្រាយរាល់ចម្ងល់មេរៀន\n• ឯកសារសិក្សា PDF និងសៀវភៅការងារពេញលេញ\n• ប្រព័ន្ធតាមដានស្ថិតិនៃការសិក្សា\n\nយើងនៅទីនេះដើម្បីជួយអ្នកឱ្យទទួលបានជោគជ័យ!</string>
+    <string name="developed_by">អភិវឌ្ឍន៍ដោយ៖ KIIP Team</string>
+    <string name="help_support">ជំនួយ និងការគាំទ្រ</string>
+    <string name="privacy_policy">គោលការណ៍ឯកជនភាព</string>
+    <string name="level_1">កម្រិត ១</string>
+    <string name="level_2">កម្រិត ២</string>
+    <string name="level_3">កម្រិត ៣</string>
+    <string name="level_4">កម្រិត ៤</string>
+    <string name="level_5">កម្រិត ៥</string>
+    <string name="welcome_user">សួស្ដី, %1$s</string>
+    <string name="ready_for_lesson">ត្រៀមខ្លួនសម្រាប់មេរៀនថ្ងៃនេះ?</string>
+    <string name="ai_hero_desc">សួររាល់ចម្ងល់របស់អ្នកទៅកាន់គ្រូ AI</string>
+    <string name="start_now">ចាប់ផ្ដើមឥឡូវ</string>
+    <string name="study_books">សៀវភៅសិក្សា (KIIP Study Books)</string>
+    <string name="work_books">សៀវភៅលំហាត់ (KIIP Work Books)</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ទំព័រដើម</string>
+    <string name="nav_ai">គ្រូ AI</string>
+    <string name="nav_stats">ស្ថិតិ</string>
+    <string name="nav_profile">គណនី</string>
+    <string name="nav_settings">កំណត់</string>
+
+    <!-- AI Tutor -->
+    <string name="ai_tutor_title">គ្រូបង្គោល AI</string>
+    <string name="ai_welcome_title">ជំនួយការ KIIP Tutor</string>
+    <string name="ai_welcome_desc">ខ្ញុំអាចជួយអ្នកលើចំណុចជាច្រើនដូចជា៖</string>
+    <string name="ai_point_1">១. ពន្យល់មេរៀន៖ ចាប់ពីកម្រិត ០ ដល់កម្រិត ៥</string>
+    <string name="ai_point_2">២. ភាសាកូរ៉េ៖ ពន្យល់វេយ្យាករណ៍ និងពាក្យសព្ទ</string>
+    <string name="ai_point_3">៣. វប្បធម៌៖ ព័ត៌មានអំពីសង្គម និងច្បាប់កូរ៉េ</string>
+    <string name="ai_point_4">៤. ការត្រៀមប្រឡង៖ ណាំវិញ្ញាសា និងរបៀបឆ្លើយ</string>
+    <string name="ai_start_button">ចាប់ផ្តើមជជែកជាមួយ AI</string>
+    <string name="ai_chat_placeholder">សួរមេរៀននៅទីនេះ...</string>
+    <string name="feature_new">មុខងារថ្មី</string>
+    <string name="feature_call_title">ខលវីដេអូ ស្មូតល្អ</string>
+    <string name="feature_call_desc">ទំនាក់ទំនងជាមួយមិត្តភក្តិ គ្មានការរំខាន រលូនឥតខ្ចោះ</string>
+    <string name="feature_try_now">សាកល្បងឥឡូវនេះ</string>
+    <string name="feature_premium_call">ការខលលំដាប់ Premium</string>
+
+    <!-- Settings -->
+    <string name="settings_general">ការកំណត់ទូទៅ</string>
+    <string name="settings_others">ផ្សេងៗ</string>
+    <string name="settings_version">Version 1.0.0</string>
+    <string name="home_layout_mode">របៀបបង្ហាញកាតនៅទំព័រដើម</string>
+    <string name="animation_style">ចលនាប្តូរផ្ទាំង (Animation)</string>
+    <string name="background_style">ស្ទីលផ្ទៃខាងក្រោយ (Background Style)</string>
+    <string name="edge_lighting">Edge Lighting (Glitter Effect)</string>
+    <string name="app_themes">ជ្រើសរើសពណ៌កម្មវិធី (Themes)</string>
+    <string name="view_all">មើលទាំងអស់</string>
+    <string name="enter_app">ចូលទៅកាន់កម្មវិធី</string>
+    <string name="click_to_view_info">ចុចដើម្បីមើលមាតិកាព័ត៌មាន</string>
+    <string name="all_study_levels">កម្រិតសិក្សាទាំងអស់</string>
+    <string name="all_pdf_lessons">ឯកសារមេរៀន PDF ទាំងអស់</string>
+    <string name="using_mode">កំពុងប្រើ៖ %1$s</string>
+    <string name="default_mode">ធម្មតា (Default)</string>
+
+    <!-- Stats -->
+    <string name="stats_title">ស្ថិតិនៃការសិក្សា</string>
+    <string name="stats_total_progress">វឌ្ឍនភាពសរុប</string>
+    <string name="stats_well_done">ធ្វើបានល្អណាស់! បន្តការខិតខំទៀត</string>
+    <string name="stats_lessons">មេរៀន</string>
+    <string name="stats_total_score">ពិន្ទុសរុប</string>
+    <string name="stats_duration">រយៈពេល</string>
+    <string name="stats_rank">ចំណាត់ថ្នាក់</string>
+    <string name="stats_hours">ម៉ោង</string>
+    <string name="stats_rank_num">លេខ ៥</string>
+    <string name="stats_recent_activity">សកម្មភាពថ្មីៗ</string>
+
+    <!-- Profile -->
+    <string name="profile_title">ព័ត៌មានផ្ទាល់ខ្លួន</string>
+    <string name="profile_user">អ្នកប្រើប្រាស់ KIIP</string>
+    <string name="profile_lessons_done">មេរៀនរៀនរួច</string>
+    <string name="profile_edit">កែប្រែព័ត៌មាន</string>
+    <string name="profile_security">សុវត្ថិភាព</string>
+    <string name="profile_logout">ចាកចេញ</string>
+
+    <string name="action_ok">យល់ព្រម</string>
+    <string name="action_cancel">បោះបង់</string>
+    <string name="action_confirm">បញ្ជាក់</string>
+    <string name="action_delete">លុបចេញ</string>
+    <string name="action_save">រក្សាទុក</string>
+    <string name="action_search">ស្វែងរក</string>
+    <string name="action_add">បន្ថែម</string>
+    <string name="action_back">ត្រឡប់ក្រោយ</string>
+
+    <string name="label_username">Student ID / Username</string>
+    <string name="label_password">លេខសម្ងាត់ (Password)</string>
+    <string name="label_new_password">លេខសម្ងាត់ថ្មី</string>
+    <string name="label_old_password">លេខសម្ងាត់ចាស់</string>
+    <string name="label_forgot_password">ភ្លេចលេខសម្ងាត់?</string>
+    <string name="label_version">Version 1.0.0</string>
+
+    <string name="dialog_logout_title">ចាកចេញពីគណនី?</string>
+    <string name="dialog_logout_desc">តើអ្នកពិតជាចង់ចាកចេញពីកម្មវិធីមែនទេ?</string>
+    <string name="dialog_delete_account_title">លុបគណនីជាអចិន្ត្រៃយ៍?</string>
+    <string name="dialog_delete_account_desc">ការលុបនេះមិនអាចយកមកវិញបានទេ។ រាល់ទិន្នន័យនឹងត្រូវបាត់បង់។</string>
+
+    <string name="feature_ar_scanner">AR SCANNER</string>
+    <string name="feature_ar_desc">បកប្រែសៀវភៅសិក្សាភ្លាមៗតាមកាមេរ៉ា</string>
+    <string name="feature_community">សហគមន៍ (Social)</string>
+    <string name="feature_community_desc">ពិភាក្សា និងសួរសំណួរទៅកាន់សិស្ស KIIP ទាំងអស់</string>
+    <string name="feature_ai_live">구술시험 AI គ្រូហាត់និយាយ</string>
+    <string name="feature_ai_live_desc">ហាត់និយាយ និងត្រៀមប្រឡង 구술시험 ជាមួយ Gemini</string>
+
+    <string name="empty_history">មិនទាន់មានប្រវត្តិការសិក្សានៅឡើយទេ</string>
+    <string name="empty_notifications">មិនមានការជូនដំណឹងទេ</string>
+
+    <string name="action_register">ចុះឈ្មោះឥឡូវនេះ</string>
+    <string name="action_login">ចូលប្រើប្រាស់</string>
+    <string name="history_title">ប្រវត្តិការសិក្សា</string>
+    <string name="search_lessons_placeholder">ស្វែងរកមេរៀន...</string>
+    <string name="profile_account_info">ព័ត៌មានគណនី (ACCOUNT INFO)</string>
+    <string name="profile_identifier">Identifier</string>
+    <string name="profile_created">បានបង្កើតនៅ (Created)</string>
+    <string name="profile_uid">លេខសម្គាល់ (User UID)</string>
+    <string name="profile_uid_copied">បានចម្លង UID ទុកក្នុង Clipboard</string>
+    <string name="profile_edit_full">កែសម្រួលព័ត៌មាន / ប្តូរលេខសម្ងាត់</string>
+    <string name="profile_study_history">ប្រវត្តិការសិក្សា</string>
+    <string name="profile_system_settings">ការកំណត់ប្រព័ន្ធ</string>
+    <string name="profile_delete_account_full">លុបគណនី (Delete Account)</string>
+    <string name="settings_personal_ai">គ្រូបង្គោល AI ផ្ទាល់ខ្លួន</string>
+    <string name="settings_ai_voice">សម្លេងអាន (AI Voice)</string>
+    <string name="settings_ai_voice_desc">អានសំណួរ និងចម្លើយ</string>
+    <string name="settings_google_tts">Google TTS Engine</string>
+    <string name="settings_cloud_voice">Cloud Voice Engine</string>
+    <string name="settings_native_tts">Web Speech API (Native)</string>
+    <string name="settings_device_voice">Native Device Voice</string>
+    <string name="settings_ui_engine">UI Engine</string>
+    <string name="settings_theme_color">ពណ៌កម្មវិធី (Theme Color)</string>
+    <string name="settings_live_bg">រូបភាពផ្ទៃក្រោយ (Live Background)</string>
+    <string name="settings_home_layout">របៀបបង្ហាញទំព័រដើម</string>
+    <string name="settings_anim_engine">ល្បឿន និងចលនា (Animation)</string>
+    <string name="settings_transition_type">ប្រភេទចលនាប្តូរផ្ទាំង</string>
+    <string name="settings_easing_curve">Easing Curve</string>
+    <string name="settings_duration_speed">ល្បឿនបង្ហាញ (%1$dms)</string>
+    <string name="settings_scale_power">កម្រិតពង្រីក (%1$.2fx)</string>
+    <string name="settings_support">ការគាំទ្រ (Support)</string>
+    <string name="settings_rating_title">អរគុណសម្រាប់ការវាយតម្លៃ!</string>
+    <string name="settings_rating_desc">ចុចដើម្បីវាយតម្លៃនៅលើ Play Store</string>
+    <string name="settings_feedback_title">មតិយោបល់ និងសំណូមពរ</string>
+    <string name="settings_feedback_desc">ផ្ដល់គំនិតដើម្បីកែលម្អកម្មវិធី</string>
+    <string name="settings_contact_title">ទំនាក់ទំនងមកយើង</string>
+    <string name="settings_about">អំពីកម្មវិធី</string>
+    <string name="settings_about_desc">ស្វែងយល់បន្ថែមអំពីកម្មវិធីនេះ</string>
+    <string name="action_close">បិទ</string>
+    <string name="level_badge">កម្រិត %1$s</string>
+    <string name="active_engine">ម៉ាស៊ីនដំណើរការ (ACTIVE)</string>
+    <string name="status_offline">រួចរាល់ (Offline)</string>
+    <string name="status_online">មានក្នុងប្រព័ន្ធ (Online)</string>
+    <string name="premium_study_book">សៀវភៅសិក្សា Premium</string>
+    <string name="read_lesson_in_book">ចុចដើម្បីអានមេរៀនក្នុងសៀវភៅ %1$s</string>
+    <string name="no_lessons_found">រកមិនឃើញមេរៀនទេ</string>
+    <string name="ai_live_title_full">ភាសាបកប្រែផ្ទាល់ (AI Live)</string>
+    <string name="ai_live_desc_full">ជ្រើសរើសភាសាសម្រាប់ឱ្យ AI ស្កេនបកប្រែភ្លាមៗ</string>
+    <string name="login_welcome">ចូលប្រើប្រាស់កម្មវិធី</string>
+    <string name="login_subtitle">បន្តការសិក្សាភាសាកូរ៉េរបស់អ្នក</string>
+    <string name="login_register_subtitle">សូមចុះឈ្មោះដើម្បីចាប់ផ្ដើមរៀន</string>
+    <string name="login_already_have_account">មានគណនីរួចហើយ?</string>
+    <string name="login_no_account">មិនទាន់មានគណនី?</string>
+    <string name="login_sign_in_back">ចូលប្រើវិញ</string>
+    <string name="action_create_new">បង្កើតថ្មី</string>
+    <string name="action_switch_lang_text">Switch to English</string>
+    <string name="reset_password_title">Reset លេខសម្ងាត់</string>
+    <string name="reset_password_desc">សូមបញ្ចូល ID និង UID របស់អ្នកដើម្បីកំណត់លេខសម្ងាត់ថ្មី</string>
+    <string name="reset_password_error">សូមបំពេញព័ត៌មានឱ្យគ្រប់គ្រាន់ (Password យ៉ាងតិច ៦ ខ្ទង់)</string>
+    <string name="reset_password_success">ជោគជ័យ! គណនីត្រូវបានបំប្លែង និងផ្ទេរទិន្នន័យរួចរាល់។</string>
+    <string name="reset_password_no_stats">កំណត់លេខសម្ងាត់ថ្មីជោគជ័យ! (តែមិនមានទិន្នន័យចាស់ត្រូវផ្ទេរ)</string>
+    <string name="action_go">Go</string>
+    <string name="baking_title">Baking with Gemini</string>
+    <string name="label_prompt">Prompt</string>
+    <string name="prompt_placeholder">Provide a recipe for the baked goods in the image</string>
+    <string name="image1_description">Cupcake</string>
+    <string name="image2_description">Cookies</string>
+    <string name="image3_description">Cake</string>
+    <string name="results_placeholder">(Results will appear here)</string>
+    <string name="ai_tutor_menu">Menu គ្រូ AI</string>
+    <string name="new_chat">ការជជែកថ្មី</string>
+    <string name="search_chat">ស្វែងរកការជជែក</string>
+    <string name="recent_chats">ការជជែកថ្មីៗ</string>
+    <string name="no_recent_chats">មិនទាន់មានការជជែកទេ</string>
+    <string name="pin_chat">Pin ការសន្ទនានេះ</string>
+    <string name="unpin_chat">ដកការ Pin (Unpin)</string>
+    <string name="delete_chat">លុបការសន្ទនា (Delete)</string>
+    <string name="recent_quizzes">វិញ្ញាសាថ្មីៗ</string>
+</resources>

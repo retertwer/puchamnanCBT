@@ -1,0 +1,18 @@
+Index: app/src/main/java/com/example/myapplicationquiz2/MainActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/myapplicationquiz2/MainActivity.kt b/app/src/main/java/com/example/myapplicationquiz2/MainActivity.kt
+--- a/app/src/main/java/com/example/myapplicationquiz2/MainActivity.kt
++++ b/app/src/main/java/com/example/myapplicationquiz2/MainActivity.kt	(date 1780768675384)
+@@ -768,6 +768,9 @@
+ 
+ object NotificationStore {
+     val notifications: SnapshotStateList<AppNotification> = mutableStateListOf()
++    fun addNotification(notification: AppNotification) {
++        notifications.add(0, notification) // Add to top of list
++    }
+     fun clearAll() { notifications.clear() }
+ }
+ 

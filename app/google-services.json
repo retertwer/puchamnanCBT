@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "671987829930",
+    "project_id": "myapplicationquiz2",
+    "storage_bucket": "myapplicationquiz2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:671987829930:android:4aa01205d53f46791514d3",
+        "android_client_info": {
+          "package_name": "com.kiip.premium.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKkshcHmprz7e43XrwrA1nxOp6JgAq2bk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

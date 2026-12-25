@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KIIP Study Club</string>
+    <string name="home_title">Select Study Level</string>
+    <string name="settings_title">Settings</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_desc">Turn on/off all notifications</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="dark_mode_desc">Change screen brightness</string>
+    <string name="sound">Sound</string>
+    <string name="sound_desc">Turn on/off in-app sounds</string>
+    <string name="language">Language</string>
+    <string name="language_desc">Change app language</string>
+    <string name="about_app">About App</string>
+    <string name="about_app_desc">KIIP Study Club is a smart study companion for students preparing for the Korea Immigration and Integration Program (KIIP).\n\nOur goal is to provide:\n• Competency Quizzes for all levels\n• AI Tutor for lesson explanations\n• Full PDF Lessons and Workbooks\n• Study Statistics tracking system\n\nWe are here to ensure your success!</string>
+    <string name="developed_by">Developed by: KIIP Team</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="level_1">Level 1</string>
+    <string name="level_2">Level 2</string>
+    <string name="level_3">Level 3</string>
+    <string name="level_4">Level 4</string>
+    <string name="level_5">Level 5</string>
+    <string name="welcome_user">Hello, %1$s</string>
+    <string name="ready_for_lesson">Ready for today\'s lesson?</string>
+    <string name="ai_hero_desc">Ask any questions to AI Tutor</string>
+    <string name="start_now">Start Now</string>
+    <string name="study_books">KIIP Study Books</string>
+    <string name="work_books">KIIP Work Books</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">HOME</string>
+    <string name="nav_ai">AI TUTOR</string>
+    <string name="nav_stats">STATS</string>
+    <string name="nav_profile">PROFILE</string>
+    <string name="nav_settings">SET</string>
+
+    <!-- AI Tutor -->
+    <string name="ai_tutor_title">AI TUTOR</string>
+    <string name="ai_welcome_title">KIIP Tutor Assistant</string>
+    <string name="ai_welcome_desc">I can help you with many things such as:</string>
+    <string name="ai_point_1">1. Lesson Explanation: Level 0 to 5</string>
+    <string name="ai_point_2">2. Korean Language: Grammar and Vocabulary</string>
+    <string name="ai_point_3">3. Culture: Social and Legal information</string>
+    <string name="ai_point_4">4. Exam Prep: Guidance and practice</string>
+    <string name="ai_start_button">Start Chatting with AI</string>
+    <string name="ai_chat_placeholder">Ask a question here...</string>
+    <string name="feature_new">NEW FEATURE</string>
+    <string name="feature_call_title">Smooth Video Calls</string>
+    <string name="feature_call_desc">Connect with friends seamlessly without interruption</string>
+    <string name="feature_try_now">Try it now</string>
+    <string name="feature_premium_call">PREMIUM CALL</string>
+
+    <!-- Settings -->
+    <string name="settings_general">General Settings</string>
+    <string name="settings_others">Others</string>
+    <string name="settings_version">Version 1.0.0</string>
+    <string name="home_layout_mode">Home Layout Mode</string>
+    <string name="animation_style">Animation Style</string>
+    <string name="background_style">Background Style</string>
+    <string name="edge_lighting">Edge Lighting Effect</string>
+    <string name="app_themes">App Themes</string>
+    <string name="view_all">View All</string>
+    <string name="enter_app">Enter App</string>
+    <string name="click_to_view_info">Click to view information</string>
+    <string name="all_study_levels">All Study Levels</string>
+    <string name="all_pdf_lessons">All PDF Lessons</string>
+    <string name="using_mode">Using: %1$s</string>
+    <string name="default_mode">Default</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Study Statistics</string>
+    <string name="stats_total_progress">Total Progress</string>
+    <string name="stats_well_done">Well done! Keep it up</string>
+    <string name="stats_lessons">Lessons</string>
+    <string name="stats_total_score">Total Score</string>
+    <string name="stats_duration">Duration</string>
+    <string name="stats_rank">Rank</string>
+    <string name="stats_hours">Hours</string>
+    <string name="stats_rank_num">No. 5</string>
+    <string name="stats_recent_activity">Recent Activity</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Personal Profile</string>
+    <string name="profile_user">KIIP User</string>
+    <string name="profile_lessons_done">Lessons Completed</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_security">Security</string>
+    <string name="profile_logout">Logout</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Remove</string>
+    <string name="action_save">Save</string>
+    <string name="action_search">Search</string>
+    <string name="action_add">Add</string>
+    <string name="action_back">Back</string>
+
+    <string name="label_username">Student ID / Username</string>
+    <string name="label_password">Password</string>
+    <string name="label_new_password">New Password</string>
+    <string name="label_old_password">Old Password</string>
+    <string name="label_forgot_password">Forgot Password?</string>
+    <string name="label_version">Version 1.0.0</string>
+
+    <string name="dialog_logout_title">Logout Account?</string>
+    <string name="dialog_logout_desc">Are you sure you want to logout from the app?</string>
+    <string name="dialog_delete_account_title">Delete Account Permanently?</string>
+    <string name="dialog_delete_account_desc">This action cannot be undone. All data will be lost.</string>
+
+    <string name="feature_ar_scanner">AR SCANNER</string>
+    <string name="feature_ar_desc">Instantly translate textbooks via camera</string>
+    <string name="feature_community">Global Community</string>
+    <string name="feature_community_desc">Discuss and ask questions to all KIIP students</string>
+    <string name="feature_ai_live">구술시험 AI Speaking Coach</string>
+    <string name="feature_ai_live_desc">Practice for KIIP 구술시험 speaking test with Gemini</string>
+
+    <string name="empty_history">No study history yet</string>
+    <string name="empty_notifications">No notifications yet</string>
+
+    <string name="action_register">Register Now</string>
+    <string name="action_login">Login</string>
+    <string name="history_title">Study History</string>
+    <string name="search_lessons_placeholder">Search lessons...</string>
+    <string name="profile_account_info">ACCOUNT INFO</string>
+    <string name="profile_identifier">Identifier</string>
+    <string name="profile_created">Created At</string>
+    <string name="profile_uid">User UID</string>
+    <string name="profile_uid_copied">UID copied to clipboard</string>
+    <string name="profile_edit_full">Edit Profile / Change Password</string>
+    <string name="profile_study_history">Study History</string>
+    <string name="profile_system_settings">System Settings</string>
+    <string name="profile_delete_account_full">Delete Account</string>
+    <string name="settings_personal_ai">Personal AI Tutor</string>
+    <string name="settings_ai_voice">AI Voice Reading</string>
+    <string name="settings_ai_voice_desc">Read questions and answers</string>
+    <string name="settings_google_tts">Google TTS Engine</string>
+    <string name="settings_cloud_voice">Cloud Voice Engine</string>
+    <string name="settings_native_tts">Web Speech API (Native)</string>
+    <string name="settings_device_voice">Native Device Voice</string>
+    <string name="settings_ui_engine">UI Engine</string>
+    <string name="settings_theme_color">Theme Color</string>
+    <string name="settings_live_bg">Live Background</string>
+    <string name="settings_home_layout">Home Layout</string>
+    <string name="settings_anim_engine">Animation Engine</string>
+    <string name="settings_transition_type">Transition Type</string>
+    <string name="settings_easing_curve">Easing Curve</string>
+    <string name="settings_duration_speed">Duration Speed (%1$dms)</string>
+    <string name="settings_scale_power">Scale Power (%1$.2fx)</string>
+    <string name="settings_support">Support</string>
+    <string name="settings_rating_title">Thank you for the rating!</string>
+    <string name="settings_rating_desc">Tap to update your review on the Play Store</string>
+    <string name="settings_feedback_title">Feedback &amp; Suggestions</string>
+    <string name="settings_feedback_desc">Share ideas to help us improve</string>
+    <string name="settings_contact_title">Contact Us</string>
+    <string name="settings_about">About App</string>
+    <string name="settings_about_desc">Learn more about this application</string>
+    <string name="action_close">Close</string>
+    <string name="level_badge">LVL %1$s</string>
+    <string name="active_engine">ACTIVE ENGINE</string>
+    <string name="status_offline">Ready (Offline)</string>
+    <string name="status_online">In Cloud (Online)</string>
+    <string name="premium_study_book">Premium Study Book</string>
+    <string name="read_lesson_in_book">Click to read lesson in book %1$s</string>
+    <string name="no_lessons_found">No lessons found</string>
+    <string name="ai_live_title_full">AI Live Translation</string>
+    <string name="ai_live_desc_full">Select a language for AI instant scan and translation</string>
+    <string name="login_welcome">Sign In to Application</string>
+    <string name="login_subtitle">Continue your Korean learning journey</string>
+    <string name="login_register_subtitle">Please register to start learning</string>
+    <string name="login_already_have_account">Already have an account?</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_sign_in_back">Login back</string>
+    <string name="action_create_new">Create new</string>
+    <string name="action_switch_lang_text">한국어로 전환</string>
+    <string name="reset_password_title">Reset Password</string>
+    <string name="reset_password_desc">Please enter your ID and UID to set a new password</string>
+    <string name="reset_password_error">Please fill all fields (Password min 6 digits)</string>
+    <string name="reset_password_success">Success! Account migrated and data transferred.</string>
+    <string name="reset_password_no_stats">Success! (But no old data found to transfer)</string>
+    <string name="action_go">Go</string>
+    <string name="ai_tutor_menu">AI Tutor Menu</string>
+    <string name="new_chat">New Chat</string>
+    <string name="search_chat">Search Chat</string>
+    <string name="recent_chats">Recent Chats</string>
+    <string name="no_recent_chats">No recent chats</string>
+    <string name="pin_chat">Pin Conversation</string>
+    <string name="unpin_chat">Unpin Conversation</string>
+    <string name="delete_chat">Delete Conversation</string>
+    <string name="recent_quizzes">Recent Quizzes</string>
+</resources>
