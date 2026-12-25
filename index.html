@@ -118,12 +118,14 @@
             text-align: center;
             margin: 20px;
             border: 1px solid #fca5a5;
+            line-height: 1.6;
         }
     </style>
 
-    <!-- Firebase SDK v10 -->
+    <!-- Firebase SDK v10 (Auth & Firestore) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, collectionGroup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ១. Firebase Credentials
@@ -138,52 +140,11 @@
 
         // ២. បើកដំណើរការ Firebase
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
 
         // Document ID គោលដៅ
         const TARGET_DOC_ID = "ZK8tDdrTXvL5QSHmjxCF";
-
-        // មុខងារស្វែងរក Document ក្នុងល្បឿនលឿន (High-Speed Parallel Fetching)
-        async function fetchTargetLessonDocFast() {
-            try {
-                // 1. ទាញយក Level documents ទាំងអស់
-                const levelsSnap = await getDocs(collection(db, "study_levels"));
-                
-                // 2. ទាញយក Subcollections ទាំងអស់ស្របគ្នាក្នុងពេលតែមួយ (Parallel Requests)
-                const lessonsPromises = levelsSnap.docs.map(levelDoc => 
-                    getDocs(collection(levelDoc.ref, "lessons"))
-                        .then(snap => snap.docs)
-                        .catch(() => [])
-                );
-
-                const allLessonsDocsArrays = await Promise.all(lessonsPromises);
-                const allLessonDocs = allLessonsDocsArrays.flat();
-
-                // 3. ស្វែងរក Document ID "ZK8tDdrTXvL5QSHmjxCF"
-                let found = allLessonDocs.find(d => d.id === TARGET_DOC_ID);
-                
-                if (!found) {
-                    found = allLessonDocs.find(d => 
-                        d.data().id === "4-6-2" || 
-                        (d.data().title && d.data().title.includes("사회통합프로그램 중간평가"))
-                    );
-                }
-
-                if (found) return found;
-
-            } catch (e) {
-                console.warn("Parallel fetch error:", e);
-            }
-
-            // Fallback: collectionGroup
-            try {
-                const groupSnap = await getDocs(collectionGroup(db, "lessons"));
-                const found = groupSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
-                if (found) return found;
-            } catch (e) {}
-
-            return null;
-        }
 
         async function initApp() {
             const loadingBox = document.getElementById("loading-box");
@@ -194,11 +155,47 @@
             const quizGrid = document.getElementById("quiz-grid");
 
             try {
-                // ទាញយក Document ក្នុងល្បឿនលឿន
-                const lessonDoc = await fetchTargetLessonDocFast();
+                // ជំហានទី ១៖ ចូល Anonymous Auth ស្វ័យប្រវត្តិ ដើម្បឆ្លងកាត់ Security Rules
+                try {
+                    await signInAnonymously(auth);
+                } catch (authErr) {
+                    console.warn("Anonymous Auth Warning:", authErr);
+                }
+
+                let lessonDoc = null;
+
+                // ជំហានទី ២៖ ស្វែងរកតាម collectionGroup "lessons" មុន (លឿនបំផុត)
+                try {
+                    const groupSnap = await getDocs(collectionGroup(db, "lessons"));
+                    lessonDoc = groupSnap.docs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                } catch (e) {
+                    console.warn("collectionGroup Search Warning:", e);
+                }
+
+                // ជំហានទី ៣៖ ប្រសិនបើស្វែងរកមិនឃើញ ស្វែងរកក្នុង study_levels -> lessons (Parallel Requests)
+                if (!lessonDoc) {
+                    try {
+                        const levelsSnap = await getDocs(collection(db, "study_levels"));
+                        const promises = levelsSnap.docs.map(levelDoc => 
+                            getDocs(collection(levelDoc.ref, "lessons"))
+                                .then(snap => snap.docs)
+                                .catch(() => [])
+                        );
+                        const results = await Promise.all(promises);
+                        const allDocs = results.flat();
+                        lessonDoc = allDocs.find(d => d.id === TARGET_DOC_ID || d.data().id === "4-6-2");
+                    } catch (e) {
+                        console.warn("study_levels Search Warning:", e);
+                    }
+                }
 
                 if (!lessonDoc) {
-                    loadingBox.innerHTML = `<div class="error-msg">❌ រកមិនឃើញ Document (ID: ${TARGET_DOC_ID}) ក្នុង Firebase ឡើយ</div>`;
+                    loadingBox.innerHTML = `
+                        <div class="error-msg">
+                            ⚠️ <strong>រកមិនឃើញ Document (ID: ${TARGET_DOC_ID})</strong><br>
+                            សូមពិនិត្យមើល Firebase Security Rules ក្នុង Firebase Console ៖<br>
+                            <code>allow read, write: if true;</code>
+                        </div>`;
                     return;
                 }
 
@@ -248,7 +245,7 @@
                     });
                 }
 
-                // បង្ហាញ Content ភ្លាមៗ
+                // បង្ហាញ Content
                 loadingBox.style.display = "none";
                 contentBox.style.display = "block";
 
