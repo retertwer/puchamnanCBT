@@ -285,7 +285,7 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL (EXACT APP COVER DESIGN) --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL (COVER FROM FIREBASE STORAGE PAGE 1) --- */
         .books-scroll {
             display: flex;
             gap: 16px;
@@ -316,14 +316,35 @@
             height: 195px;
             background: #ffffff;
             border-radius: 16px;
-            padding: 12px 10px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-            border: 1px solid #f1f5f9;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            padding: 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
             position: relative;
             overflow: hidden;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fallback-cover-content {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 12px 10px;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .no-cover-img .cover-img {
+            display: none;
+        }
+
+        .no-cover-img .fallback-cover-content {
+            display: flex;
         }
 
         .book-top-tags {
@@ -358,7 +379,6 @@
             color: #ef4444;
             font-weight: 700;
             margin-bottom: 4px;
-            letter-spacing: -0.2px;
         }
 
         .book-main-title {
@@ -481,7 +501,7 @@
 
                 updateUserUI(user);
                 loadStudyLevels();
-                loadPdfBooks();
+                renderAppBooks();
             } else {
                 authScreen.style.display = "flex";
                 appScreen.style.display = "none";
@@ -745,136 +765,69 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 E-BOOKS & WORKBOOKS COVER RENDERER (NO MORE 404!) --- */
+        /* --- FEATURE 3: 📖 FIREBASE STORAGE E-BOOKS & COVER LOADER (PAGE 1 AS COVER) --- */
 
-        function getOfficialBookUrl(title, firebaseUrl) {
-            const t = (title || "").toLowerCase();
-            const isWorkBook = t.includes("work") || t.includes("wb") || t.includes("익힘책") || t.includes("លំហាត់");
+        const STUDY_BOOKS_LIST = [
+            { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
+            { title: "Study Book Level 2", folder: "Study_Book_Level_2", badge: "초급2", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
+            { title: "Study Book Level 3", folder: "Study_Book_Level_3", badge: "중급1", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
+            { title: "Study Book Level 4", folder: "Study_Book_Level_4", badge: "중급2", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" },
+            { title: "Study Book Level 5", folder: "Study_Book_Level_5", badge: "5단계", color: "#ef4444", url: "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979" }
+        ];
 
-            if (isWorkBook) {
-                if (t.includes("1") || t.includes("១") || t.includes("step1") || t.includes("초급1")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html";
-                }
-                if (t.includes("2") || t.includes("២") || t.includes("step2") || t.includes("초급2")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step2/index.html";
-                }
-                if (t.includes("3") || t.includes("៣") || t.includes("step3") || t.includes("중급1")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step3/index.html";
-                }
-                if (t.includes("4") || t.includes("៤") || t.includes("step4") || t.includes("중급2")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step4/index.html";
-                }
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html";
-            } else {
-                if (t.includes("1") || t.includes("១") || t.includes("step1") || t.includes("초급1")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
-                }
-                if (t.includes("2") || t.includes("២") || t.includes("step2") || t.includes("초급2")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html";
-                }
-                if (t.includes("3") || t.includes("៣") || t.includes("step3") || t.includes("중급1")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html";
-                }
-                if (t.includes("4") || t.includes("៤") || t.includes("step4") || t.includes("중급2")) {
-                    return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html";
-                }
-                if (t.includes("5") || t.includes("៥") || t.includes("step5")) {
-                    return "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979";
-                }
-                
-                if (firebaseUrl && firebaseUrl.startsWith("http") && !firebaseUrl.includes("firebasestorage")) {
-                    return firebaseUrl;
-                }
+        const WORK_BOOKS_LIST = [
+            { title: "WB Level 1", folder: "Work_Book_Level_1", badge: "초급1 익힘책", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html" },
+            { title: "WB Level 2", folder: "Work_Book_Level_2", badge: "초급2 익힘책", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step2/index.html" },
+            { title: "WB Level 3", folder: "Work_Book_Level_3", badge: "중급1 익힘책", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step3/index.html" },
+            { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step4/index.html" }
+        ];
 
-                return "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html";
-            }
+        function getFirebaseCoverUrl(folder, langCode = "ko-KR") {
+            const path = `shared_translations/${folder}/${langCode}/page (1).jpg`;
+            return `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(path)}?alt=media`;
         }
 
-        async function loadPdfBooks() {
+        function renderAppBooks() {
             const studyContainer = document.getElementById("study-books-container");
             const workContainer = document.getElementById("work-books-container");
 
-            try {
-                const snap = await getDocs(collection(db, "pdf_books"));
-                if (!snap.empty) {
-                    studyContainer.innerHTML = "";
-                    workContainer.innerHTML = "";
+            studyContainer.innerHTML = "";
+            STUDY_BOOKS_LIST.forEach(book => {
+                studyContainer.appendChild(createBookCoverElement(book));
+            });
 
-                    snap.forEach(docSnap => {
-                        const data = docSnap.data();
-                        const title = data.title || "KIIP Book";
-                        const bookUrl = getOfficialBookUrl(title, data.url || data.downloadUrl);
-
-                        const isWB = title.toLowerCase().includes("work") || title.toLowerCase().includes("wb") || title.toLowerCase().includes("익힘책");
-                        const levelBadge = isWB ? (title.includes("2") ? "초급2 익힘책" : title.includes("3") ? "중급1 익힘책" : title.includes("4") ? "중급2 익힘책" : "초급1 익힘책") : (title.includes("2") ? "초급2" : title.includes("3") ? "중급1" : title.includes("4") ? "중급2" : title.includes("5") ? "5단계" : "초급1");
-                        const badgeColor = title.includes("2") ? "#3b82f6" : title.includes("3") ? "#f97316" : title.includes("4") ? "#a855f7" : title.includes("5") ? "#ef4444" : "#10b981";
-
-                        const bookObj = {
-                            title: title,
-                            badge: levelBadge,
-                            color: badgeColor,
-                            url: bookUrl
-                        };
-
-                        if (isWB) {
-                            workContainer.appendChild(createBookCoverElement(bookObj));
-                        } else {
-                            studyContainer.appendChild(createBookCoverElement(bookObj));
-                        }
-                    });
-
-                    if (studyContainer.children.length === 0) renderDefaultStudyBooks(studyContainer);
-                    if (workContainer.children.length === 0) renderDefaultWorkBooks(workContainer);
-                } else {
-                    renderDefaultStudyBooks(studyContainer);
-                    renderDefaultWorkBooks(workContainer);
-                }
-            } catch (e) {
-                console.warn("Books error:", e);
-                renderDefaultStudyBooks(studyContainer);
-                renderDefaultWorkBooks(workContainer);
-            }
-        }
-
-        function renderDefaultStudyBooks(container) {
-            const books = [
-                { title: "Study Book Level 1", badge: "초급1", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step1/index.html" },
-                { title: "Study Book Level 2", badge: "초급2", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step2/index.html" },
-                { title: "Study Book Level 3", badge: "중급1", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step3/index.html" },
-                { title: "Study Book Level 4", badge: "중급2", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/SB_step4/index.html" },
-                { title: "Study Book Level 5", badge: "5단계", color: "#ef4444", url: "https://kiipclass.com/en/home/books/4c254d4c-c1f9-4b6c-8ff6-5b68dd9e3979" }
-            ];
-            container.innerHTML = "";
-            books.forEach(b => container.appendChild(createBookCoverElement(b)));
-        }
-
-        function renderDefaultWorkBooks(container) {
-            const books = [
-                { title: "WB Level 1", badge: "초급1 익힘책", color: "#10b981", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step1/index.html" },
-                { title: "WB Level 2", badge: "초급2 익힘책", color: "#3b82f6", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step2/index.html" },
-                { title: "WB Level 3", badge: "중급1 익힘책", color: "#f97316", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step3/index.html" },
-                { title: "WB Level 4", badge: "중급2 익힘책", color: "#a855f7", url: "https://kcenter.korean.go.kr/repository/ebook/culture/WB_step4/index.html" }
-            ];
-            container.innerHTML = "";
-            books.forEach(b => container.appendChild(createBookCoverElement(b)));
+            workContainer.innerHTML = "";
+            WORK_BOOKS_LIST.forEach(book => {
+                workContainer.appendChild(createBookCoverElement(book));
+            });
         }
 
         function createBookCoverElement(book) {
             const item = document.createElement("div");
             item.className = "book-card-item";
             item.onclick = () => openBookReader(book.title, book.url);
+
+            const primaryCoverUrl = getFirebaseCoverUrl(book.folder, "ko-KR");
+            const fallbackCoverUrl = getFirebaseCoverUrl(book.folder, "ko");
+
             item.innerHTML = `
                 <div class="book-cover-frame">
-                    <div class="book-top-tags">
-                        <span class="tag-ebook">E-BOOK</span>
-                        <span class="tag-level" style="color:${book.color};">${book.badge}</span>
-                    </div>
-                    <div class="book-body">
-                        <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
-                        <div class="book-main-title">한국어와<br>한국문화</div>
-                    </div>
-                    <div class="book-footer-logo">
-                        <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
+                    <img src="${primaryCoverUrl}" 
+                         onerror="this.onerror=null; this.src='${fallbackCoverUrl}'; this.parentElement.classList.add('no-cover-img');" 
+                         alt="${book.title}" 
+                         class="cover-img">
+                    <div class="fallback-cover-content">
+                        <div class="book-top-tags">
+                            <span class="tag-ebook">E-BOOK</span>
+                            <span class="tag-level" style="color:${book.color};">${book.badge}</span>
+                        </div>
+                        <div class="book-body">
+                            <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
+                            <div class="book-main-title">한국어와<br>한국문화</div>
+                        </div>
+                        <div class="book-footer-logo">
+                            <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
+                        </div>
                     </div>
                 </div>
                 <div class="book-card-label">${book.title}</div>
