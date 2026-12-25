@@ -285,7 +285,7 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL (COVER FROM FIREBASE STORAGE PAGE 1) --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL (FIREBASE COVER LOADER) --- */
         .books-scroll {
             display: flex;
             gap: 16px;
@@ -810,7 +810,7 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 100% FIREBASE STORAGE BOOK & PAGE READER --- */
+        /* --- FEATURE 3: 📖 FIREBASE STORAGE 100% BOOK & PAGE READER --- */
 
         const STUDY_BOOKS_LIST = [
             { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981", maxPages: 228 },
@@ -826,9 +826,29 @@
             { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7", maxPages: 160 }
         ];
 
-        function getFirebaseCoverUrl(folder, langCode = "ko-KR") {
-            const path = `shared_translations/${folder}/${langCode}/page (1).jpg`;
-            return `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(path)}?alt=media`;
+        // មុខងារ Smart Multi-Candidate Image Cover Loader
+        function loadBookCoverImage(imgElement, folder) {
+            const candidateUrls = [
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/ko-KR/page (1).jpg`)}?alt=media`,
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/ko/page (1).jpg`)}?alt=media`,
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/kr-KR/page (1).jpg`)}?alt=media`,
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/km-KH/page (1).jpg`)}?alt=media`,
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/km/page (1).jpg`)}?alt=media`,
+                `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encodeURIComponent(`shared_translations/${folder}/ko-KR/page_1.jpg`)}?alt=media`
+            ];
+
+            let index = 0;
+
+            function tryNext() {
+                if (index < candidateUrls.length) {
+                    imgElement.src = candidateUrls[index++];
+                } else {
+                    imgElement.parentElement.classList.add('no-cover-img');
+                }
+            }
+
+            imgElement.onerror = tryNext;
+            tryNext();
         }
 
         function renderAppBooks() {
@@ -847,31 +867,41 @@
             item.className = "book-card-item";
             item.onclick = () => openFirebaseBookReader(book);
 
-            const primaryCoverUrl = getFirebaseCoverUrl(book.folder, "ko-KR");
-            const fallbackCoverUrl = getFirebaseCoverUrl(book.folder, "ko");
+            const frame = document.createElement("div");
+            frame.className = "book-cover-frame";
 
-            item.innerHTML = `
-                <div class="book-cover-frame">
-                    <img src="${primaryCoverUrl}" 
-                         onerror="this.onerror=null; this.src='${fallbackCoverUrl}'; this.parentElement.classList.add('no-cover-img');" 
-                         alt="${book.title}" 
-                         class="cover-img">
-                    <div class="fallback-cover-content">
-                        <div class="book-top-tags">
-                            <span class="tag-ebook">E-BOOK</span>
-                            <span class="tag-level" style="color:${book.color};">${book.badge}</span>
-                        </div>
-                        <div class="book-body">
-                            <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
-                            <div class="book-main-title">한국어와<br>한국문화</div>
-                        </div>
-                        <div class="book-footer-logo">
-                            <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
-                        </div>
-                    </div>
+            const img = document.createElement("img");
+            img.className = "cover-img";
+            img.alt = book.title;
+
+            const fallbackDiv = document.createElement("div");
+            fallbackDiv.className = "fallback-cover-content";
+            fallbackDiv.innerHTML = `
+                <div class="book-top-tags">
+                    <span class="tag-ebook">E-BOOK</span>
+                    <span class="tag-level" style="color:${book.color};">${book.badge}</span>
                 </div>
-                <div class="book-card-label">${book.title}</div>
+                <div class="book-body">
+                    <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
+                    <div class="book-main-title">한국어와<br>한국문화</div>
+                </div>
+                <div class="book-footer-logo">
+                    <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
+                </div>
             `;
+
+            frame.appendChild(img);
+            frame.appendChild(fallbackDiv);
+
+            const label = document.createElement("div");
+            label.className = "book-card-label";
+            label.textContent = book.title;
+
+            item.appendChild(frame);
+            item.appendChild(label);
+
+            loadBookCoverImage(img, book.folder);
+
             return item;
         }
 
