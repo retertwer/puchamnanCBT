@@ -1398,17 +1398,7 @@
             messagesBox.scrollTop = messagesBox.scrollHeight;
         };
 
-        /* --- FULL SCREEN MODE FUNCTIONALITY WITH ESC LISTENER --- */
-
-        document.addEventListener("fullscreenchange", () => {
-            if (!document.fullscreenElement) {
-                document.querySelectorAll(".is-fullscreen").forEach(el => el.classList.remove("is-fullscreen"));
-                document.querySelectorAll("#quiz-fullscreen-btn i, #book-fullscreen-btn i").forEach(icon => {
-                    icon.classList.remove("fa-compress");
-                    icon.classList.add("fa-expand");
-                });
-            }
-        });
+        /* --- FULL SCREEN MODE FUNCTIONALITY --- */
 
         window.toggleQuizFullScreen = function() {
             const quizBox = document.querySelector(".quiz-view-box");
@@ -1454,9 +1444,7 @@
                     btnIcon.classList.remove("fa-compress");
                     btnIcon.classList.add("fa-expand");
                 }
-                if (document.exitFullscreen && document.fullscreenElement) {
-                    document.exitFullscreen().catch(() => {});
-                }
+                if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
             }
         };
 
