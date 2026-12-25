@@ -285,7 +285,7 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- E-BOOKS HORIZONTAL SCROLL --- */
+        /* --- E-BOOKS HORIZONTAL SCROLL (COVER FROM FIREBASE STORAGE PAGE 1) --- */
         .books-scroll {
             display: flex;
             gap: 16px;
@@ -351,7 +351,7 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: center; }
 
-        /* --- FIREBASE STORAGE BOOK READER VIEW --- */
+        /* --- FIREBASE STORAGE 100% BOOK READER VIEW --- */
         .book-reader-container {
             background: #ffffff;
             border-radius: 16px;
@@ -365,7 +365,7 @@
 
         .book-page-image-wrapper {
             width: 100%;
-            min-height: 450px;
+            min-height: 480px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -499,10 +499,11 @@
         let isRegisterMode = false;
         let cachedLevels = [];
 
-        // Global Reader Variables
+        // Global Reader Variables (100% Firebase Storage Based)
         window.currentBookFolder = "";
         window.currentBookTitle = "";
         window.currentBookPage = 1;
+        window.currentBookMaxPages = 250;
         window.currentBookLang = "ko-KR";
 
         function getSafeId(str) {
@@ -794,20 +795,20 @@
             }
         }
 
-        /* --- FEATURE 3: 📖 FIREBASE STORAGE 100% BOOK & PAGE READER --- */
+        /* --- FEATURE 3: 📖 100% FIREBASE STORAGE BOOK & PAGE READER --- */
 
         const STUDY_BOOKS_LIST = [
-            { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981" },
-            { title: "Study Book Level 2", folder: "Study_Book_Level_2", badge: "초급2", color: "#3b82f6" },
-            { title: "Study Book Level 3", folder: "Study_Book_Level_3", badge: "중급1", color: "#f97316" },
-            { title: "Study Book Level 4", folder: "Study_Book_Level_4", badge: "중급2", color: "#a855f7" }
+            { title: "Study Book Level 1", folder: "Study_Book_Level_1", badge: "초급1", color: "#10b981", maxPages: 228 },
+            { title: "Study Book Level 2", folder: "Study_Book_Level_2", badge: "초급2", color: "#3b82f6", maxPages: 228 },
+            { title: "Study Book Level 3", folder: "Study_Book_Level_3", badge: "중급1", color: "#f97316", maxPages: 244 },
+            { title: "Study Book Level 4", folder: "Study_Book_Level_4", badge: "중급2", color: "#a855f7", maxPages: 248 }
         ];
 
         const WORK_BOOKS_LIST = [
-            { title: "WB Level 1", folder: "Work_Book_Level_1", badge: "초급1 익힘책", color: "#10b981" },
-            { title: "WB Level 2", folder: "Work_Book_Level_2", badge: "초급2 익힘책", color: "#3b82f6" },
-            { title: "WB Level 3", folder: "Work_Book_Level_3", badge: "중급1 익힘책", color: "#f97316" },
-            { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7" }
+            { title: "WB Level 1", folder: "Work_Book_Level_1", badge: "초급1 익힘책", color: "#10b981", maxPages: 136 },
+            { title: "WB Level 2", folder: "Work_Book_Level_2", badge: "초급2 익힘책", color: "#3b82f6", maxPages: 136 },
+            { title: "WB Level 3", folder: "Work_Book_Level_3", badge: "중급1 익힘책", color: "#f97316", maxPages: 160 },
+            { title: "WB Level 4", folder: "Work_Book_Level_4", badge: "중급2 익힘책", color: "#a855f7", maxPages: 160 }
         ];
 
         function getFirebaseCoverUrl(folder, langCode = "ko-KR") {
@@ -859,9 +860,11 @@
             return item;
         }
 
+        // 100% Firebase Storage Reader with Page Flip (Page 1, 2, 3...)
         window.openFirebaseBookReader = function(bookObj) {
             window.currentBookFolder = bookObj.folder;
             window.currentBookTitle = bookObj.title;
+            window.currentBookMaxPages = bookObj.maxPages || 250;
             window.currentBookPage = 1;
             window.currentBookLang = "ko-KR";
 
@@ -875,12 +878,15 @@
             const pageSpinner = document.getElementById("reader-spinner");
             const pageIndicator = document.getElementById("reader-page-indicator");
             const prevBtn = document.getElementById("reader-prev-btn");
+            const nextBtn = document.getElementById("reader-next-btn");
 
             pageSpinner.style.display = "block";
             pageImg.style.display = "none";
 
             prevBtn.disabled = (window.currentBookPage <= 1);
-            pageIndicator.textContent = `ទំព័រទី ${window.currentBookPage}`;
+            nextBtn.disabled = (window.currentBookPage >= window.currentBookMaxPages);
+
+            pageIndicator.textContent = `${window.currentBookPage} / ${window.currentBookMaxPages}`;
 
             const path = `shared_translations/${window.currentBookFolder}/${window.currentBookLang}/page (${window.currentBookPage}).jpg`;
             const encoded = encodeURIComponent(path);
@@ -910,8 +916,10 @@
         };
 
         window.nextBookPage = function() {
-            window.currentBookPage++;
-            loadBookPageFromFirebase();
+            if (window.currentBookPage < window.currentBookMaxPages) {
+                window.currentBookPage++;
+                loadBookPageFromFirebase();
+            }
         };
 
         window.changeBookLang = function(langCode) {
@@ -1073,7 +1081,7 @@
 
                         <div class="reader-controls-bar">
                             <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
-                            <span id="reader-page-indicator" class="page-indicator">ទំព័រទី 1</span>
+                            <span id="reader-page-indicator" class="page-indicator">1 / 250</span>
                             <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
