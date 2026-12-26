@@ -286,65 +286,6 @@
             width: 100%;
         }
 
-        .banner-carousel-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-        }
-
-        .banner-carousel-track {
-            display: flex;
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            width: 100%;
-        }
-
-        .banner-slide {
-            min-width: 100%;
-            border-radius: 20px;
-            padding: 22px 24px;
-            color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-sizing: border-box;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .banner-slide.slide-ai { background: linear-gradient(135deg, #4f46e5, #9333ea); }
-        .banner-slide.slide-call { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-        .banner-slide.slide-ar { background: linear-gradient(135deg, #ff6b35, #ff9f1c); }
-        .banner-slide.slide-community { background: linear-gradient(135deg, #e91e63, #880e4f); }
-        .banner-slide.slide-gemini { background: linear-gradient(135deg, #1967d2, #4285f4); }
-
-        .banner-dots {
-            position: absolute;
-            bottom: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
-            z-index: 10;
-        }
-
-        .banner-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.4);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .banner-dot.active {
-            width: 22px;
-            border-radius: 10px;
-            background: #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-
         .banner-card {
             background: linear-gradient(135deg, #ff6b35, #ff9f1c);
             border-radius: 20px;
@@ -2272,79 +2213,13 @@
 
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
-                    <!-- FEATURE CARDS CAROUSEL (5 SLIDING FEATURE CARDS) -->
-                    <div class="banner-carousel-container">
-                        <div id="banner-carousel-track" class="banner-carousel-track">
-                            <!-- SLIDE 1: AI TUTOR -->
-                            <div class="banner-slide slide-ai" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])">
                                 <div class="banner-text">
-                                    <span>⚡ FEATURE NEW</span>
-                                    <h3>AI Tutor (គ្រូបង្រៀន AI)</h3>
-                                    <p>ជំនួយការ AI ឆ្លាតវៃសម្រាប់ឆ្លើយសំណួរ និងពន្យល់មេរៀន</p>
-                                </div>
-                                <div class="banner-icon">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                </div>
-                            </div>
-
-                            <!-- SLIDE 2: PREMIUM CALL -->
-                            <div class="banner-slide slide-call" onclick="switchSubView('view-friends-list')">
-                                <div class="banner-text">
-                                    <span>📹 PREMIUM CALL</span>
-                                    <h3>Premium Call (ការសន្ទនា)</h3>
-                                    <p>មុខងារសន្ទនាវីដេអូ ឬសំឡេងសិក្សាភាសាកូរ៉េ</p>
-                                </div>
-                                <div class="banner-icon">
-                                    <i class="fa-solid fa-video"></i>
-                                </div>
-                            </div>
-
-                            <!-- SLIDE 3: AR SCANNER -->
-                            <div class="banner-slide slide-ar" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
-                                <div class="banner-text">
-                                    <span>📷 AR SCANNER</span>
-                                    <h3>AR Scanner (ស្កែនបកប្រែ)</h3>
                                     <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
                                 </div>
                                 <div class="banner-icon">
                                     <i class="fa-solid fa-camera"></i>
                                 </div>
                             </div>
-
-                            <!-- SLIDE 4: COMMUNITY -->
-                            <div class="banner-slide slide-community" onclick="switchSubView('view-community')">
-                                <div class="banner-text">
-                                    <span>💬 COMMUNITY</span>
-                                    <h3>Community (សហគមន៍)</h3>
-                                    <p>បន្ទប់ពិភាក្សា និងផ្លាស់ប្តូរចំណេះដឹងជាមួយអ្នកសិក្សា</p>
-                                </div>
-                                <div class="banner-icon">
-                                    <i class="fa-solid fa-comments"></i>
-                                </div>
-                            </div>
-
-                            <!-- SLIDE 5: GEMINI LIVE -->
-                            <div class="banner-slide slide-gemini" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])">
-                                <div class="banner-text">
-                                    <span>🎙️ AI LIVE VOICE</span>
-                                    <h3>Gemini Live (AI Voice)</h3>
-                                    <p>ប្រព័ន្ធសន្ទនាសំឡេងជាមួយ AI ផ្ទាល់ (Voice Chat)</p>
-                                </div>
-                                <div class="banner-icon">
-                                    <i class="fa-solid fa-microphone"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PAGINATION DOTS -->
-                        <div class="banner-dots">
-                            <span class="banner-dot active" onclick="goToSlide(0)"></span>
-                            <span class="banner-dot" onclick="goToSlide(1)"></span>
-                            <span class="banner-dot" onclick="goToSlide(2)"></span>
-                            <span class="banner-dot" onclick="goToSlide(3)"></span>
-                            <span class="banner-dot" onclick="goToSlide(4)"></span>
-                        </div>
-                    </div>
 
                     <div class="search-box-row" style="margin-bottom: 16px;">
                         <input type="text" id="home-search-input" class="form-input" style="padding-left:14px;" placeholder="🔍 ស្វែងរកកម្រិតសិក្សា (ឧ. កម្រិត ១)..." oninput="filterLevels(this.value)">
@@ -2631,31 +2506,6 @@
             if (el) el.classList.add('active');
             window.scrollTo(0, 0);
         }
-
-        /* --- AUTO SLIDING CAROUSEL FOR 5 FEATURE CARDS --- */
-        let currentBannerIndex = 0;
-        const totalBannerSlides = 5;
-
-        function updateBannerPosition() {
-            const track = document.getElementById('banner-carousel-track');
-            const dots = document.querySelectorAll('.banner-dot');
-            if (track) {
-                track.style.transform = `translateX(-${currentBannerIndex * 100}%)`;
-            }
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentBannerIndex);
-            });
-        }
-
-        function goToSlide(index) {
-            currentBannerIndex = index % totalBannerSlides;
-            updateBannerPosition();
-        }
-
-        setInterval(() => {
-            currentBannerIndex = (currentBannerIndex + 1) % totalBannerSlides;
-            updateBannerPosition();
-        }, 5000);
     </script>
 
 </body>
