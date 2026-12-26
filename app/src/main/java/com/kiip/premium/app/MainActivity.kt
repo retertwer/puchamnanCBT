@@ -563,63 +563,140 @@ object FirebaseHelper {
     fun deleteUserLessonQuiz(uid: String, quizId: String, onD: (Boolean) -> Unit) {
         db.collection("users").document(uid).collection("lesson_quizzes").document(quizId).delete().addOnSuccessListener { onD(true) }.addOnFailureListener { onD(false) }
     }
+    private fun normalizeDigits(s: String): String {
+        return s.map { c ->
+            when (c) {
+                '០' -> '0'; '១' -> '1'; '២' -> '2'; '៣' -> '3'; '៤' -> '4'
+                '៥' -> '5'; '៦' -> '6'; '៧' -> '7'; '៨' -> '8'; '៩' -> '9'
+                else -> c
+            }
+        }.joinToString("")
+    }
+
+    private fun extractLessonNumberFromTitle(title: String): Int {
+        val norm = normalizeDigits(title)
+        val regex = Regex("""(?:មេរៀនទី|មេរៀន|lesson|제)\s*(\d+)""", RegexOption.IGNORE_CASE)
+        val match = regex.find(norm)
+        if (match != null) {
+            val num = match.groupValues[1].toIntOrNull()
+            if (num != null) return num
+        }
+        val digits = norm.filter { it.isDigit() }
+        return digits.toIntOrNull() ?: 0
+    }
+
+    private fun isWrongLevelContent(title: String, currentLevelNum: String): Boolean {
+        val normTitle = normalizeDigits(title)
+        
+        val allLevels = listOf("1", "2", "3", "4", "5")
+        for (lvl in allLevels) {
+            if (lvl != currentLevelNum) {
+                val patterns = listOf(
+                    "កម្រិត $lvl",
+                    "កម្រិត$lvl",
+                    "level $lvl",
+                    "level$lvl",
+                    "단계 $lvl",
+                    "단계$lvl"
+                )
+                for (p in patterns) {
+                    if (normTitle.contains(p, ignoreCase = true)) {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
+    }
+
     fun fetchLessons(ctx: Context, lvl: String, onS: (List<Lesson>) -> Unit) {
-        val numStr = lvl.filter { it.isDigit() }
+        val numStr = normalizeDigits(lvl).filter { it.isDigit() }
         if (numStr.isEmpty()) return onS(emptyList())
         
         // ១. ទាញយកមេរៀនពី Collection Group "lessons" (មេរៀនទូទៅ)
         db.collectionGroup("lessons").get().addOnSuccessListener { globalRes ->
             val globalLessons = globalRes.mapNotNull { d ->
                 try {
-                    val levelVal = d.get("level")?.toString()?.substringBefore(".") ?: ""
-                    val isMatch = levelVal == numStr || d.reference.path.contains("study_levels/$numStr/")
+                    val docIdRaw = normalizeDigits(d.get("id")?.toString() ?: "")
+                    val docLevelRaw = normalizeDigits(d.get("level")?.toString() ?: "").filter { it.isDigit() }
+                    val docPathNormalized = normalizeDigits(d.reference.path)
+                    
+                    val pathMatches = docPathNormalized.contains("study_levels/$numStr/")
+                    val idMatches = docIdRaw.startsWith(numStr) || docIdRaw.startsWith("$numStr-")
+                    val levelMatches = docLevelRaw == numStr
+                    
+                    val isMatch = pathMatches || idMatches || levelMatches
                     
                     if (isMatch) {
                         val u = d.getString("url") ?: d.getString("link") ?: ""
                         val r = d.getString("response") ?: ""
                         val t = d.getString("title") ?: d.getString("name") ?: "Lesson"
                         
-                        val idFromTitle = t.filter { it.isDigit() }.toIntOrNull() ?: 0
-                        val idFromField = d.get("id")?.toString()?.filter { it.isDigit() }?.toIntOrNull()
-                        val idRaw = idFromField ?: idFromTitle
+                        if (isWrongLevelContent(t, numStr)) return@mapNotNull null
+                        
+                        val idFromTitle = extractLessonNumberFromTitle(t)
+                        val rawFieldId = d.get("id")?.toString()?.let { normalizeDigits(it).filter { c -> c.isDigit() }.toIntOrNull() } ?: 0
+                        val idRaw = if (idFromTitle > 0) idFromTitle else rawFieldId
                         
                         if (u.isEmpty() && r.isEmpty()) null
                         else Lesson(idRaw, t, u, r, true, File(ctx.filesDir, "q_${u.hashCode()}.html").exists(), d.reference.path)
                     } else null
                 } catch (e: Exception) { null }
-            }
+            }.distinctBy { it.title.trim() }
 
             // ២. ឆែកមើលក្នុង study_levels ក្រែងលោមានមេរៀនក្នុង Sub-collection ផ្ទាល់ (ករណីចាស់)
             db.collection("study_levels").get().addOnSuccessListener { levels ->
                 val levelDoc = levels.documents.find { 
-                    it.id == numStr || it.get("id")?.toString() == numStr || it.getString("levelName") == lvl
+                    normalizeDigits(it.id) == numStr || 
+                    normalizeDigits(it.get("id")?.toString() ?: "") == numStr || 
+                    normalizeDigits(it.getString("levelName") ?: "").filter { c -> c.isDigit() } == numStr
                 }
 
                 if (levelDoc != null) {
                     levelDoc.reference.collection("lessons").get().addOnSuccessListener { subRes ->
                         val subLessons = subRes.mapNotNull { d ->
                             try {
-                                val u = d.getString("url") ?: d.getString("link") ?: ""
-                                val r = d.getString("response") ?: ""
-                                val t = d.getString("title") ?: d.getString("name") ?: "Lesson"
+                                val docIdRaw = normalizeDigits(d.get("id")?.toString() ?: "")
+                                val docLevelRaw = normalizeDigits(d.get("level")?.toString() ?: "").filter { it.isDigit() }
+                                val docPathNormalized = normalizeDigits(d.reference.path)
                                 
-                                val idFromTitle = t.filter { it.isDigit() }.toIntOrNull() ?: 0
-                                val idFromField = d.get("id")?.toString()?.filter { it.isDigit() }?.toIntOrNull()
-                                val idRaw = idFromField ?: idFromTitle
+                                val pathMatches = docPathNormalized.contains("study_levels/$numStr/")
+                                val idMatches = docIdRaw.startsWith(numStr) || docIdRaw.startsWith("$numStr-")
+                                val levelMatches = docLevelRaw == numStr
                                 
-                                if (u.isEmpty() && r.isEmpty()) null
-                                else Lesson(idRaw, t, u, r, true, File(ctx.filesDir, "q_${u.hashCode()}.html").exists(), d.reference.path)
+                                val isMatch = pathMatches || idMatches || levelMatches
+                                
+                                if (isMatch) {
+                                    val u = d.getString("url") ?: d.getString("link") ?: ""
+                                    val r = d.getString("response") ?: ""
+                                    val t = d.getString("title") ?: d.getString("name") ?: "Lesson"
+                                    
+                                    if (isWrongLevelContent(t, numStr)) return@mapNotNull null
+                                    
+                                    val idFromTitle = extractLessonNumberFromTitle(t)
+                                    val rawFieldId = d.get("id")?.toString()?.let { normalizeDigits(it).filter { c -> c.isDigit() }.toIntOrNull() } ?: 0
+                                    val idRaw = if (idFromTitle > 0) idFromTitle else rawFieldId
+                                    
+                                    if (u.isEmpty() && r.isEmpty()) null
+                                    else Lesson(idRaw, t, u, r, true, File(ctx.filesDir, "q_${u.hashCode()}.html").exists(), d.reference.path)
+                                } else null
                             } catch (e: Exception) { null }
                         }
                         
-                        // បញ្ចូលគ្នា និងដកទិន្នន័យជាន់គ្នា (Unique by path)
-                        val allLessons = (globalLessons + subLessons).distinctBy { it.docPath }.sortedBy { it.id }
+                        // បញ្ចូលគ្នា និងដកទិន្នន័យជាន់គ្នា ផ្អែកលើ Title
+                        val allLessons = (globalLessons + subLessons)
+                            .distinctBy { it.title.trim() }
+                            .sortedBy { if (it.id > 0) it.id else Int.MAX_VALUE }
                         onS(allLessons)
-                    }.addOnFailureListener { onS(globalLessons.distinctBy { it.docPath }.sortedBy { it.id }) }
+                    }.addOnFailureListener { 
+                        onS(globalLessons.distinctBy { it.title.trim() }.sortedBy { if (it.id > 0) it.id else Int.MAX_VALUE }) 
+                    }
                 } else {
-                    onS(globalLessons.distinctBy { it.docPath }.sortedBy { it.id })
+                    onS(globalLessons.distinctBy { it.title.trim() }.sortedBy { if (it.id > 0) it.id else Int.MAX_VALUE })
                 }
-            }.addOnFailureListener { onS(globalLessons.distinctBy { it.docPath }.sortedBy { it.id }) }
+            }.addOnFailureListener { 
+                onS(globalLessons.distinctBy { it.title.trim() }.sortedBy { if (it.id > 0) it.id else Int.MAX_VALUE }) 
+            }
         }.addOnFailureListener { onS(emptyList()) }
     }
 
