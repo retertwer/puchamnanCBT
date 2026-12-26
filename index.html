@@ -2213,13 +2213,16 @@
 
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
-                                <div class="banner-text">
-                                    <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
-                                </div>
-                                <div class="banner-icon">
-                                    <i class="fa-solid fa-camera"></i>
-                                </div>
-                            </div>
+                    <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
+                        <div class="banner-text">
+                            <span>AR SCANNER</span>
+                            <h3>AR SCANNER</h3>
+                            <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
+                        </div>
+                        <div class="banner-icon">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                    </div>
 
                     <div class="search-box-row" style="margin-bottom: 16px;">
                         <input type="text" id="home-search-input" class="form-input" style="padding-left:14px;" placeholder="🔍 ស្វែងរកកម្រិតសិក្សា (ឧ. កម្រិត ១)..." oninput="filterLevels(this.value)">
