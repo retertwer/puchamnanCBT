@@ -1830,25 +1830,25 @@ class QuizResultBridge(private val context: Context, private val onResultReceive
 
 /**
  * Config: ផ្ទុកទិន្នន័យសម្ងាត់ និងការកំណត់ផ្សេងៗ
- * សម្គាល់៖ ក្នុងផលិតកម្មពិតប្រាកដ អ្នកគួរប្រើ BuildConfig ឬបំប្លែង Key ទាំងនេះជាមួយ ProGuard/DexGuard
+ * Keys & Tokens ត្រូវ​បាន​ទាញ​ចេញ​ពី local.properties តាមរយៈ BuildConfig
  */
 object AiConfig {
-    var GEMINI_KEY_1 = "AQ.Ab8RN6IhELvfxXR_r90yEyxTEsQLegMuvT9baherhQARHKas5w"
-    var GEMINI_KEY_2 = "AQ.Ab8RN6Lt0D9BHgAVcDHHnhrA45aVKzXROPiJgmS-otYBh8m9xw"
-    var GEMINI_KEY_3 = "AQ.Ab8RN6IH229wEkq4qPeOghLhn8Ab2chqJHwEBQT_qqzjJWEkvg"
-    var GEMINI_KEY_4 = "AQ.Ab8RN6JWC6MGvELQ0LA8aQivX_TG5oiiT3VtyOoq14L7qAayHw"
-    var GITHUB_TOKEN = "11AXBDITI0KNf1I77j1R8w_C1u3BoNqfmuGIVxosfeCRHu8YTi9CPOZzxrTUY83R1TC6DBUEGUpmYhdBpE"
-    var DEEPSEEK_V3_DEMO_KEY = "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"
+    var GEMINI_KEY_1: String = BuildConfig.GEMINI_KEY_1
+    var GEMINI_KEY_2: String = BuildConfig.GEMINI_KEY_2
+    var GEMINI_KEY_3: String = BuildConfig.GEMINI_KEY_3
+    var GEMINI_KEY_4: String = BuildConfig.GEMINI_KEY_4
+    var GITHUB_TOKEN: String = BuildConfig.GITHUB_TOKEN
+    var DEEPSEEK_V3_DEMO_KEY: String = BuildConfig.DEEPSEEK_V3_DEMO_KEY
 
-    var LLAMA4_KEY = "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"
-    var LLAMA3_3_KEY = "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"
+    var LLAMA4_KEY: String = BuildConfig.LLAMA4_KEY
+    var LLAMA3_3_KEY: String = BuildConfig.LLAMA3_3_KEY
 
-    var PHI4_KEY = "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"
-    var PHI4_REASONING_KEY = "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"
-    var GPT4_1_NANO_KEY = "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"
-    var OPENAI_KEY = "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"
-    var DEEPSEEK_KEY = "sk-3cd25c000c7c4af58de7f675344d5b6c"
-    var CLAUDE_KEY = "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"
+    var PHI4_KEY: String = BuildConfig.PHI4_KEY
+    var PHI4_REASONING_KEY: String = BuildConfig.PHI4_REASONING_KEY
+    var GPT4_1_NANO_KEY: String = BuildConfig.GPT4_1_NANO_KEY
+    var OPENAI_KEY: String = BuildConfig.OPENAI_KEY
+    var DEEPSEEK_KEY: String = BuildConfig.DEEPSEEK_KEY
+    var CLAUDE_KEY: String = BuildConfig.CLAUDE_KEY
     const val GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
 }
 

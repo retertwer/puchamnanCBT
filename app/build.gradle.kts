@@ -1,7 +1,16 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.gms.google.services)
+}
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(FileInputStream(localPropertiesFile))
 }
 
 android {
@@ -17,6 +26,22 @@ android {
         versionName = "1.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Load API Keys from local.properties into BuildConfig
+        buildConfigField("String", "GEMINI_KEY_1", "\"${localProperties.getProperty("GEMINI_KEY_1", "")}\"")
+        buildConfigField("String", "GEMINI_KEY_2", "\"${localProperties.getProperty("GEMINI_KEY_2", "")}\"")
+        buildConfigField("String", "GEMINI_KEY_3", "\"${localProperties.getProperty("GEMINI_KEY_3", "")}\"")
+        buildConfigField("String", "GEMINI_KEY_4", "\"${localProperties.getProperty("GEMINI_KEY_4", "")}\"")
+        buildConfigField("String", "GITHUB_TOKEN", "\"${localProperties.getProperty("GITHUB_TOKEN", "")}\"")
+        buildConfigField("String", "DEEPSEEK_V3_DEMO_KEY", "\"${localProperties.getProperty("DEEPSEEK_V3_DEMO_KEY", "")}\"")
+        buildConfigField("String", "LLAMA4_KEY", "\"${localProperties.getProperty("LLAMA4_KEY", "")}\"")
+        buildConfigField("String", "LLAMA3_3_KEY", "\"${localProperties.getProperty("LLAMA3_3_KEY", "")}\"")
+        buildConfigField("String", "PHI4_KEY", "\"${localProperties.getProperty("PHI4_KEY", "")}\"")
+        buildConfigField("String", "PHI4_REASONING_KEY", "\"${localProperties.getProperty("PHI4_REASONING_KEY", "")}\"")
+        buildConfigField("String", "GPT4_1_NANO_KEY", "\"${localProperties.getProperty("GPT4_1_NANO_KEY", "")}\"")
+        buildConfigField("String", "OPENAI_KEY", "\"${localProperties.getProperty("OPENAI_KEY", "")}\"")
+        buildConfigField("String", "DEEPSEEK_KEY", "\"${localProperties.getProperty("DEEPSEEK_KEY", "")}\"")
+        buildConfigField("String", "CLAUDE_KEY", "\"${localProperties.getProperty("CLAUDE_KEY", "")}\"")
 
         ndk {
             // ត្រងយកតែ ABIs ដែល PDFium គាំទ្របានល្អ
@@ -75,6 +100,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     sourceSets {
         getByName("main") {
