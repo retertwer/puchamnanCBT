@@ -1042,80 +1042,94 @@
             }
         }
 
-        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (WITH 1.5S TIMEOUT) --- */
+        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (REALTIME FIRESTORE INTEGRATED) --- */
 
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
             container.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកកម្រិតសិក្សា...</div>`;
 
+            const defaultColors = {
+                "1": "#10b981",
+                "2": "#3b82f6",
+                "3": "#f97316",
+                "4": "#a855f7",
+                "5": "#ef4444"
+            };
+
             try {
-                const snap = await getDocs(collection(db, "study_levels"));
-                cachedLevels = [];
+                // Realtime Sync from Firestore collection "study_levels"
+                onSnapshot(collection(db, "study_levels"), (snap) => {
+                    cachedLevels = [];
 
-                if (!snap.empty) {
-                    snap.forEach(docSnap => {
-                        const data = docSnap.data();
-                        cachedLevels.push({
-                            docId: docSnap.id,
-                            levelNumber: data.levelNumber || data.id || "1",
-                            levelTitle: data.levelName || `កម្រិត ${data.levelNumber || data.id || '1'}`,
-                            color: data.color || "#4CAF50"
+                    if (!snap.empty) {
+                        snap.forEach(docSnap => {
+                            const data = docSnap.data();
+                            if (data.isVisible === false) return;
+
+                            const rawNum = data.levelNumber || data.level || data.id || docSnap.id;
+                            const cleanNum = rawNum.toString().replace(/[^0-9]/g, '') || "1";
+                            const title = data.levelName || data.levelTitle || data.title || `កម្រិត ${cleanNum}`;
+                            const color = data.color || defaultColors[cleanNum] || "#4CAF50";
+
+                            cachedLevels.push({
+                                docId: docSnap.id,
+                                levelNumber: cleanNum,
+                                levelTitle: title,
+                                color: color,
+                                status: data.status || "ម៉ាស៊ីនដំណើរការ (ACTIVE)"
+                            });
                         });
-                    });
 
-                    cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
+                        cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
 
-                    container.innerHTML = "";
-                    cachedLevels.forEach(lvl => {
-                        const card = document.createElement("div");
-                        card.className = "level-card";
-                        card.onclick = () => openLevelLessons(lvl);
-                        card.innerHTML = `
-                            <div class="level-header">
-                                <div class="level-icon-box" style="background:${lvl.color}15; color:${lvl.color};">
-                                    <i class="fa-solid fa-book-open"></i>
-                                </div>
-                                <span class="level-badge">LEVEL ${lvl.levelNumber}</span>
-                            </div>
-                            <div class="level-title">${lvl.levelTitle}</div>
-                            <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
-                        `;
-                        container.appendChild(card);
-                    });
-                } else {
+                        if (cachedLevels.length > 0) {
+                            renderLevelCards(container, cachedLevels);
+                        } else {
+                            renderDefaultLevels(container);
+                        }
+                    } else {
+                        renderDefaultLevels(container);
+                    }
+                }, (error) => {
+                    console.warn("Firestore study_levels onSnapshot error, fallback to default:", error);
                     renderDefaultLevels(container);
-                }
+                });
             } catch (e) {
                 renderDefaultLevels(container);
             }
         }
 
-        function renderDefaultLevels(container) {
+        function renderLevelCards(container, levels) {
             container.innerHTML = "";
-            const defaultLevels = [
-                { levelNumber: "1", levelTitle: "កម្រិត ១ (Beginner 1)", color: "#10b981" },
-                { levelNumber: "2", levelTitle: "កម្រិត ២ (Beginner 2)", color: "#3b82f6" },
-                { levelNumber: "3", levelTitle: "កម្រិត ៣ (Intermediate 1)", color: "#f97316" },
-                { levelNumber: "4", levelTitle: "កម្រិត ៤ (Intermediate 2)", color: "#a855f7" },
-                { levelNumber: "5", levelTitle: "កម្រិត ៥ (Advanced)", color: "#ef4444" }
-            ];
-
-            defaultLevels.forEach(lvl => {
+            levels.forEach(lvl => {
                 const card = document.createElement("div");
                 card.className = "level-card";
                 card.onclick = () => openLevelLessons(lvl);
+                const badgeNum = (lvl.levelNumber || "1").toString().replace(/^LEVEL\s+/i, '');
                 card.innerHTML = `
                     <div class="level-header">
                         <div class="level-icon-box" style="background:${lvl.color}15; color:${lvl.color};">
                             <i class="fa-solid fa-book-open"></i>
                         </div>
-                        <span class="level-badge">LEVEL ${lvl.levelNumber}</span>
+                        <span class="level-badge">LEVEL ${badgeNum}</span>
                     </div>
                     <div class="level-title">${lvl.levelTitle}</div>
-                    <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
+                    <div class="level-status"><span class="status-dot"></span> ${lvl.status || 'ម៉ាស៊ីនដំណើរការ (ACTIVE)'}</div>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        function renderDefaultLevels(container) {
+            const defaultLevels = [
+                { docId: "level_1", levelNumber: "1", levelTitle: "កម្រិត ១ (Beginner 1)", color: "#10b981", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_2", levelNumber: "2", levelTitle: "កម្រិត ២ (Beginner 2)", color: "#3b82f6", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_3", levelNumber: "3", levelTitle: "កម្រិត ៣ (Intermediate 1)", color: "#f97316", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_4", levelNumber: "4", levelTitle: "កម្រិត ៤ (Intermediate 2)", color: "#a855f7", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_5", levelNumber: "5", levelTitle: "កម្រិត ៥ (Advanced)", color: "#ef4444", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" }
+            ];
+            cachedLevels = defaultLevels;
+            renderLevelCards(container, defaultLevels);
         }
 
         window.filterLevels = function(query) {
@@ -1169,10 +1183,53 @@
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
+            listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន...</div>`;
 
-            const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString();
+            const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, '') || "1";
 
-            // INSTANT RENDER (0 seconds loading lag, lightning-fast!)
+            try {
+                // 1. Fetch lessons from Firestore subcollection: study_levels/{docId}/lessons
+                let firestoreLessons = [];
+                if (lvl.docId) {
+                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId, "lessons"));
+                    if (!subSnap.empty) {
+                        subSnap.forEach(d => firestoreLessons.push({ snap: d, data: d.data() }));
+                    }
+                }
+
+                // 2. Fallback check root collection "lessons" filtered by levelNumber
+                if (firestoreLessons.length === 0) {
+                    const q = query(collection(db, "lessons"), where("levelNumber", "==", levelNumStr));
+                    const qSnap = await getDocs(q);
+                    if (!qSnap.empty) {
+                        qSnap.forEach(d => firestoreLessons.push({ snap: d, data: d.data() }));
+                    }
+                }
+
+                if (firestoreLessons.length > 0) {
+                    listContainer.innerHTML = "";
+                    firestoreLessons.forEach((itemData, i) => {
+                        const lessonData = itemData.data;
+                        const title = lessonData.title || lessonData.lessonTitle || `មេរៀនទី ${i + 1}`;
+                        const item = document.createElement("div");
+                        item.className = "lesson-card";
+                        item.onclick = () => openQuizPractice(itemData.snap, title);
+                        item.innerHTML = `
+                            <div class="lesson-card-info">
+                                <div class="lesson-num-badge">${i + 1}</div>
+                                <div class="lesson-card-title">${title}</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
+                        `;
+                        listContainer.appendChild(item);
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.warn("Firestore lessons fetch error, using instant fallback:", e);
+            }
+
+            // 3. Fallback to built-in instant lessons
             const lessons = INSTANT_KIIP_LESSONS[levelNumStr] || INSTANT_KIIP_LESSONS["1"];
             listContainer.innerHTML = "";
 
