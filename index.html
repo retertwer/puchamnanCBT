@@ -1356,42 +1356,30 @@
 
             const chips = [];
 
-            // Main quiz chip
+            // 1. Main lesson / quiz item
             chips.push({
-                title: lessonData.shortTitle || "01",
+                title: lessonData.title || lessonTitle || "មេរៀនទី ១",
                 response: lessonData.response,
                 url: lessonData.url
             });
 
-            // Sub-quizzes from Firestore related_quizzes subcollection
+            // 2. Related quizzes from Firestore subcollection "related_quizzes"
             if (relatedSnap && !relatedSnap.empty) {
-                relatedSnap.forEach((rDoc, i) => {
+                relatedSnap.forEach((rDoc) => {
                     const rData = rDoc.data();
                     chips.push({
-                        title: rData.title || `0${i + 2}`,
+                        title: rData.title || rData.name || "វិញ្ញាសាពាក់ព័ន្ធ",
                         response: rData.response,
                         url: rData.url
                     });
                 });
             } else if (lessonData.subQuizzes && Array.isArray(lessonData.subQuizzes)) {
-                lessonData.subQuizzes.forEach((sq, i) => {
+                lessonData.subQuizzes.forEach((sq) => {
                     chips.push({
-                        title: sq.title || `0${i + 2}`,
+                        title: sq.title || "វិញ្ញាសារង",
                         response: sq.response,
                         url: sq.url
                     });
-                });
-            } else {
-                // Default section chips matching the app screenshot (📌 02, 📌 문화와 정보 L.2)
-                chips.push({
-                    title: "02",
-                    response: lessonData.response2 || lessonData.response,
-                    url: lessonData.url
-                });
-                chips.push({
-                    title: "문화와 정보 L.2",
-                    response: lessonData.responseCulture || lessonData.response,
-                    url: lessonData.url
                 });
             }
 
@@ -1399,12 +1387,13 @@
 
             chips.forEach((c, index) => {
                 const isAct = (index === 0);
+                const displayTitle = c.title.replace(/^📌\s*/, '').replace(/^📘\s*/, '');
 
-                // Top Chips Bar Button (📌 01, 📌 02, 📌 문화와 정보 L.2)
+                // Top Chips Bar Button
                 if (topChipsBar) {
                     const chipBtn = document.createElement("button");
                     chipBtn.className = `subquiz-chip ${isAct ? 'active' : ''}`;
-                    chipBtn.innerHTML = `📌 ${c.title.replace(/^📌\s*/, '')}`;
+                    chipBtn.innerHTML = `📌 ${displayTitle}`;
                     chipBtn.onclick = () => {
                         topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
                         if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
@@ -1423,7 +1412,7 @@
                 if (relatedGrid) {
                     const relBtn = document.createElement("button");
                     relBtn.className = `related-btn ${isAct ? 'active' : ''}`;
-                    relBtn.textContent = `📘 ${c.title.replace(/^📌\s*/, '')}`;
+                    relBtn.textContent = `📘 ${displayTitle}`;
                     relBtn.onclick = () => {
                         relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
                         if (topChipsBar) topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
