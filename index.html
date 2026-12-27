@@ -1275,66 +1275,111 @@
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
-            listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន...</div>`;
 
             const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, '') || "1";
+            const cacheKey = `kiip_lessons_cache_v4_${levelNumStr}`;
 
-            try {
-                // 1. Fetch lessons from Firestore subcollection: study_levels/{docId}/lessons
-                let firestoreLessons = [];
-                if (lvl.docId) {
-                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId, "lessons"));
-                    if (!subSnap.empty) {
-                        subSnap.forEach(d => firestoreLessons.push({ snap: d, data: d.data() }));
-                    }
-                }
-
-                // 2. Fallback check root collection "lessons" filtered by levelNumber
-                if (firestoreLessons.length === 0) {
-                    const q = query(collection(db, "lessons"), where("levelNumber", "==", levelNumStr));
-                    const qSnap = await getDocs(q);
-                    if (!qSnap.empty) {
-                        qSnap.forEach(d => firestoreLessons.push({ snap: d, data: d.data() }));
-                    }
-                }
-
-                if (firestoreLessons.length > 0) {
-                    listContainer.innerHTML = "";
-                    firestoreLessons.forEach((itemData, i) => {
-                        const lessonData = itemData.data;
-                        const title = lessonData.title || lessonData.lessonTitle || `មេរៀនទី ${i + 1}`;
-                        const item = document.createElement("div");
-                        item.className = "lesson-card";
-                        item.onclick = () => openQuizPractice(itemData.snap, title);
-                        item.innerHTML = `
-                            <div class="lesson-card-info">
-                                <div class="lesson-num-badge">${i + 1}</div>
-                                <div class="lesson-card-title">${title}</div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
-                        `;
-                        listContainer.appendChild(item);
-                    });
-                    return;
-                }
-            } catch (e) {
-                console.warn("Firestore lessons fetch error, using instant fallback:", e);
+            // 1. Instant load from localStorage cache (Stale-While-Revalidate, 0ms lag)
+            const cachedLessonsJson = localStorage.getItem(cacheKey);
+            if (cachedLessonsJson) {
+                try {
+                    renderLessonsList(listContainer, JSON.parse(cachedLessonsJson));
+                } catch (e) {}
+            } else {
+                listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន...</div>`;
             }
 
-            // 3. Fallback to built-in instant lessons
-            const lessons = INSTANT_KIIP_LESSONS[levelNumStr] || INSTANT_KIIP_LESSONS["1"];
-            listContainer.innerHTML = "";
+            const lessonFromDoc = (d) => {
+                const data = d.data();
+                const url = data.url || data.link || "";
+                const response = data.response || "";
+                const title = data.title || data.name || data.lessonTitle || "មេរៀន";
+                if (!url && !response) return null;
+                return { docPath: d.ref.path, title, url, response };
+            };
 
-            lessons.forEach((lessonData, i) => {
+            try {
+                let firestoreLessons = [];
+                let resolvedLevelDocId = lvl.docId || "";
+
+                // 2a. Resolve the REAL Firestore level document ID (robust against default/docId mismatch)
+                try {
+                    const levelsSnap = await getDocs(collection(db, "study_levels"));
+                    levelsSnap.forEach(d => {
+                        const data = d.data();
+                        const docLevelRaw = (data.levelNumber || data.level || data.id || d.id || "").toString().replace(/[^0-9]/g, '');
+                        if (docLevelRaw === levelNumStr) {
+                            resolvedLevelDocId = d.id;
+                        }
+                    });
+                } catch (e) {
+                    console.warn("study_levels resolution warning:", e);
+                }
+
+                console.log(`[openLevelLessons] levelNum=${levelNumStr} resolvedDocId=${resolvedLevelDocId}`);
+
+                // 2b. Direct fetch from study_levels/{resolvedDocId}/lessons
+                if (resolvedLevelDocId) {
+                    const directSnap = await getDocs(collection(db, "study_levels", resolvedLevelDocId, "lessons"));
+                    directSnap.forEach(d => {
+                        const item = lessonFromDoc(d);
+                        if (item) firestoreLessons.push(item);
+                    });
+                }
+
+                // 2c. Broad collectionGroup("lessons") search as fallback
+                if (firestoreLessons.length === 0) {
+                    const lessonsSnap = await getDocs(collectionGroup(db, "lessons"));
+                    lessonsSnap.forEach(d => {
+                        const data = d.data();
+                        const docIdRaw = (data.id || "").toString().replace(/[^0-9]/g, '');
+                        const docLevelRaw = (data.level || "").toString().replace(/[^0-9]/g, '');
+                        const docPath = d.ref.path;
+
+                        const pathMatches = docPath.includes(`study_levels/${levelNumStr}/`) || docPath.includes(`study_levels/${resolvedLevelDocId}/`);
+                        const idMatches = docIdRaw.startsWith(levelNumStr) || docIdRaw.startsWith(`${levelNumStr}-`);
+                        const levelMatches = docLevelRaw === levelNumStr;
+
+                        if (pathMatches || idMatches || levelMatches) {
+                            const item = lessonFromDoc(d);
+                            if (item) firestoreLessons.push(item);
+                        }
+                    });
+                }
+
+                // Deduplicate by title
+                const seen = new Set();
+                firestoreLessons = firestoreLessons.filter(item => {
+                    const key = item.title.trim();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                });
+
+                console.log(`[openLevelLessons] found ${firestoreLessons.length} lessons`);
+
+                if (firestoreLessons.length > 0) {
+                    localStorage.setItem(cacheKey, JSON.stringify(firestoreLessons));
+                    renderLessonsList(listContainer, firestoreLessons);
+                } else if (!cachedLessonsJson) {
+                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មិនមានមេរៀនក្នុង Firestore សម្រាប់កម្រិតនេះទេ</div>`;
+                }
+            } catch (e) {
+                console.warn("Firestore lessons fetch error:", e);
+                if (!cachedLessonsJson) {
+                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មានបញ្ហាក្នុងការទាញយកមេរៀន</div>`;
+                }
+            }
+        }
+
+        function renderLessonsList(container, lessonsArray) {
+            container.innerHTML = "";
+            lessonsArray.forEach((lessonData, i) => {
                 const item = document.createElement("div");
                 item.className = "lesson-card";
-                item.onclick = () => {
-                    switchSubView('view-quiz');
-                    if (lessonData.response) {
-                        renderHtmlToIframe(document.getElementById("quiz-iframe-box"), lessonData.response);
-                    }
-                    renderSubQuizChips(lessonData, lessonData.title, null);
-                };
+                item.onclick = lessonData.onClick || (() => {
+                    openQuizPractice(lessonData.docPath || "", lessonData.title, lessonData.response, lessonData.url);
+                });
                 item.innerHTML = `
                     <div class="lesson-card-info">
                         <div class="lesson-num-badge">${i + 1}</div>
@@ -1342,116 +1387,185 @@
                     </div>
                     <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
                 `;
-                listContainer.appendChild(item);
+                container.appendChild(item);
             });
         }
 
-        function renderSubQuizChips(lessonData, lessonTitle, relatedSnap = null) {
+        // Renders the top chips bar exactly like the native app:
+        //   [ មេរៀន ]  +  pinned related_quizzes from Firestore
+        function renderSubQuizChips(mainResponse, mainUrl, relatedDocs) {
             const topChipsBar = document.getElementById("quiz-top-subquizzes-bar");
             const relatedSection = document.getElementById("related-section-box");
             const relatedGrid = document.getElementById("related-grid-box");
+            const iframe = document.getElementById("quiz-iframe-box");
 
             if (topChipsBar) topChipsBar.innerHTML = "";
             if (relatedGrid) relatedGrid.innerHTML = "";
+            if (topChipsBar) enableHorizontalMouseScroll(topChipsBar);
 
-            const chips = [];
+            const loadChip = (chip, chipBtn, relBtn) => {
+                if (topChipsBar) topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
+                if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
+                if (chipBtn) chipBtn.classList.add("active");
+                if (relBtn) relBtn.classList.add("active");
+                if (chip.response) {
+                    renderHtmlToIframe(iframe, chip.response);
+                } else if (chip.url) {
+                    iframe.src = chip.url;
+                }
+            };
 
-            // 1. Main lesson / quiz item
-            chips.push({
-                title: lessonData.title || lessonTitle || "មេរៀនទី ១",
-                response: lessonData.response,
-                url: lessonData.url
-            });
+            const buildChip = (label, response, url, isMain) => {
+                const chipBtn = document.createElement("button");
+                chipBtn.className = `subquiz-chip ${isMain ? 'active' : ''}`;
 
-            // 2. Related quizzes from Firestore subcollection "related_quizzes"
-            if (relatedSnap && !relatedSnap.empty) {
-                relatedSnap.forEach((rDoc) => {
-                    const rData = rDoc.data();
-                    chips.push({
-                        title: rData.title || rData.name || "វិញ្ញាសាពាក់ព័ន្ធ",
-                        response: rData.response,
-                        url: rData.url
-                    });
-                });
-            } else if (lessonData.subQuizzes && Array.isArray(lessonData.subQuizzes)) {
-                lessonData.subQuizzes.forEach((sq) => {
-                    chips.push({
-                        title: sq.title || "វិញ្ញាសារង",
-                        response: sq.response,
-                        url: sq.url
-                    });
-                });
+                const icon = document.createElement("i");
+                icon.className = `fa-solid ${isMain ? 'fa-book-open' : 'fa-thumbtack'}`;
+                const labelSpan = document.createElement("span");
+                labelSpan.textContent = label;
+
+                chipBtn.appendChild(icon);
+                chipBtn.appendChild(document.createTextNode(" "));
+                chipBtn.appendChild(labelSpan);
+                chipBtn.onclick = () => loadChip({ response, url }, chipBtn, null);
+
+                return chipBtn;
+            };
+
+            // 1. Main lesson chip (always first)
+            if (topChipsBar) {
+                topChipsBar.appendChild(buildChip("មេរៀន", mainResponse, mainUrl, true));
             }
 
-            const iframe = document.getElementById("quiz-iframe-box");
+            // 2. Pinned related_quizzes from Firestore (response or url only)
+            const validRelated = (relatedDocs || []).filter(q => q.response || q.url);
 
-            chips.forEach((c, index) => {
-                const isAct = (index === 0);
-                const displayTitle = c.title.replace(/^📌\s*/, '').replace(/^📘\s*/, '');
+            validRelated.forEach(q => {
+                const title = q.title || "វិញ្ញាសាពាក់ព័ន្ធ";
 
-                // Top Chips Bar Button
                 if (topChipsBar) {
-                    const chipBtn = document.createElement("button");
-                    chipBtn.className = `subquiz-chip ${isAct ? 'active' : ''}`;
-                    chipBtn.innerHTML = `📌 ${displayTitle}`;
-                    chipBtn.onclick = () => {
-                        topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
-                        if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
-                        chipBtn.classList.add("active");
-
-                        if (c.response) {
-                            renderHtmlToIframe(iframe, c.response);
-                        } else if (c.url) {
-                            iframe.src = c.url;
-                        }
-                    };
-                    topChipsBar.appendChild(chipBtn);
+                    topChipsBar.appendChild(buildChip(title, q.response, q.url, false));
                 }
 
-                // Bottom Related Box Button
                 if (relatedGrid) {
                     const relBtn = document.createElement("button");
-                    relBtn.className = `related-btn ${isAct ? 'active' : ''}`;
-                    relBtn.textContent = `📘 ${displayTitle}`;
-                    relBtn.onclick = () => {
-                        relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
-                        if (topChipsBar) topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
-                        relBtn.classList.add("active");
-
-                        if (c.response) {
-                            renderHtmlToIframe(iframe, c.response);
-                        } else if (c.url) {
-                            iframe.src = c.url;
-                        }
-                    };
+                    relBtn.className = "related-btn";
+                    relBtn.textContent = title;
+                    relBtn.onclick = () => loadChip({ response: q.response, url: q.url }, null, relBtn);
                     relatedGrid.appendChild(relBtn);
                 }
             });
 
+            // Show bottom related box only when there are pinned quizzes
             if (relatedSection) {
-                relatedSection.style.display = chips.length > 1 ? "block" : "none";
+                relatedSection.style.display = validRelated.length > 0 ? "block" : "none";
             }
         }
 
-        async function openQuizPractice(lessonDocSnap, lessonTitle) {
+        async function openQuizPractice(docPath, lessonTitle, response, url) {
             switchSubView('view-quiz');
 
             const iframe = document.getElementById("quiz-iframe-box");
-            const lessonData = lessonDocSnap.data();
 
-            if (lessonData.response) {
-                renderHtmlToIframe(iframe, lessonData.response);
-            } else if (lessonData.url) {
-                iframe.src = lessonData.url;
+            // Show the original lesson content immediately (no waiting)
+            if (response) {
+                renderHtmlToIframe(iframe, response);
+            } else if (url) {
+                iframe.src = url;
             }
 
-            try {
-                const relatedRef = collection(lessonDocSnap.ref, "related_quizzes");
-                const relatedSnap = await getDocs(relatedRef);
-                renderSubQuizChips(lessonData, lessonTitle, relatedSnap);
-            } catch (e) {
-                renderSubQuizChips(lessonData, lessonTitle, null);
+            // Fetch pinned related_quizzes.
+            // Primary: direct subcollection query (no Firestore index required).
+            // Fallback: collectionGroup query (requires index) if direct path returns nothing.
+            let relatedDocs = [];
+            if (docPath) {
+                try {
+                    const pathSegments = docPath.split("/").filter(Boolean);
+                    const lessonRef = doc(db, ...pathSegments);
+                    const relatedSnap = await getDocs(collection(lessonRef, "related_quizzes"));
+                    relatedSnap.forEach(d => {
+                        const rData = d.data();
+                        if (rData.response || rData.url) {
+                            relatedDocs.push({
+                                title: rData.title || rData.name || "វិញ្ញាសាពាក់ព័ន្ធ",
+                                response: rData.response,
+                                url: rData.url
+                            });
+                        }
+                    });
+                    console.log(`[related_quizzes] direct docPath=${docPath} count=${relatedDocs.length}`);
+                } catch (e) {
+                    console.warn("[related_quizzes] direct fetch error:", e);
+                }
+
+                // Fallback: collectionGroup (in case the lesson doc lives at an unexpected depth)
+                if (relatedDocs.length === 0) {
+                    try {
+                        const groupSnap = await getDocs(collectionGroup(db, "related_quizzes"));
+                        groupSnap.forEach(d => {
+                            const parentLessonPath = d.ref.parent.parent ? d.ref.parent.parent.path : "";
+                            if (parentLessonPath !== docPath) return;
+                            const rData = d.data();
+                            if (rData.response || rData.url) {
+                                relatedDocs.push({
+                                    title: rData.title || rData.name || "វិញ្ញាសាពាក់ព័ន្ធ",
+                                    response: rData.response,
+                                    url: rData.url
+                                });
+                            }
+                        });
+                        console.log(`[related_quizzes] collectionGroup count=${relatedDocs.length}`);
+                    } catch (e) {
+                        console.warn("[related_quizzes] collectionGroup error:", e);
+                    }
+                }
+            } else {
+                console.warn("[related_quizzes] docPath is empty");
             }
+
+            renderSubQuizChips(response, url, relatedDocs);
+        }
+
+        /* --- FEATURE: MOUSE WHEEL + DRAG HORIZONTAL SCROLL (for any horizontal container) --- */
+        function enableHorizontalMouseScroll(container) {
+            if (!container || container.dataset.mouseScrollEnabled === "true") return;
+            container.dataset.mouseScrollEnabled = "true";
+
+            // 1. Mouse Wheel => Horizontal Scroll
+            container.addEventListener("wheel", (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    container.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            // 2. Mouse Drag => Horizontal Scroll
+            let isDown = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            container.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - container.getBoundingClientRect().left;
+                startScrollLeft = container.scrollLeft;
+                container.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+            container.addEventListener('mouseleave', () => {
+                isDown = false;
+                container.style.cursor = 'grab';
+            });
+            container.addEventListener('mouseup', () => {
+                isDown = false;
+                container.style.cursor = 'grab';
+            });
+            container.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - container.getBoundingClientRect().left;
+                const walk = (x - startX) * 1.5;
+                container.scrollLeft = startScrollLeft - walk;
+            });
         }
 
         /* --- FEATURE 3: 📖 FIREBASE STORAGE 100% BOOK & PAGE READER --- */
