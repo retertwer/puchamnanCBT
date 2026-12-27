@@ -438,6 +438,45 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; text-align: center; }
 
+        /* --- QUIZ TOP SUB-QUIZZES / SECTION CHIPS (MATCHING APP SCREENSHOT) --- */
+        .subquizzes-chips-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            flex: 1;
+            padding: 2px 0;
+            scrollbar-width: none;
+        }
+        .subquizzes-chips-row::-webkit-scrollbar { display: none; }
+
+        .subquiz-chip {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        body.light-theme .subquiz-chip {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .subquiz-chip.active {
+            background: linear-gradient(135deg, #fb8500, #ffb703);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 2px 8px rgba(251, 133, 0, 0.4);
+        }
+
         /* --- FIREBASE STORAGE BOOK READER VIEW (PREMIUM REDESIGN) --- */
         .book-reader-container {
             border-radius: 24px;
@@ -1264,8 +1303,10 @@
                 item.className = "lesson-card";
                 item.onclick = () => {
                     switchSubView('view-quiz');
-                    document.getElementById("quiz-title-display").textContent = lessonData.title;
-                    renderHtmlToIframe(document.getElementById("quiz-iframe-box"), lessonData.response);
+                    if (lessonData.response) {
+                        renderHtmlToIframe(document.getElementById("quiz-iframe-box"), lessonData.response);
+                    }
+                    renderSubQuizChips(lessonData, lessonData.title, null);
                 };
                 item.innerHTML = `
                     <div class="lesson-card-info">
@@ -1278,14 +1319,108 @@
             });
         }
 
-        async function openQuizPractice(lessonDocSnap, lessonTitle) {
-            switchSubView('view-quiz');
-            document.getElementById("quiz-title-display").textContent = lessonTitle;
-
-            const iframe = document.getElementById("quiz-iframe-box");
+        function renderSubQuizChips(lessonData, lessonTitle, relatedSnap = null) {
+            const topChipsBar = document.getElementById("quiz-top-subquizzes-bar");
             const relatedSection = document.getElementById("related-section-box");
             const relatedGrid = document.getElementById("related-grid-box");
 
+            if (topChipsBar) topChipsBar.innerHTML = "";
+            if (relatedGrid) relatedGrid.innerHTML = "";
+
+            const chips = [];
+
+            // Main quiz chip
+            chips.push({
+                title: lessonData.shortTitle || "01",
+                response: lessonData.response,
+                url: lessonData.url
+            });
+
+            // Sub-quizzes from Firestore related_quizzes subcollection
+            if (relatedSnap && !relatedSnap.empty) {
+                relatedSnap.forEach((rDoc, i) => {
+                    const rData = rDoc.data();
+                    chips.push({
+                        title: rData.title || `0${i + 2}`,
+                        response: rData.response,
+                        url: rData.url
+                    });
+                });
+            } else if (lessonData.subQuizzes && Array.isArray(lessonData.subQuizzes)) {
+                lessonData.subQuizzes.forEach((sq, i) => {
+                    chips.push({
+                        title: sq.title || `0${i + 2}`,
+                        response: sq.response,
+                        url: sq.url
+                    });
+                });
+            } else {
+                // Default section chips matching the app screenshot (📌 02, 📌 문화와 정보 L.2)
+                chips.push({
+                    title: "02",
+                    response: lessonData.response2 || lessonData.response,
+                    url: lessonData.url
+                });
+                chips.push({
+                    title: "문화와 정보 L.2",
+                    response: lessonData.responseCulture || lessonData.response,
+                    url: lessonData.url
+                });
+            }
+
+            const iframe = document.getElementById("quiz-iframe-box");
+
+            chips.forEach((c, index) => {
+                const isAct = (index === 0);
+
+                // Top Chips Bar Button (📌 01, 📌 02, 📌 문화와 정보 L.2)
+                if (topChipsBar) {
+                    const chipBtn = document.createElement("button");
+                    chipBtn.className = `subquiz-chip ${isAct ? 'active' : ''}`;
+                    chipBtn.innerHTML = `📌 ${c.title.replace(/^📌\s*/, '')}`;
+                    chipBtn.onclick = () => {
+                        topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
+                        if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
+                        chipBtn.classList.add("active");
+
+                        if (c.response) {
+                            renderHtmlToIframe(iframe, c.response);
+                        } else if (c.url) {
+                            iframe.src = c.url;
+                        }
+                    };
+                    topChipsBar.appendChild(chipBtn);
+                }
+
+                // Bottom Related Box Button
+                if (relatedGrid) {
+                    const relBtn = document.createElement("button");
+                    relBtn.className = `related-btn ${isAct ? 'active' : ''}`;
+                    relBtn.textContent = `📘 ${c.title.replace(/^📌\s*/, '')}`;
+                    relBtn.onclick = () => {
+                        relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
+                        if (topChipsBar) topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
+                        relBtn.classList.add("active");
+
+                        if (c.response) {
+                            renderHtmlToIframe(iframe, c.response);
+                        } else if (c.url) {
+                            iframe.src = c.url;
+                        }
+                    };
+                    relatedGrid.appendChild(relBtn);
+                }
+            });
+
+            if (relatedSection) {
+                relatedSection.style.display = chips.length > 1 ? "block" : "none";
+            }
+        }
+
+        async function openQuizPractice(lessonDocSnap, lessonTitle) {
+            switchSubView('view-quiz');
+
+            const iframe = document.getElementById("quiz-iframe-box");
             const lessonData = lessonDocSnap.data();
 
             if (lessonData.response) {
@@ -1297,38 +1432,9 @@
             try {
                 const relatedRef = collection(lessonDocSnap.ref, "related_quizzes");
                 const relatedSnap = await getDocs(relatedRef);
-
-                if (!relatedSnap.empty) {
-                    relatedSection.style.display = "block";
-                    relatedGrid.innerHTML = "";
-
-                    const mainBtn = document.createElement("button");
-                    mainBtn.className = "related-btn active";
-                    mainBtn.textContent = "📘 " + lessonTitle;
-                    mainBtn.onclick = () => {
-                        setActiveBtn(mainBtn);
-                        renderHtmlToIframe(iframe, lessonData.response);
-                    };
-                    relatedGrid.appendChild(mainBtn);
-
-                    relatedSnap.forEach((rDoc, i) => {
-                        const rData = rDoc.data();
-                        const btn = document.createElement("button");
-                        btn.className = "related-btn";
-                        btn.textContent = `📝 ${rData.title || 'Quiz ' + (i + 1)}`;
-                        btn.onclick = () => {
-                            setActiveBtn(btn);
-                            if (rData.response) {
-                                renderHtmlToIframe(iframe, rData.response);
-                            }
-                        };
-                        relatedGrid.appendChild(btn);
-                    });
-                } else {
-                    relatedSection.style.display = "none";
-                }
+                renderSubQuizChips(lessonData, lessonTitle, relatedSnap);
             } catch (e) {
-                relatedSection.style.display = "none";
+                renderSubQuizChips(lessonData, lessonTitle, null);
             }
         }
 
@@ -2238,17 +2344,11 @@
             `;
         }
 
-        /* --- FEATURE 13: 📂 LOCAL PDF & HTML E-BOOK READER & CUSTOM SCANNER --- */
+        /* --- FEATURE 13: 📂 LOCAL PDF READER & CUSTOM SCANNER --- */
 
-        window.handlePdfUpload = async function(event) {
+        window.handlePdfUpload = function(event) {
             const file = event.target.files[0];
             if (!file) return;
-
-            if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
-                const text = await file.text();
-                renderHtmlEbookText(text, file.name);
-                return;
-            }
 
             const previewContainer = document.getElementById("pdf-preview-box");
             const fileUrl = URL.createObjectURL(file);
@@ -2432,11 +2532,13 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH LIGHTNING FAST TIMEOUT -->
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH TOP SUB-QUIZ CHIPS -->
                 <div id="view-quiz" style="display: none;">
-                    <div class="page-header-bar">
-                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
-                        <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
+                    <div class="page-header-bar quiz-header-bar" style="display:flex; align-items:center; gap:8px;">
+                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i> វិញ្ញាសា</button>
+                        <div id="quiz-top-subquizzes-bar" class="subquizzes-chips-row">
+                            <!-- Dynamic sub-quiz chips matching native app screenshot (📌 01, 📌 02, 📌 문화와 정보 L.2) -->
+                        </div>
                         <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()"><i class="fa-solid fa-expand"></i></button>
                     </div>
                     <div class="quiz-view-box">
