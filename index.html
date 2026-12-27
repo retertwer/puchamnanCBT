@@ -438,7 +438,22 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; text-align: center; }
 
-        /* --- QUIZ TOP SUB-QUIZZES / SECTION CHIPS (MATCHING APP SCREENSHOT) --- */
+        /* --- QUIZ TOP SUB-QUIZZES / SECTION CHIPS (MATCHING NATIVE APP SCREENSHOT) --- */
+        .quiz-header-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #0f172a;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        body.light-theme .quiz-header-bar {
+            background: #ffffff;
+            color: #0f172a;
+            border-bottom-color: #e2e8f0;
+        }
+
         .subquizzes-chips-row {
             display: flex;
             align-items: center;
@@ -456,7 +471,7 @@
             font-size: 0.78rem;
             font-weight: 600;
             white-space: nowrap;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.12);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.2);
             cursor: pointer;
@@ -472,9 +487,21 @@
         }
         .subquiz-chip.active {
             background: linear-gradient(135deg, #fb8500, #ffb703);
-            color: #ffffff;
-            border-color: transparent;
+            color: #ffffff !important;
+            border-color: transparent !important;
             box-shadow: 0 2px 8px rgba(251, 133, 0, 0.4);
+        }
+
+        .quiz-badge-count {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+            margin-right: 2px;
+            flex-shrink: 0;
         }
 
         /* --- FIREBASE STORAGE BOOK READER VIEW (PREMIUM REDESIGN) --- */
@@ -2532,14 +2559,17 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH TOP SUB-QUIZ CHIPS -->
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH NATIVE APP TOP BAR & CHIPS -->
                 <div id="view-quiz" style="display: none;">
-                    <div class="page-header-bar quiz-header-bar" style="display:flex; align-items:center; gap:8px;">
-                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i> វិញ្ញាសា</button>
+                    <div class="page-header-bar quiz-header-bar">
+                        <button class="back-btn" onclick="switchSubView('view-lessons')">
+                            <i class="fa-solid fa-arrow-left"></i> <span style="font-weight:800; font-size:0.95rem; margin-left:4px;">វិញ្ញាសា</span>
+                        </button>
                         <div id="quiz-top-subquizzes-bar" class="subquizzes-chips-row">
                             <!-- Dynamic sub-quiz chips matching native app screenshot (📌 01, 📌 02, 📌 문화와 정보 L.2) -->
                         </div>
-                        <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()"><i class="fa-solid fa-expand"></i></button>
+                        <div id="quiz-count-badge" class="quiz-badge-count">31</div>
+                        <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()" title="FullScreen"><i class="fa-solid fa-expand"></i></button>
                     </div>
                     <div class="quiz-view-box">
                         <iframe id="quiz-iframe-box" title="Quiz Frame"></iframe>
