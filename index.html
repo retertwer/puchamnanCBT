@@ -455,6 +455,32 @@
             border: 1px solid rgba(0,0,0,0.05);
         }
 
+        /* --- HIGH PERFORMANCE HTML E-BOOK READER STYLES --- */
+        .html-ebook-reader-box {
+            width: 100%;
+            max-width: 68ch;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            font-family: 'Kantumruy Pro', Georgia, serif;
+            font-size: var(--fs, 19px);
+            line-height: var(--lh, 1.7);
+            color: var(--fg, #1d1d1f);
+            background: var(--bg, #faf8f5);
+            border-radius: 16px;
+            overflow-y: auto;
+            max-height: 75vh;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: background 0.3s, color 0.3s;
+        }
+        .html-ebook-reader-box.dark {
+            --bg: #121212;
+            --fg: #e6e6e6;
+        }
+        body.dark-theme .html-ebook-reader-box {
+            --bg: #121212;
+            --fg: #e6e6e6;
+        }
+
         .book-page-image-wrapper {
             width: 100%;
             min-height: 520px;
@@ -1439,6 +1465,84 @@
             });
         }
 
+        /* --- FAST HTML E-BOOK VIEWER ENGINE (DOMParser + Caching + Font Scaling) --- */
+        const EBOOK_STORAGE_KEY = 'html-ebook-viewer-v1';
+        let ebookState = JSON.parse(localStorage.getItem(EBOOK_STORAGE_KEY) || '{"fs":19,"dark":false,"y":0}');
+
+        function applyEbookState() {
+            const htmlBox = document.getElementById("html-ebook-content");
+            if (htmlBox) {
+                htmlBox.style.setProperty('--fs', ebookState.fs + 'px');
+                htmlBox.classList.toggle('dark', ebookState.dark);
+            }
+            localStorage.setItem(EBOOK_STORAGE_KEY, JSON.stringify(ebookState));
+        }
+
+        window.adjustEbookFontSize = function(delta) {
+            ebookState.fs = Math.min(32, Math.max(12, (ebookState.fs || 19) + delta));
+            applyEbookState();
+        };
+
+        window.toggleEbookReaderTheme = function() {
+            ebookState.dark = !ebookState.dark;
+            applyEbookState();
+        };
+
+        window.handleHtmlEbookUpload = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                renderHtmlEbookText(text, file.name);
+            } catch (err) {
+                alert("មិនអាចអានឯកសារ HTML បានទេ៖ " + err.message);
+            }
+        };
+
+        window.renderHtmlEbookText = function(htmlText, titleName = "HTML E-Book") {
+            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+            doc.querySelectorAll('script').forEach((s) => s.remove());
+
+            const htmlBox = document.getElementById("html-ebook-content");
+            const pageImg = document.getElementById("reader-page-img");
+            const pageSpinner = document.getElementById("reader-spinner");
+            const imgControls = document.getElementById("reader-img-controls");
+
+            if (pageImg) pageImg.style.display = "none";
+            if (pageSpinner) pageSpinner.style.display = "none";
+            if (imgControls) imgControls.style.display = "none";
+
+            if (htmlBox) {
+                htmlBox.style.display = "block";
+                htmlBox.innerHTML = doc.body ? doc.body.innerHTML : htmlText;
+                switchSubView('view-book-reader');
+                document.getElementById("reader-book-title-display").textContent = "📖 " + titleName;
+
+                applyEbookState();
+                setTimeout(() => {
+                    if (ebookState.y) {
+                        htmlBox.scrollTop = ebookState.y;
+                    }
+                }, 50);
+            }
+        };
+
+        // Debounced Scroll Position Storage for HTML Reader
+        let ebookScrollTimer = null;
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlBox = document.getElementById("html-ebook-content");
+            if (htmlBox) {
+                htmlBox.addEventListener('scroll', () => {
+                    clearTimeout(ebookScrollTimer);
+                    ebookScrollTimer = setTimeout(() => {
+                        ebookState.y = htmlBox.scrollTop;
+                        localStorage.setItem(EBOOK_STORAGE_KEY, JSON.stringify(ebookState));
+                    }, 150);
+                });
+            }
+        });
+
         // 100% Firebase Storage Reader with Page Flip & Multi-Lang Fallback
         window.openFirebaseBookReader = function(bookObj) {
             window.currentBookFolder = bookObj.folder;
@@ -1461,6 +1565,11 @@
             const pageIndicator = document.getElementById("reader-page-indicator");
             const prevBtn = document.getElementById("reader-prev-btn");
             const nextBtn = document.getElementById("reader-next-btn");
+            const htmlBox = document.getElementById("html-ebook-content");
+            const imgControls = document.getElementById("reader-img-controls");
+
+            if (htmlBox) htmlBox.style.display = "none";
+            if (imgControls) imgControls.style.display = "flex";
 
             pageSpinner.style.display = "block";
             pageImg.style.display = "none";
@@ -2129,11 +2238,17 @@
             `;
         }
 
-        /* --- FEATURE 13: 📂 LOCAL PDF READER & CUSTOM SCANNER --- */
+        /* --- FEATURE 13: 📂 LOCAL PDF & HTML E-BOOK READER & CUSTOM SCANNER --- */
 
-        window.handlePdfUpload = function(event) {
+        window.handlePdfUpload = async function(event) {
             const file = event.target.files[0];
             if (!file) return;
+
+            if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
+                const text = await file.text();
+                renderHtmlEbookText(text, file.name);
+                return;
+            }
 
             const previewContainer = document.getElementById("pdf-preview-box");
             const fileUrl = URL.createObjectURL(file);
@@ -2333,11 +2448,16 @@
                     </div>
                 </div>
 
-                <!-- VIEW 1.4: 100% FIREBASE STORAGE BOOK READER VIEW WITH FULLSCREEN BUTTON -->
+                <!-- VIEW 1.4: 100% FIREBASE STORAGE & HTML E-BOOK READER VIEW -->
                 <div id="view-book-reader" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="reader-book-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">សៀវភៅ E-Book</h3>
+                        <input type="file" id="reader-file-input" accept=".html,.htm,.txt" style="display:none;" onchange="handleHtmlEbookUpload(event)">
+                        <button class="icon-btn" onclick="document.getElementById('reader-file-input').click()" title="បើកឯកសារ .html (Upload HTML)"><i class="fa-solid fa-file-code"></i></button>
+                        <button id="reader-smaller-btn" class="icon-btn" onclick="adjustEbookFontSize(-2)" title="បង្រួមអក្សរ (A-)" style="font-weight:700; font-size:0.85rem;">A-</button>
+                        <button id="reader-larger-btn" class="icon-btn" onclick="adjustEbookFontSize(2)" title="ពង្រីកអក្សរ (A+)" style="font-weight:700; font-size:0.85rem;">A+</button>
+                        <button id="reader-theme-btn" class="icon-btn" onclick="toggleEbookReaderTheme()" title="ប្តូរ Theme Dark/Light"><i class="fa-solid fa-circle-half-stroke"></i></button>
                         <button class="icon-btn" id="book-fullscreen-btn" onclick="toggleBookFullScreen()"><i class="fa-solid fa-expand"></i></button>
                         <select class="lang-select-btn" id="reader-lang-select" onchange="changeBookLang(this.value)">
                             <option value="ko-KR">🇰🇷 កូរ៉េ</option>
@@ -2346,12 +2466,13 @@
                     </div>
 
                     <div class="book-reader-container">
-                        <div class="book-page-image-wrapper">
+                        <div class="book-page-image-wrapper" id="reader-wrapper">
                             <div id="reader-spinner" class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកទំព័រ...</div>
                             <img id="reader-page-img" class="book-page-img" alt="Page view" style="display: none;">
+                            <div id="html-ebook-content" class="html-ebook-reader-box" style="display: none;"></div>
                         </div>
 
-                        <div class="reader-controls-bar">
+                        <div class="reader-controls-bar" id="reader-img-controls">
                             <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
                             <span id="reader-page-indicator" class="page-indicator">1 / 250</span>
                             <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
@@ -2465,15 +2586,15 @@
                 </div>
             </div>
 
-            <!-- TAB 3: SCAN & LOCAL PDF READER -->
+            <!-- TAB 3: SCAN & LOCAL PDF/HTML E-BOOK READER -->
             <div id="tab-scan" class="page-view">
-                <h2>📷 ស្កេនមេរៀន & PDF (AR Scanner & PDF Reader)</h2>
+                <h2>📷 ស្កេនមេរៀន, PDF & HTML E-Book Reader</h2>
                 <div class="settings-card" style="text-align:center; padding:30px;">
-                    <i class="fa-solid fa-file-pdf" style="font-size:3.5rem; color:#ef4444; margin-bottom:15px;"></i>
-                    <h3>Upload ឯកសារ PDF ឬ រូបថតមេរៀន</h3>
-                    <p style="opacity:0.8; font-size:0.85rem; margin-top:6px;">បើកឯកសារ PDF ផ្ទាល់ខ្លួនពីក្នុងទូរស័ព្ទ រួចប្រើ AI វិភាគមេរៀន</p>
-                    <input type="file" id="local-pdf-input" accept="application/pdf,image/*" style="display:none;" onchange="handlePdfUpload(event)">
-                    <button class="btn-submit" style="margin-top:20px;" onclick="document.getElementById('local-pdf-input').click()">ជ្រើសរើសឯកសារ PDF / រូបភាព</button>
+                    <i class="fa-solid fa-book-open-reader" style="font-size:3.5rem; color:#3b82f6; margin-bottom:15px;"></i>
+                    <h3>Upload ឯកសារ HTML E-Book, PDF ឬ រូបថតមេរៀន</h3>
+                    <p style="opacity:0.8; font-size:0.85rem; margin-top:6px;">បើកឯកសារ HTML / PDF ផ្ទាល់ខ្លួនពីក្នុងទូរស័ព្ទ អានលឿនទាន់ចិត្ត និងប្រើ AI វិភាគមេរៀន</p>
+                    <input type="file" id="local-pdf-input" accept=".html,.htm,application/pdf,image/*" style="display:none;" onchange="handlePdfUpload(event)">
+                    <button class="btn-submit" style="margin-top:20px;" onclick="document.getElementById('local-pdf-input').click()">ជ្រើសរើសឯកសារ HTML / PDF / រូបភាព</button>
                 </div>
                 <div id="pdf-preview-box" style="margin-top:20px;"></div>
             </div>
