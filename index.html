@@ -645,14 +645,13 @@
 
         .reader-controls-bar {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             width: 100%;
             background: rgba(15, 23, 42, 0.75);
             backdrop-filter: blur(10px);
-            padding: 12px 18px;
+            padding: 12px 16px;
             border-radius: 16px;
-            gap: 12px;
+            gap: 10px;
             border: 1px solid rgba(255,255,255,0.1);
         }
         body.light-theme .reader-controls-bar {
@@ -660,20 +659,36 @@
             border: 1px solid #cbd5e1;
         }
 
+        .reader-btns-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .reader-slider-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 2px 4px;
+        }
+
         .page-nav-btn {
-            padding: 10px 20px;
+            padding: 9px 16px;
             border-radius: 12px;
             background: linear-gradient(135deg, #4f46e5, #3b82f6);
             color: white;
             border: none;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
         .page-nav-btn:hover:not(:disabled) {
             transform: translateY(-2px);
@@ -687,7 +702,7 @@
         }
 
         .page-indicator {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: #f8fafc;
         }
@@ -710,24 +725,23 @@
         }
 
         .page-num-input {
-            width: 44px;
+            width: 40px;
             background: transparent;
             border: none;
             color: inherit;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             text-align: center;
             outline: none;
         }
 
         .page-slider {
-            flex: 1;
+            width: 100%;
             accent-color: #3b82f6;
             cursor: pointer;
             height: 6px;
             border-radius: 4px;
-            margin: 0 8px;
-            min-width: 80px;
+            margin: 0;
         }
 
         /* --- MOBILE RESPONSIVE LAYOUT FOR E-BOOK READER CONTROLS --- */
@@ -738,16 +752,27 @@
                 gap: 10px;
             }
             .reader-controls-bar {
-                flex-wrap: wrap;
-                justify-content: space-between;
-                padding: 8px 10px;
-                gap: 6px;
+                padding: 10px;
+                gap: 8px;
             }
             .page-nav-btn {
-                padding: 8px 12px;
-                font-size: 0.82rem;
+                padding: 7px 10px;
+                font-size: 0.8rem;
                 border-radius: 10px;
                 gap: 4px;
+            }
+            .page-jump-box {
+                padding: 2px 6px;
+                border-radius: 8px;
+            }
+            .page-num-input {
+                width: 34px;
+                font-size: 0.82rem;
+            }
+            .page-indicator {
+                font-size: 0.8rem;
+            }
+        }
             }
             .page-jump-box {
                 padding: 2px 6px;
@@ -3126,13 +3151,17 @@
                         </div>
 
                         <div class="reader-controls-bar" id="reader-img-controls">
-                            <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
-                            <div class="page-jump-box">
-                                <input type="number" id="reader-page-input" class="page-num-input" value="1" min="1" max="250" onchange="jumpToBookPage(this.value)" onkeydown="if(event.key==='Enter') jumpToBookPage(this.value)">
-                                <span id="reader-page-indicator" class="page-indicator">/ 250</span>
+                            <div class="reader-btns-row">
+                                <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
+                                <div class="page-jump-box">
+                                    <input type="number" id="reader-page-input" class="page-num-input" value="1" min="1" max="250" onchange="jumpToBookPage(this.value)" onkeydown="if(event.key==='Enter') jumpToBookPage(this.value)">
+                                    <span id="reader-page-indicator" class="page-indicator">/ 250</span>
+                                </div>
+                                <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
                             </div>
-                            <input type="range" id="reader-page-slider" class="page-slider" min="1" max="250" value="1" oninput="jumpToBookPage(this.value)">
-                            <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
+                            <div class="reader-slider-row">
+                                <input type="range" id="reader-page-slider" class="page-slider" min="1" max="250" value="1" oninput="jumpToBookPage(this.value)">
+                            </div>
                         </div>
                     </div>
                 </div>
