@@ -3369,8 +3369,14 @@
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
-            document.getElementById(tabId).classList.add('active');
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) targetTab.classList.add('active');
             if (el) el.classList.add('active');
+
+            if (tabId === 'tab-home') {
+                switchSubView('subview-home');
+            }
+
             window.scrollTo(0, 0);
         }
     </script>
