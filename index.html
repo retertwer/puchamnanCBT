@@ -410,9 +410,9 @@
         }
 
         .level-header { display: flex; align-items: center; justify-content: space-between; }
-        .level-icon-box { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+        .level-icon-box { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
         .level-badge { font-size: 0.75rem; font-weight: 600; color: #64748b; background: #f8fafc; padding: 4px 8px; border-radius: 8px; }
-        .level-title { font-size: 1.1rem; font-weight: 700; }
+        .level-title { font-size: 1.05rem; font-weight: 700; }
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
@@ -1410,6 +1410,14 @@
                 "5": "#ef4444"
             };
 
+            const trilingualTitles = {
+                "1": "កម្រិត ១ - Level 1 (초급 1)",
+                "2": "កម្រិត ២ - Level 2 (초급 2)",
+                "3": "កម្រិត ៣ - Level 3 (중급 1)",
+                "4": "កម្រិត ៤ - Level 4 (중급 2)",
+                "5": "កម្រិត ៥ - Level 5 (고급)"
+            };
+
             try {
                 // Realtime Sync from Firestore collection "study_levels"
                 onSnapshot(collection(db, "study_levels"), (snap) => {
@@ -1422,7 +1430,7 @@
 
                             const rawNum = data.levelNumber || data.level || data.id || docSnap.id;
                             const cleanNum = rawNum.toString().replace(/[^0-9]/g, '') || "1";
-                            const title = data.levelName || data.levelTitle || data.title || `កម្រិត ${cleanNum}`;
+                            const title = trilingualTitles[cleanNum] || data.levelName || data.levelTitle || data.title || `កម្រិត ${cleanNum}`;
                             const color = data.color || defaultColors[cleanNum] || "#4CAF50";
 
                             cachedLevels.push({
@@ -1476,11 +1484,11 @@
 
         function renderDefaultLevels(container) {
             const defaultLevels = [
-                { docId: "level_1", levelNumber: "1", levelTitle: "កម្រិត ១ (Beginner 1)", color: "#10b981", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_2", levelNumber: "2", levelTitle: "កម្រិត ២ (Beginner 2)", color: "#3b82f6", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_3", levelNumber: "3", levelTitle: "កម្រិត ៣ (Intermediate 1)", color: "#f97316", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_4", levelNumber: "4", levelTitle: "កម្រិត ៤ (Intermediate 2)", color: "#a855f7", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_5", levelNumber: "5", levelTitle: "កម្រិត ៥ (Advanced)", color: "#ef4444", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" }
+                { docId: "level_1", levelNumber: "1", levelTitle: "កម្រិត ១ - Level 1 (초급 1)", color: "#10b981", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_2", levelNumber: "2", levelTitle: "កម្រិត ២ - Level 2 (초급 2)", color: "#3b82f6", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_3", levelNumber: "3", levelTitle: "កម្រិត ៣ - Level 3 (중급 1)", color: "#f97316", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_4", levelNumber: "4", levelTitle: "កម្រិត ៤ - Level 4 (중급 2)", color: "#a855f7", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
+                { docId: "level_5", levelNumber: "5", levelTitle: "កម្រិត ៥ - Level 5 (고급)", color: "#ef4444", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" }
             ];
             cachedLevels = defaultLevels;
             renderLevelCards(container, defaultLevels);
