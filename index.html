@@ -2231,14 +2231,17 @@
                 if (cachedImgObj && cachedImgObj.complete && cachedImgObj.naturalWidth > 0) {
                     pageSpinner.style.display = "none";
                     pageImg.src = pageUrl;
+                    pageImg.style.opacity = "1";
                     pageImg.style.display = "block";
                     triggerPageFlipAnimation(flipDir);
                 } else {
                     pageSpinner.style.display = "block";
-                    pageImg.style.display = "none";
+                    pageImg.style.opacity = "0.7";
+                    pageImg.style.display = "block";
                     pageImg.src = pageUrl;
                     pageImg.onload = () => {
                         pageSpinner.style.display = "none";
+                        pageImg.style.opacity = "1";
                         pageImg.style.display = "block";
                         triggerPageFlipAnimation(flipDir);
                     };
@@ -3139,14 +3142,12 @@
         }
 
         window.switchSubView = function(viewId) {
-            document.getElementById("subview-home").style.display = (viewId === 'subview-home') ? 'block' : 'none';
-            document.getElementById("view-lessons").style.display = (viewId === 'view-lessons') ? 'block' : 'none';
-            document.getElementById("view-quiz").style.display = (viewId === 'view-quiz') ? 'block' : 'none';
-            document.getElementById("view-book-reader").style.display = (viewId === 'view-book-reader') ? 'block' : 'none';
-            document.getElementById("view-community").style.display = (viewId === 'view-community') ? 'block' : 'none';
-            document.getElementById("view-private-chat").style.display = (viewId === 'view-private-chat') ? 'block' : 'none';
-            document.getElementById("view-friends-list").style.display = (viewId === 'view-friends-list') ? 'block' : 'none';
-            document.getElementById("view-notifications").style.display = (viewId === 'view-notifications') ? 'block' : 'none';
+            const subviews = ['subview-home', 'view-lessons', 'view-quiz', 'view-book-reader', 'view-community', 'view-private-chat', 'view-friends-list', 'view-notifications'];
+            subviews.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (id === viewId) ? 'block' : 'none';
+            });
+            localStorage.setItem("active_subview_id", viewId);
             window.scrollTo(0, 0);
         };
     </script>
