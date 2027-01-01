@@ -340,9 +340,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+            margin-bottom: 0;
+            box-shadow: none;
             cursor: pointer;
+            min-width: 100%;
+            width: 100%;
+            max-width: 100%;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
         }
 
         .banner-text span {
@@ -416,20 +424,20 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
-        /* --- BANNER CAROUSEL HORIZONTAL SCROLL (SLIDE RIGHT TO LEFT) --- */
+        /* --- BANNER CAROUSEL HORIZONTAL SCROLL (AUTO SLIDE) --- */
         .banner-carousel-scroll {
             display: flex;
-            gap: 14px;
+            gap: 0;
             overflow-x: auto;
-            padding: 4px 2px 12px 2px;
+            padding: 0;
             margin-bottom: 16px;
             scrollbar-width: none;
             scroll-snap-type: x mandatory;
-            cursor: grab;
-            user-select: none;
+            scroll-behavior: smooth;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
         .banner-carousel-scroll::-webkit-scrollbar { display: none; }
-        .banner-carousel-scroll:active { cursor: grabbing; }
 
         /* --- E-BOOKS HORIZONTAL SCROLL (MOUSE WHEEL & DRAG SUPPORTED) --- */
         .books-scroll {
@@ -3613,6 +3621,21 @@
 
             window.scrollTo(0, 0);
         }
+
+        // Auto-Slide Banner Carousel
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById("banner-carousel");
+            if (!carousel) return;
+
+            let scrollIndex = 0;
+            const cards = carousel.querySelectorAll(".banner-card");
+            if (cards.length <= 1) return;
+
+            setInterval(() => {
+                scrollIndex = (scrollIndex + 1) % cards.length;
+                cards[scrollIndex].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            }, 3500); // Auto slide every 3.5 seconds
+        });
     </script>
 
 </body>
