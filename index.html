@@ -91,6 +91,52 @@
             border-color: #334155 !important;
         }
 
+        /* --- GALAXY SPACE THEME --- */
+        body.galaxy-theme {
+            background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090d16 60%, #02040a 100%) !important;
+            color: #f8fafc !important;
+            background-attachment: fixed !important;
+        }
+        body.galaxy-theme .app-header,
+        body.galaxy-theme .bottom-nav,
+        body.galaxy-theme .chat-container,
+        body.galaxy-theme .level-card,
+        body.galaxy-theme .book-cover-frame,
+        body.galaxy-theme .lesson-card,
+        body.galaxy-theme .friend-item-card,
+        body.galaxy-theme .settings-card,
+        body.galaxy-theme .book-reader-container,
+        body.galaxy-theme .quiz-view-box,
+        body.galaxy-theme .banner-card {
+            background: rgba(30, 27, 75, 0.65) !important;
+            backdrop-filter: blur(14px);
+            border-color: rgba(129, 140, 248, 0.25) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(129, 140, 248, 0.08) !important;
+        }
+
+        /* --- NEBULA PURPLE THEME --- */
+        body.nebula-theme {
+            background: radial-gradient(circle at 80% 10%, #3b0764 0%, #180532 50%, #0b0219 100%) !important;
+            color: #fae8ff !important;
+            background-attachment: fixed !important;
+        }
+        body.nebula-theme .app-header,
+        body.nebula-theme .bottom-nav,
+        body.nebula-theme .chat-container,
+        body.nebula-theme .level-card,
+        body.nebula-theme .book-cover-frame,
+        body.nebula-theme .lesson-card,
+        body.nebula-theme .friend-item-card,
+        body.nebula-theme .settings-card,
+        body.nebula-theme .book-reader-container,
+        body.nebula-theme .quiz-view-box,
+        body.nebula-theme .banner-card {
+            background: rgba(59, 7, 100, 0.6) !important;
+            backdrop-filter: blur(14px);
+            border-color: rgba(216, 180, 254, 0.25) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(216, 180, 254, 0.08) !important;
+        }
+
         /* --- AUTH SCREEN (HIDDEN BY DEFAULT TO PREVENT FLASH) --- */
         #auth-screen {
             display: none;
@@ -3023,7 +3069,7 @@
 
         function initTheme() {
             const savedTheme = localStorage.getItem("theme") || "dark";
-            document.body.classList.remove("dark-theme", "light-theme");
+            document.body.classList.remove("dark-theme", "light-theme", "galaxy-theme", "nebula-theme");
             document.body.classList.add(savedTheme + "-theme");
 
             const toggle = document.getElementById("theme-toggle-btn");
@@ -3034,7 +3080,7 @@
         }
 
         window.toggleAppTheme = function(themeValue) {
-            document.body.classList.remove("dark-theme", "light-theme");
+            document.body.classList.remove("dark-theme", "light-theme", "galaxy-theme", "nebula-theme");
             document.body.classList.add(themeValue + "-theme");
             localStorage.setItem("theme", themeValue);
         };
@@ -3466,6 +3512,8 @@
                         <select id="theme-toggle-btn" class="lang-select-btn" onchange="toggleAppTheme(this.value)">
                             <option value="dark">🌙 Dark Mode</option>
                             <option value="light">☀️ Light Mode</option>
+                            <option value="galaxy">🌌 Galaxy Space</option>
+                            <option value="nebula">✨ Nebula Purple</option>
                         </select>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center;">
