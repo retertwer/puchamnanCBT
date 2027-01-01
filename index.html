@@ -1544,8 +1544,7 @@
             const listContainer = document.getElementById("lessons-list-container");
 
             const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, '') || "1";
-            const levelNumInt = parseInt(levelNumStr) || 1;
-            const cacheKey = `kiip_lessons_cache_v9_${levelNumStr}`;
+            const cacheKey = `kiip_lessons_cache_v10_${levelNumStr}`;
 
             // 1. Instant load from localStorage cache (Stale-While-Revalidate, 0ms lag)
             const cachedLessonsJson = localStorage.getItem(cacheKey);
@@ -1568,56 +1567,49 @@
 
             try {
                 let firestoreLessons = [];
+                let levelDocId = lvl.docId || `level_${levelNumStr}`;
 
-                // 2. Comprehensive parallel search across study_levels and collectionGroup
-                const promises = [
-                    getDocs(collection(db, "study_levels")).then(async (snap) => {
-                        const lessons = [];
-                        for (const lDoc of snap.docs) {
+                // 2a. Ultra-fast direct fetch from study_levels/{levelDocId}/lessons (~100ms)
+                try {
+                    const directSnap = await getDocs(collection(db, "study_levels", levelDocId, "lessons"));
+                    if (!directSnap.empty) {
+                        directSnap.forEach(d => {
+                            const item = lessonFromDoc(d);
+                            if (item) firestoreLessons.push(item);
+                        });
+                    }
+                } catch (e) {}
+
+                // 2b. Try direct fetch from study_levels/level_{num}/lessons
+                if (firestoreLessons.length === 0) {
+                    try {
+                        const directNumSnap = await getDocs(collection(db, "study_levels", `level_${levelNumStr}`, "lessons"));
+                        if (!directNumSnap.empty) {
+                            directNumSnap.forEach(d => {
+                                const item = lessonFromDoc(d);
+                                if (item) firestoreLessons.push(item);
+                            });
+                        }
+                    } catch (e) {}
+                }
+
+                // 2c. Fallback: Search matching study_levels documents
+                if (firestoreLessons.length === 0) {
+                    try {
+                        const levelsSnap = await getDocs(collection(db, "study_levels"));
+                        for (const lDoc of levelsSnap.docs) {
                             const lData = lDoc.data();
                             const lNum = (lData.levelNumber || lData.level || lData.id || lDoc.id || "").toString().replace(/[^0-9]/g, '');
-                            if (lNum === levelNumStr || lDoc.id.toLowerCase().includes(`level_${levelNumStr}`) || lDoc.id === levelNumStr) {
+                            if (lNum === levelNumStr || lDoc.id.toLowerCase().includes(`level_${levelNumStr}`)) {
                                 const subSnap = await getDocs(collection(db, "study_levels", lDoc.id, "lessons"));
                                 subSnap.forEach(d => {
                                     const item = lessonFromDoc(d);
-                                    if (item) lessons.push(item);
+                                    if (item) firestoreLessons.push(item);
                                 });
                             }
                         }
-                        return lessons;
-                    }).catch(() => []),
-
-                    getDocs(collection(db, "study_levels", `level_${levelNumStr}`, "lessons")).then(snap => {
-                        const lessons = [];
-                        snap.forEach(d => {
-                            const item = lessonFromDoc(d);
-                            if (item) lessons.push(item);
-                        });
-                        return lessons;
-                    }).catch(() => []),
-
-                    getDocs(collectionGroup(db, "lessons")).then(snap => {
-                        const lessons = [];
-                        snap.forEach(d => {
-                            const data = d.data();
-                            const docPath = d.ref.path;
-                            const docLevelRaw = (data.levelNumber || data.level || data.id || "").toString().replace(/[^0-9]/g, '');
-                            const matches = docLevelRaw === levelNumStr || docPath.includes(`level_${levelNumStr}`) || docPath.includes(`level_${levelNumStr}`) || docPath.includes(`/${levelNumStr}/`);
-                            if (matches) {
-                                const item = lessonFromDoc(d);
-                                if (item) lessons.push(item);
-                            }
-                        });
-                        return lessons;
-                    }).catch(() => [])
-                ];
-
-                const results = await Promise.all(promises);
-                results.forEach(arr => {
-                    if (arr && arr.length > 0) {
-                        firestoreLessons.push(...arr);
-                    }
-                });
+                    } catch (e) {}
+                }
 
                 // Deduplicate by title
                 const seen = new Set();
@@ -1636,7 +1628,7 @@
                     return a.title.localeCompare(b.title);
                 });
 
-                console.log(`[openLevelLessons v9] levelNum=${levelNumStr} found ${firestoreLessons.length} lessons`);
+                console.log(`[openLevelLessons v10 fast] levelNum=${levelNumStr} found ${firestoreLessons.length} lessons`);
 
                 if (firestoreLessons.length > 0) {
                     localStorage.setItem(cacheKey, JSON.stringify(firestoreLessons));
