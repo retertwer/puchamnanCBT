@@ -416,6 +416,21 @@
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
+        /* --- BANNER CAROUSEL HORIZONTAL SCROLL (SLIDE RIGHT TO LEFT) --- */
+        .banner-carousel-scroll {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding: 4px 2px 12px 2px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            cursor: grab;
+            user-select: none;
+        }
+        .banner-carousel-scroll::-webkit-scrollbar { display: none; }
+        .banner-carousel-scroll:active { cursor: grabbing; }
+
         /* --- E-BOOKS HORIZONTAL SCROLL (MOUSE WHEEL & DRAG SUPPORTED) --- */
         .books-scroll {
             display: flex;
@@ -2442,6 +2457,12 @@
             window.addEventListener('touchend', () => endDrag());
         });
 
+        // Enable horizontal scrolling & swiping for home banner carousel
+        document.addEventListener('DOMContentLoaded', () => {
+            const bannerCarousel = document.getElementById("banner-carousel");
+            if (bannerCarousel) enableHorizontalMouseScroll(bannerCarousel);
+        });
+
         /* --- FEATURE 4: 🤖 DYNAMIC CLOUD & OBFUSCATED DEFAULT DEEPSEEK AI TUTOR --- */
 
         let aiChatHistory = [];
@@ -3249,26 +3270,30 @@
 
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
-                    <!-- FEATURED BANNER CARD: គ្រូបណ្តុះ AI (MATCHING NATIVE APP SCREENSHOT) -->
-                    <div class="banner-card ai-mentor-banner" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])" style="background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); position: relative; overflow: hidden; margin-bottom: 12px; border: none; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);">
-                        <div class="banner-text">
-                            <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">⚡ មុខងារថ្មី</span>
-                            <h3 style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">គ្រូបណ្តុះ AI</h3>
-                            <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">ស្វែងរល់ចម្លើយរបស់អ្នកទៅកាន់គ្រូ AI</p>
+                    <!-- HORIZONTAL BANNER CAROUSEL (SWIPE RIGHT TO LEFT) -->
+                    <div class="banner-carousel-scroll" id="banner-carousel">
+                        <!-- Card 1: គ្រូបណ្តុះ AI -->
+                        <div class="banner-card" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])" style="background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); position: relative; overflow: hidden; border: none; flex-shrink: 0; min-width: 90%; scroll-snap-align: start; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);">
+                            <div class="banner-text">
+                                <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">⚡ មុខងារថ្មី</span>
+                                <h3 style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">គ្រូបណ្តុះ AI</h3>
+                                <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">ស្វែងរល់ចម្លើយរបស់អ្នកទៅកាន់គ្រូ AI</p>
+                            </div>
+                            <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
                         </div>
-                        <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                    </div>
 
-                    <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
-                        <div class="banner-text">
-                            <span>AR SCANNER</span>
-                            <h3>AR SCANNER</h3>
-                            <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
-                        </div>
-                        <div class="banner-icon">
-                            <i class="fa-solid fa-camera"></i>
+                        <!-- Card 2: AR SCANNER -->
+                        <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); position: relative; overflow: hidden; border: none; flex-shrink: 0; min-width: 90%; scroll-snap-align: start; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);">
+                            <div class="banner-text">
+                                <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">AR SCANNER</span>
+                                <h3 style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">AR SCANNER</h3>
+                                <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
+                            </div>
+                            <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
                         </div>
                     </div>
 
