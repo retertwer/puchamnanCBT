@@ -514,6 +514,64 @@
             flex-shrink: 0;
         }
 
+        /* --- 3-DOTS RELATED QUIZZES DROPDOWN MENU --- */
+        .related-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-left: 4px;
+        }
+        .related-dropdown-box {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: #1e293b;
+            color: #f8fafc;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            min-width: 250px;
+            z-index: 9999;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            animation: dropdownFade 0.2s ease;
+        }
+        body.light-theme .related-dropdown-box {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .related-dropdown-item {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-align: left;
+            background: transparent;
+            color: inherit;
+            border: none;
+            width: 100%;
+        }
+        .related-dropdown-item:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+        .related-dropdown-item.active {
+            background: linear-gradient(135deg, #fb8500, #ffb703);
+            color: #ffffff !important;
+        }
+
         /* --- FIREBASE STORAGE BOOK READER VIEW (PREMIUM REDESIGN) --- */
         .book-reader-container {
             border-radius: 24px;
@@ -1537,23 +1595,37 @@
             });
         }
 
+        window.toggleRelatedQuizzesDropdown = function() {
+            const box = document.getElementById("related-dropdown-content");
+            if (box) {
+                box.style.display = (box.style.display === "block") ? "none" : "block";
+            }
+        };
+
+        window.addEventListener('click', (e) => {
+            const wrapper = document.querySelector('.related-dropdown-wrapper');
+            const box = document.getElementById("related-dropdown-content");
+            if (wrapper && box && !wrapper.contains(e.target)) {
+                box.style.display = "none";
+            }
+        });
+
         // Renders the top chips bar exactly like the native app:
         //   [ មេរៀន ]  +  pinned related_quizzes from Firestore
         function renderSubQuizChips(mainResponse, mainUrl, relatedDocs) {
-            const topChipsBar = document.getElementById("quiz-top-subquizzes-bar");
+            const dropdownContent = document.getElementById("related-dropdown-content");
             const relatedSection = document.getElementById("related-section-box");
             const relatedGrid = document.getElementById("related-grid-box");
             const iframe = document.getElementById("quiz-iframe-box");
+            const badgeCountEl = document.getElementById("quiz-count-badge");
 
-            if (topChipsBar) topChipsBar.innerHTML = "";
+            if (dropdownContent) dropdownContent.innerHTML = "";
             if (relatedGrid) relatedGrid.innerHTML = "";
-            if (topChipsBar) enableHorizontalMouseScroll(topChipsBar);
 
-            const loadChip = (chip, chipBtn, relBtn) => {
-                if (topChipsBar) topChipsBar.querySelectorAll(".subquiz-chip").forEach(b => b.classList.remove("active"));
+            const loadQuizItem = (chip, itemBtn) => {
+                if (dropdownContent) dropdownContent.querySelectorAll(".related-dropdown-item").forEach(b => b.classList.remove("active"));
                 if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
-                if (chipBtn) chipBtn.classList.add("active");
-                if (relBtn) relBtn.classList.add("active");
+                if (itemBtn) itemBtn.classList.add("active");
 
                 if (chip.response) {
                     renderHtmlToIframe(iframe, chip.response);
@@ -1564,31 +1636,17 @@
                 } else {
                     renderHtmlToIframe(iframe, `<h3>📌 ${chip.title}</h3><div style='padding:20px; font-family:sans-serif;'>គ្មានទិន្នន័យបន្ថែម</div>`);
                 }
+                if (dropdownContent) dropdownContent.style.display = "none";
             };
 
-            const buildChip = (chipObj, isMain) => {
-                const chipBtn = document.createElement("button");
-                chipBtn.className = `subquiz-chip ${isMain ? 'active' : ''}`;
+            // 1. Main lesson item
+            const mainItemBtn = document.createElement("button");
+            mainItemBtn.className = "related-dropdown-item active";
+            mainItemBtn.innerHTML = `<i class="fa-solid fa-book-open"></i> <span>📖 មេរៀន اصلی</span>`;
+            mainItemBtn.onclick = () => loadQuizItem({ title: "មេរៀន", response: mainResponse, url: mainUrl }, mainItemBtn);
+            if (dropdownContent) dropdownContent.appendChild(mainItemBtn);
 
-                const icon = document.createElement("i");
-                icon.className = `fa-solid ${isMain ? 'fa-book-open' : 'fa-thumbtack'}`;
-                const labelSpan = document.createElement("span");
-                labelSpan.textContent = chipObj.title;
-
-                chipBtn.appendChild(icon);
-                chipBtn.appendChild(document.createTextNode(" "));
-                chipBtn.appendChild(labelSpan);
-                chipBtn.onclick = () => loadChip(chipObj, chipBtn, null);
-
-                return chipBtn;
-            };
-
-            // 1. Main lesson chip (always first)
-            if (topChipsBar) {
-                topChipsBar.appendChild(buildChip({ title: "មេរៀន", response: mainResponse, url: mainUrl }, true));
-            }
-
-            // 2. Only actual related_quizzes from Firestore (strictly Firebase database only)
+            // 2. All related_quizzes from Firestore
             const list = (relatedDocs || []).filter(q => q.response || q.url || q.aiPrompt).map(q => ({
                 title: q.title || q.name || "វិញ្ញាសាពាក់ព័ន្ធ",
                 response: q.response || "",
@@ -1613,15 +1671,18 @@
             });
 
             list.forEach(q => {
-                if (topChipsBar) {
-                    topChipsBar.appendChild(buildChip(q, false));
-                }
+                const itemBtn = document.createElement("button");
+                itemBtn.className = "related-dropdown-item";
+                itemBtn.innerHTML = `<i class="fa-solid fa-thumbtack" style="color:#fb8500;"></i> <span>${q.title}</span>`;
+                itemBtn.onclick = () => loadQuizItem(q, itemBtn);
+
+                if (dropdownContent) dropdownContent.appendChild(itemBtn);
 
                 if (relatedGrid) {
                     const relBtn = document.createElement("button");
                     relBtn.className = "related-btn";
                     relBtn.textContent = q.title;
-                    relBtn.onclick = () => loadChip(q, null, relBtn);
+                    relBtn.onclick = () => loadQuizItem(q, relBtn);
                     relatedGrid.appendChild(relBtn);
                 }
             });
@@ -1632,7 +1693,6 @@
             }
 
             // Update quiz count badge dynamically to reflect actual related quizzes count
-            const badgeCountEl = document.getElementById("quiz-count-badge");
             if (badgeCountEl) {
                 badgeCountEl.textContent = list.length;
                 badgeCountEl.style.display = list.length > 0 ? "inline-block" : "none";
@@ -3156,11 +3216,15 @@
                         <button class="back-btn" onclick="switchSubView('view-lessons')">
                             <i class="fa-solid fa-arrow-left"></i> <span style="font-weight:800; font-size:0.95rem; margin-left:4px;">វិញ្ញាសា</span>
                         </button>
-                        <div id="quiz-top-subquizzes-bar" class="subquizzes-chips-row">
-                            <!-- Dynamic sub-quiz chips matching native app screenshot (📌 01, 📌 02, 📌 문화와 정보 L.2) -->
-                        </div>
-                        <div id="quiz-count-badge" class="quiz-badge-count">31</div>
+                        <div style="flex:1;"></div>
+                        <div id="quiz-count-badge" class="quiz-badge-count">0</div>
                         <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()" title="FullScreen"><i class="fa-solid fa-expand"></i></button>
+                        <div class="related-dropdown-wrapper">
+                            <button class="icon-btn" id="related-menu-toggle-btn" onclick="toggleRelatedQuizzesDropdown()" title="វិញ្ញាសាពាក់ព័ន្ធ (Related Quizzes)"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            <div id="related-dropdown-content" class="related-dropdown-box" style="display: none;">
+                                <!-- Dynamic related quizzes list -->
+                            </div>
+                        </div>
                     </div>
                     <div class="quiz-view-box">
                         <iframe id="quiz-iframe-box" title="Quiz Frame"></iframe>
