@@ -33,20 +33,9 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
-        /* --- APP LOADER SPLASH SCREEN (PREVENTS LOGIN FLASH) --- */
+        /* --- APP LOADER SPLASH SCREEN (DISABLED BY DEFAULT TO PREVENT ANY HANG) --- */
         #app-loader-screen {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: #0f172a;
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            gap: 16px;
+            display: none !important;
         }
 
         .loader-logo {
