@@ -1730,21 +1730,8 @@
                 aiPrompt: q.aiPrompt || ""
             }));
 
-            // Smart sorting: Vocabulary first, Grammar second, Exam/Practice third, then others
-            list.sort((a, b) => {
-                const textA = (a.title || "").toLowerCase();
-                const textB = (b.title || "").toLowerCase();
-                const getPriority = (t) => {
-                    if (t.includes('វាក្យសព្ទ') || t.includes('vocab')) return 1;
-                    if (t.includes('វេយ្យាករណ៍') || t.includes('grammar')) return 2;
-                    if (t.includes('ប្រឡង') || t.includes('exam') || t.includes('test')) return 3;
-                    return 4;
-                };
-                const pA = getPriority(textA);
-                const pB = getPriority(textB);
-                if (pA !== pB) return pA - pB;
-                return textA.localeCompare(textB);
-            });
+            // Sort related quizzes alphabetically/sequentially by name (title)
+            list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
 
             list.forEach(q => {
                 const itemBtn = document.createElement("button");
