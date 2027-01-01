@@ -1699,20 +1699,65 @@
                 const pathSegments = targetDocPath.split("/").filter(Boolean);
                 const lessonRef = doc(db, ...pathSegments);
 
+                // 1. Immediate fetch using getDocs for instant loading
+                try {
+                    const snap = await getDocs(collection(lessonRef, "related_quizzes"));
+                    const relatedDocs = [];
+                    snap.forEach(d => {
+                        const rData = d.data();
+                        if (rData.response || rData.url || rData.aiPrompt) {
+                            relatedDocs.push({
+                                id: d.id,
+                                title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
+                                response: rData.response || rData.html || rData.content || "",
+                                url: rData.url || rData.link || "",
+                                aiPrompt: rData.aiPrompt || ""
+                            });
+                        }
+                    });
+
+                    // Fallback to collectionGroup if direct subcollection is empty
+                    if (relatedDocs.length === 0) {
+                        const groupSnap = await getDocs(collectionGroup(db, "related_quizzes"));
+                        groupSnap.forEach(d => {
+                            const parentPath = d.ref.parent.parent ? d.ref.parent.parent.path : "";
+                            if (parentPath === targetDocPath) {
+                                const rData = d.data();
+                                if (rData.response || rData.url || rData.aiPrompt) {
+                                    relatedDocs.push({
+                                        id: d.id,
+                                        title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
+                                        response: rData.response || rData.html || rData.content || "",
+                                        url: rData.url || rData.link || "",
+                                        aiPrompt: rData.aiPrompt || ""
+                                    });
+                                }
+                            }
+                        });
+                    }
+
+                    renderSubQuizChips(response, url, relatedDocs);
+                } catch (e) {}
+
+                // 2. Real-time synchronization using onSnapshot for live updates
                 currentQuizUnsubscribe = onSnapshot(collection(lessonRef, "related_quizzes"), (snapshot) => {
                     const relatedDocs = [];
                     snapshot.forEach(d => {
                         const rData = d.data();
-                        relatedDocs.push({
-                            id: d.id,
-                            title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
-                            response: rData.response || rData.html || rData.content || "",
-                            url: rData.url || rData.link || "",
-                            aiPrompt: rData.aiPrompt || ""
-                        });
+                        if (rData.response || rData.url || rData.aiPrompt) {
+                            relatedDocs.push({
+                                id: d.id,
+                                title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
+                                response: rData.response || rData.html || rData.content || "",
+                                url: rData.url || rData.link || "",
+                                aiPrompt: rData.aiPrompt || ""
+                            });
+                        }
                     });
                     console.log(`[related_quizzes realtime] targetDocPath=${targetDocPath} count=${relatedDocs.length}`);
-                    renderSubQuizChips(response, url, relatedDocs);
+                    if (relatedDocs.length > 0) {
+                        renderSubQuizChips(response, url, relatedDocs);
+                    }
                 }, (error) => {
                     console.warn("[related_quizzes realtime error]:", error);
                 });
