@@ -1282,6 +1282,23 @@
             return [langCode, "ko-KR", "km-KH"];
         }
 
+        // Failsafe Timeout: Guarantee loaderScreen is hidden within 1.2s max so app NEVER hangs on splash screen!
+        setTimeout(() => {
+            const loaderScreen = document.getElementById("app-loader-screen");
+            if (loaderScreen && loaderScreen.style.display !== "none") {
+                loaderScreen.style.display = "none";
+                const authScreen = document.getElementById("auth-screen");
+                const appScreen = document.getElementById("app-screen");
+                if (auth.currentUser) {
+                    if (appScreen) appScreen.style.display = "block";
+                    if (authScreen) authScreen.style.display = "none";
+                } else {
+                    if (authScreen) authScreen.style.display = "flex";
+                    if (appScreen) appScreen.style.display = "none";
+                }
+            }
+        }, 1200);
+
         onAuthStateChanged(auth, async (user) => {
             const loaderScreen = document.getElementById("app-loader-screen");
             const authScreen = document.getElementById("auth-screen");
