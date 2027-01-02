@@ -924,6 +924,25 @@
             }
         });
 
+        // 1.2s Failsafe timeout: Ensure splash screen loader is hidden so app never gets stuck on startup
+        setTimeout(() => {
+            const loaderScreen = document.getElementById("app-loader-screen");
+            if (loaderScreen && loaderScreen.style.display !== "none") {
+                loaderScreen.style.display = "none";
+                const authScreen = document.getElementById("auth-screen");
+                const appScreen = document.getElementById("app-screen");
+                if (authScreen && appScreen && appScreen.style.display !== "block" && authScreen.style.display !== "flex") {
+                    if (auth && auth.currentUser) {
+                        authScreen.style.display = "none";
+                        appScreen.style.display = "block";
+                    } else {
+                        authScreen.style.display = "flex";
+                        appScreen.style.display = "none";
+                    }
+                }
+            }
+        }, 1200);
+
         async function updateUserUI(user) {
             const nameEl = document.getElementById("user-name-display");
             const avatarEl = document.getElementById("user-avatar-display");
