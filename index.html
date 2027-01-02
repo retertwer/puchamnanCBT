@@ -730,6 +730,7 @@
             onAuthStateChanged,
             signInWithEmailAndPassword,
             createUserWithEmailAndPassword,
+            signInAnonymously,
             sendPasswordResetEmail,
             signOut
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -821,7 +822,7 @@
             if (loaderScreen) loaderScreen.style.display = "none";
             if (appScreen) appScreen.style.display = "block";
 
-            if (user && !user.isAnonymous) {
+            if (user) {
                 if (authScreen) authScreen.style.display = "none";
 
                 updateUserUI(user);
@@ -837,10 +838,16 @@
                     makeContainerScrollable(document.getElementById("work-books-container"));
                 }, 500);
             } else {
-                if (authScreen) authScreen.style.display = "none";
-                loadStudyLevels();
-                renderAppBooks();
-                initTheme();
+                // Auto sign-in anonymously so Web environment is 100% connected to Firebase automatically
+                try {
+                    await signInAnonymously(auth);
+                } catch(e) {
+                    console.warn("Auto anonymous sign-in fallback:", e);
+                    if (authScreen) authScreen.style.display = "none";
+                    loadStudyLevels();
+                    renderAppBooks();
+                    initTheme();
+                }
             }
         });
 
