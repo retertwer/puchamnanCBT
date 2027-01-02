@@ -1150,69 +1150,86 @@
             });
         };
 
+        const levelLessonsCache = {};
+
         async function openLevelLessons(lvl) {
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
+
+            const numStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, "") || "1";
+
+            // 0. Instant Memory Cache Check (0ms response)
+            if (levelLessonsCache[numStr] && levelLessonsCache[numStr].length > 0) {
+                renderLessonCards(listContainer, levelLessonsCache[numStr]);
+                return;
+            }
+
             listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន ${lvl.levelTitle}...</div>`;
 
-            const numStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, "");
             let lessonsList = [];
 
-            // 1. Query collectionGroup("lessons") for matching lessons across all subcollections
+            // 1. Direct Subcollection Query FIRST (Ultra-fast direct path ~50ms)
             try {
-                const groupSnap = await getDocs(query(collectionGroup(db, "lessons")));
-                if (!groupSnap.empty) {
-                    groupSnap.forEach(docSnap => {
+                let docIdToQuery = lvl.docId || numStr;
+                let subSnap = await getDocs(collection(db, "study_levels", docIdToQuery, "lessons"));
+
+                if (subSnap.empty && docIdToQuery !== numStr) {
+                    subSnap = await getDocs(collection(db, "study_levels", numStr, "lessons"));
+                }
+
+                if (subSnap.empty) {
+                    const levelsSnap = await getDocs(collection(db, "study_levels"));
+                    let matchedRef = null;
+                    if (!levelsSnap.empty) {
+                        levelsSnap.forEach(dSnap => {
+                            const data = dSnap.data();
+                            const n = (data.levelNumber || data.id || dSnap.id).toString().replace(/[^0-9]/g, "");
+                            if (n === numStr) matchedRef = dSnap.ref;
+                        });
+                    }
+                    if (matchedRef) {
+                        subSnap = await getDocs(collection(matchedRef, "lessons"));
+                    }
+                }
+
+                if (subSnap && !subSnap.empty) {
+                    subSnap.forEach(docSnap => {
                         const d = docSnap.data();
-                        const docIdRaw = (d.id || "").toString();
-                        const docLevelRaw = (d.level || "").toString().replace(/[^0-9]/g, "");
-                        const docPath = docSnap.ref.path.toLowerCase();
-
-                        const pathMatches = docPath.includes(`study_levels/${numStr}/`) || docPath.includes(`level_${numStr}`) || docPath.includes(`level${numStr}`);
-                        const idMatches = docIdRaw.startsWith(numStr) || docIdRaw.startsWith(`${numStr}-`);
-                        const levelMatches = docLevelRaw === numStr;
-
-                        if (pathMatches || idMatches || levelMatches) {
-                            const u = d.url || d.link || "";
-                            const r = d.response || "";
-                            const t = d.title || d.name || "Lesson";
-                            if (u || r) {
-                                lessonsList.push({
-                                    docSnap: docSnap,
-                                    title: t,
-                                    url: u,
-                                    response: r,
-                                    id: parseInt(d.id) || 0
-                                });
-                            }
+                        const u = d.url || d.link || "";
+                        const r = d.response || "";
+                        const t = d.title || d.name || "Lesson";
+                        if (u || r) {
+                            lessonsList.push({
+                                docSnap: docSnap,
+                                title: t,
+                                url: u,
+                                response: r,
+                                id: parseInt(d.id) || 0
+                            });
                         }
                     });
                 }
             } catch (e) {
-                console.warn("collectionGroup lessons query fallback:", e);
+                console.warn("Direct subcollection fast fetch error:", e);
             }
 
-            // 2. Direct subcollection query fallback if collectionGroup is empty
+            // 2. Fallback to collectionGroup ONLY if direct subcollection returned nothing
             if (lessonsList.length === 0) {
                 try {
-                    const levelsSnap = await getDocs(collection(db, "study_levels"));
-                    let targetDocRef = null;
-                    if (!levelsSnap.empty) {
-                        levelsSnap.forEach(docSnap => {
-                            const data = docSnap.data();
-                            const docNum = (data.levelNumber || data.id || docSnap.id).toString().replace(/[^0-9]/g, "");
-                            if (docNum === numStr || docSnap.id === lvl.docId) {
-                                targetDocRef = docSnap.ref;
-                            }
-                        });
-                    }
+                    const groupSnap = await getDocs(query(collectionGroup(db, "lessons")));
+                    if (!groupSnap.empty) {
+                        groupSnap.forEach(docSnap => {
+                            const d = docSnap.data();
+                            const docIdRaw = (d.id || "").toString();
+                            const docLevelRaw = (d.level || "").toString().replace(/[^0-9]/g, "");
+                            const docPath = docSnap.ref.path.toLowerCase();
 
-                    if (targetDocRef) {
-                        const subSnap = await getDocs(collection(targetDocRef, "lessons"));
-                        if (!subSnap.empty) {
-                            subSnap.forEach(docSnap => {
-                                const d = docSnap.data();
+                            const pathMatches = docPath.includes(`study_levels/${numStr}/`) || docPath.includes(`level_${numStr}`) || docPath.includes(`level${numStr}`);
+                            const idMatches = docIdRaw.startsWith(numStr) || docIdRaw.startsWith(`${numStr}-`);
+                            const levelMatches = docLevelRaw === numStr;
+
+                            if (pathMatches || idMatches || levelMatches) {
                                 const u = d.url || d.link || "";
                                 const r = d.response || "";
                                 const t = d.title || d.name || "Lesson";
@@ -1225,11 +1242,11 @@
                                         id: parseInt(d.id) || 0
                                     });
                                 }
-                            });
-                        }
+                            }
+                        });
                     }
                 } catch (e) {
-                    console.warn("Direct subcollection query fallback error:", e);
+                    console.warn("CollectionGroup fallback error:", e);
                 }
             }
 
@@ -1244,10 +1261,18 @@
                 }
             }
 
-            listContainer.innerHTML = "";
-
+            // Save to memory cache for 0ms future clicks
             if (uniqueLessons.length > 0) {
-                uniqueLessons.forEach((lesson, index) => {
+                levelLessonsCache[numStr] = uniqueLessons;
+            }
+
+            renderLessonCards(listContainer, uniqueLessons);
+        }
+
+        function renderLessonCards(container, lessons) {
+            container.innerHTML = "";
+            if (lessons && lessons.length > 0) {
+                lessons.forEach((lesson, index) => {
                     const idx = index + 1;
                     const item = document.createElement("div");
                     item.className = "lesson-card";
@@ -1259,10 +1284,10 @@
                         </div>
                         <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
                     `;
-                    listContainer.appendChild(item);
+                    container.appendChild(item);
                 });
             } else {
-                listContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
+                container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
             }
         }
 
