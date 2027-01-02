@@ -1059,7 +1059,7 @@
             }
         }
 
-        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (WITH 1.5S TIMEOUT) --- */
+        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (WITH UNIFIED FIRESTORE QUERY) --- */
 
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
@@ -1074,11 +1074,12 @@
                     cachedLevels = [];
                     snap.forEach(docSnap => {
                         const data = docSnap.data();
+                        const lvlNum = (data.levelNumber || data.id || docSnap.id).toString().replace(/[^0-9]/g, "") || "1";
                         cachedLevels.push({
                             docId: docSnap.id,
-                            levelNumber: data.levelNumber || data.id || "1",
-                            levelTitle: data.levelName || `កម្រិត ${data.levelNumber || data.id || '1'}`,
-                            color: data.color || "#4CAF50"
+                            levelNumber: lvlNum,
+                            levelTitle: data.levelName || `កម្រិត ${lvlNum}`,
+                            color: data.color || (lvlNum === "1" ? "#10b981" : lvlNum === "2" ? "#3b82f6" : lvlNum === "3" ? "#f97316" : lvlNum === "4" ? "#a855f7" : "#ef4444")
                         });
                     });
 
@@ -1155,38 +1156,110 @@
             const listContainer = document.getElementById("lessons-list-container");
             listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន ${lvl.levelTitle}...</div>`;
 
-            const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1500));
-            let lessonsDocs = [];
+            const numStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, "");
+            let lessonsList = [];
 
+            // 1. Query collectionGroup("lessons") for matching lessons across all subcollections
             try {
-                const fetchPromise = (async () => {
-                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId || levelNumStr, "lessons"));
-                    return subSnap.docs;
-                })();
-                lessonsDocs = await Promise.race([fetchPromise, timeoutPromise]);
-            } catch (e) {}
+                const groupSnap = await getDocs(query(collectionGroup(db, "lessons")));
+                if (!groupSnap.empty) {
+                    groupSnap.forEach(docSnap => {
+                        const d = docSnap.data();
+                        const docIdRaw = (d.id || "").toString();
+                        const docLevelRaw = (d.level || "").toString().replace(/[^0-9]/g, "");
+                        const docPath = docSnap.ref.path.toLowerCase();
+
+                        const pathMatches = docPath.includes(`study_levels/${numStr}/`) || docPath.includes(`level_${numStr}`) || docPath.includes(`level${numStr}`);
+                        const idMatches = docIdRaw.startsWith(numStr) || docIdRaw.startsWith(`${numStr}-`);
+                        const levelMatches = docLevelRaw === numStr;
+
+                        if (pathMatches || idMatches || levelMatches) {
+                            const u = d.url || d.link || "";
+                            const r = d.response || "";
+                            const t = d.title || d.name || "Lesson";
+                            if (u || r) {
+                                lessonsList.push({
+                                    docSnap: docSnap,
+                                    title: t,
+                                    url: u,
+                                    response: r,
+                                    id: parseInt(d.id) || 0
+                                });
+                            }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn("collectionGroup lessons query fallback:", e);
+            }
+
+            // 2. Direct subcollection query fallback if collectionGroup is empty
+            if (lessonsList.length === 0) {
+                try {
+                    const levelsSnap = await getDocs(collection(db, "study_levels"));
+                    let targetDocRef = null;
+                    if (!levelsSnap.empty) {
+                        levelsSnap.forEach(docSnap => {
+                            const data = docSnap.data();
+                            const docNum = (data.levelNumber || data.id || docSnap.id).toString().replace(/[^0-9]/g, "");
+                            if (docNum === numStr || docSnap.id === lvl.docId) {
+                                targetDocRef = docSnap.ref;
+                            }
+                        });
+                    }
+
+                    if (targetDocRef) {
+                        const subSnap = await getDocs(collection(targetDocRef, "lessons"));
+                        if (!subSnap.empty) {
+                            subSnap.forEach(docSnap => {
+                                const d = docSnap.data();
+                                const u = d.url || d.link || "";
+                                const r = d.response || "";
+                                const t = d.title || d.name || "Lesson";
+                                if (u || r) {
+                                    lessonsList.push({
+                                        docSnap: docSnap,
+                                        title: t,
+                                        url: u,
+                                        response: r,
+                                        id: parseInt(d.id) || 0
+                                    });
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Direct subcollection query fallback error:", e);
+                }
+            }
+
+            // De-duplicate lessons by title
+            const uniqueLessons = [];
+            const seenTitles = new Set();
+            for (const item of lessonsList) {
+                const cleanTitle = item.title.trim().toLowerCase();
+                if (!seenTitles.has(cleanTitle)) {
+                    seenTitles.add(cleanTitle);
+                    uniqueLessons.push(item);
+                }
+            }
 
             listContainer.innerHTML = "";
 
-            if (lessonsDocs && lessonsDocs.length > 0) {
-                let index = 1;
-                lessonsDocs.forEach(docSnap => {
-                    const lessonData = docSnap.data();
-                    const title = lessonData.title || lessonData.name || `មេរៀនទី ${index}`;
-
+            if (uniqueLessons.length > 0) {
+                uniqueLessons.forEach((lesson, index) => {
+                    const idx = index + 1;
                     const item = document.createElement("div");
                     item.className = "lesson-card";
-                    item.onclick = () => openQuizPractice(docSnap, title);
+                    item.onclick = () => openQuizPractice(lesson.docSnap, lesson.title);
                     item.innerHTML = `
                         <div class="lesson-card-info">
-                            <div class="lesson-num-badge">${index}</div>
-                            <div class="lesson-card-title">${title}</div>
+                            <div class="lesson-num-badge">${idx}</div>
+                            <div class="lesson-card-title">${lesson.title}</div>
                         </div>
                         <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
                     `;
                     listContainer.appendChild(item);
-                    index++;
                 });
             } else {
                 listContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
