@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KIIP Study Club</string>
+    <string name="home_title">학습 단계 선택</string>
+    <string name="settings_title">설정</string>
+    <string name="notifications">알림</string>
+    <string name="notifications_desc">모든 알림 켜기/끄기</string>
+    <string name="dark_mode">다크 모드</string>
+    <string name="dark_mode_desc">화면 밝기 변경</string>
+    <string name="sound">소리</string>
+    <string name="sound_desc">앱 내 소리 켜기/끄기</string>
+    <string name="language">언어</string>
+    <string name="language_desc">앱 언어 변경</string>
+    <string name="about_app">앱 정보</string>
+    <string name="about_app_desc">KIIP Study Club은 사회통합프로그램(KIIP) 시험을 준비하는 학생들을 위한 스마트 학습 도우미입니다.\n\n우리의 목표는 다음과 같습니다:\n• 모든 단계별 능력 테스트 퀴즈\n• 학습 질문 해결을 위한 AI 튜터\n• 전체 PDF 레슨 및 워크북 자료\n• 학습 통계 추적 시스템\n\n여러분의 합격과 성공을 위해 최선을 다하겠습니다!</string>
+    <string name="developed_by">개발: KIIP 팀</string>
+    <string name="help_support">도움말 및 지원</string>
+    <string name="privacy_policy">개인정보 처리방침</string>
+    <string name="level_1">1단계</string>
+    <string name="level_2">2단계</string>
+    <string name="level_3">3단계</string>
+    <string name="level_4">4단계</string>
+    <string name="level_5">5단계</string>
+    <string name="welcome_user">안녕하세요, %1$s님</string>
+    <string name="ready_for_lesson">오늘 수업 준비되셨나요?</string>
+    <string name="ai_hero_desc">AI 튜터에게 무엇이든 물어보세요</string>
+    <string name="start_now">지금 시작하기</string>
+    <string name="study_books">KIIP 학습서</string>
+    <string name="work_books">KIIP 익힘책</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">홈</string>
+    <string name="nav_ai">AI 튜터</string>
+    <string name="nav_stats">통계</string>
+    <string name="nav_profile">프로필</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- AI Tutor -->
+    <string name="ai_tutor_title">AI 튜터</string>
+    <string name="ai_welcome_title">KIIP 튜터 어시스턴트</string>
+    <string name="ai_welcome_desc">저는 다음과 같은 도움을 드릴 수 있습니다:</string>
+    <string name="ai_point_1">1. 레슨 설명: 0단계부터 5단계까지</string>
+    <string name="ai_point_2">2. 한국어: 문법 및 어휘 설명</string>
+    <string name="ai_point_3">3. 문화: 사회 및 법률 정보</string>
+    <string name="ai_point_4">4. 시험 준비: 문제 유형 및 풀이 안내</string>
+    <string name="ai_start_button">AI와 채팅 시작하기</string>
+    <string name="ai_chat_placeholder">여기에 질문을 입력하세요...</string>
+    <string name="feature_new">새로운 기능</string>
+    <string name="feature_call_title">부드러운 화상 통화</string>
+    <string name="feature_call_desc">친구들과 끊김 없이 완벽하게 소통하세요</string>
+    <string name="feature_try_now">지금 시도해보세요</string>
+    <string name="feature_premium_call">프리미엄 통화</string>
+
+    <!-- Settings -->
+    <string name="settings_general">일반 설정</string>
+    <string name="settings_others">기타</string>
+    <string name="settings_version">버전 1.0.0</string>
+    <string name="home_layout_mode">홈 레이아웃 모드</string>
+    <string name="animation_style">애니메이션 스타일</string>
+    <string name="background_style">배경 스타일</string>
+    <string name="edge_lighting">에지 라이팅 효과</string>
+    <string name="app_themes">앱 테마</string>
+    <string name="view_all">모두 보기</string>
+    <string name="enter_app">앱으로 들어가기</string>
+    <string name="click_to_view_info">정보를 보려면 클릭하세요</string>
+    <string name="all_study_levels">모든 학습 단계</string>
+    <string name="all_pdf_lessons">모든 PDF 레슨</string>
+    <string name="using_mode">사용 중: %1$s</string>
+    <string name="default_mode">기본값</string>
+
+    <!-- Stats -->
+    <string name="stats_title">학습 통계</string>
+    <string name="stats_total_progress">전체 진행률</string>
+    <string name="stats_well_done">잘하셨습니다! 계속 노력하세요</string>
+    <string name="stats_lessons">레슨</string>
+    <string name="stats_total_score">총점</string>
+    <string name="stats_duration">기간</string>
+    <string name="stats_rank">순위</string>
+    <string name="stats_hours">시간</string>
+    <string name="stats_rank_num">5위</string>
+    <string name="stats_recent_activity">최근 활동</string>
+
+    <!-- Profile -->
+    <string name="profile_title">개인 프로필</string>
+    <string name="profile_user">KIIP 사용자</string>
+    <string name="profile_lessons_done">완료된 레슨</string>
+    <string name="profile_edit">프로필 편집</string>
+    <string name="profile_security">보안</string>
+    <string name="profile_logout">로그아웃</string>
+
+    <string name="action_ok">확인</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_save">저장</string>
+    <string name="action_search">검색</string>
+    <string name="action_add">추가</string>
+    <string name="action_back">뒤로</string>
+
+    <string name="label_username">아이디 / 사용자 이름</string>
+    <string name="label_password">비밀번호</string>
+    <string name="label_new_password">새 비밀번호</string>
+    <string name="label_old_password">기존 비밀번호</string>
+    <string name="label_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="label_version">버전 1.0.0</string>
+
+    <string name="dialog_logout_title">로그아웃하시겠습니까?</string>
+    <string name="dialog_logout_desc">정말로 로그아웃하시겠습니까?</string>
+    <string name="dialog_delete_account_title">계정을 영구 삭제하시겠습니까?</string>
+    <string name="dialog_delete_account_desc">이 작업은 취소할 수 없습니다. 모든 데이터가 삭제됩니다.</string>
+
+    <string name="feature_ar_scanner">AR 라이브 번역기</string>
+    <string name="feature_ar_desc">카메라를 통해 교재를 즉시 번역합니다</string>
+    <string name="feature_community">글로벌 커뮤니티</string>
+    <string name="feature_community_desc">모든 KIIP 학생들과 소통하고 질문하세요</string>
+    <string name="feature_ai_live">구술시험 AI 모의 면접관</string>
+    <string name="feature_ai_live_desc">Gemini와 함께 KIIP 구술시험을 실전처럼 연습하세요</string>
+
+    <string name="empty_history">아직 학습 기록이 없습니다</string>
+    <string name="empty_notifications">알림이 없습니다</string>
+
+    <string name="action_register">지금 가입하기</string>
+    <string name="action_login">로그인</string>
+    <string name="history_title">학습 기록</string>
+    <string name="search_lessons_placeholder">레슨 검색...</string>
+    <string name="profile_account_info">계정 정보 (ACCOUNT INFO)</string>
+    <string name="profile_identifier">식별자 (Identifier)</string>
+    <string name="profile_created">가입일 (Created)</string>
+    <string name="profile_uid">사용자 UID</string>
+    <string name="profile_uid_copied">UID가 클립보드에 복사되었습니다</string>
+    <string name="profile_edit_full">프로필 수정 / 비밀번호 변경</string>
+    <string name="profile_study_history">학습 기록</string>
+    <string name="profile_system_settings">시스템 설정</string>
+    <string name="profile_delete_account_full">계정 삭제 (Delete Account)</string>
+    <string name="settings_personal_ai">맞춤형 AI 튜터</string>
+    <string name="settings_ai_voice">AI 음성 낭독</string>
+    <string name="settings_ai_voice_desc">질문 및 답변 읽기</string>
+    <string name="settings_google_tts">Google TTS 엔진</string>
+    <string name="settings_cloud_voice">Cloud 음성 엔진</string>
+    <string name="settings_native_tts">네이티브 웹 음성 API</string>
+    <string name="settings_device_voice">기기 기본 음성</string>
+    <string name="settings_ui_engine">UI 엔진</string>
+    <string name="settings_theme_color">테마 색상</string>
+    <string name="settings_live_bg">라이브 배경</string>
+    <string name="settings_home_layout">홈 레이아웃</string>
+    <string name="settings_anim_engine">애니메이션 엔진</string>
+    <string name="settings_transition_type">전환 유형</string>
+    <string name="settings_easing_curve">이징 커브</string>
+    <string name="settings_duration_speed">지속 시간 속도 (%1$dms)</string>
+    <string name="settings_scale_power">스케일 파워 (%1$.2fx)</string>
+    <string name="settings_support">지원</string>
+    <string name="settings_rating_title">평가해 주셔서 감사합니다!</string>
+    <string name="settings_rating_desc">Play 스토어에서 리뷰를 업데이트하려면 누르세요</string>
+    <string name="settings_feedback_title">피드백 및 제안</string>
+    <string name="settings_feedback_desc">개선을 위한 아이디어를 공유해 주세요</string>
+    <string name="settings_contact_title">문의하기</string>
+    <string name="settings_about">앱 정보</string>
+    <string name="settings_about_desc">이 애플리케이션에 대해 자세히 알아보기</string>
+    <string name="action_close">닫기</string>
+    <string name="level_badge">%1$s 단계</string>
+    <string name="active_engine">엔진 활성화 (ACTIVE)</string>
+    <string name="status_offline">다운로드 완료 (오프라인)</string>
+    <string name="status_online">시스템 등록됨 (온라인)</string>
+    <string name="premium_study_book">프리미엄 학습 교재</string>
+    <string name="read_lesson_in_book">%1$s 교재의 레슨을 보려면 클릭하세요</string>
+    <string name="no_lessons_found">레슨을 찾을 수 없습니다</string>
+    <string name="ai_live_title_full">AI 라이브 번역</string>
+    <string name="ai_live_desc_full">AI 실시간 스캔 및 번역을 위한 언어를 선택하세요</string>
+    <string name="login_welcome">앱 로그인</string>
+    <string name="login_subtitle">한국어 학습 여정을 계속하세요</string>
+    <string name="login_register_subtitle">학습을 시작하려면 등록하세요</string>
+    <string name="login_already_have_account">이미 계정이 있나요?</string>
+    <string name="login_no_account">계정이 없나요?</string>
+    <string name="login_sign_in_back">다시 로그인</string>
+    <string name="action_create_new">새로 만들기</string>
+    <string name="action_switch_lang_text">Switch to English</string>
+    <string name="reset_password_title">비밀번호 초기화</string>
+    <string name="reset_password_desc">새 비밀번호를 설정하려면 아이디와 UID를 입력하세요</string>
+    <string name="reset_password_error">모든 항목을 입력해 주세요 (비밀번호 최소 6자리)</string>
+    <string name="reset_password_success">성공! 계정이 전환되고 데이터가 전송되었습니다.</string>
+    <string name="reset_password_no_stats">성공! (이전 데이터를 찾을 수 없습니다)</string>
+    <string name="action_go">Go</string>
+    <string name="ai_tutor_menu">AI 튜터 메뉴</string>
+    <string name="new_chat">새로운 채팅</string>
+    <string name="search_chat">채팅 검색</string>
+    <string name="recent_chats">최근 채팅</string>
+    <string name="no_recent_chats">최근 채팅 기록이 없습니다</string>
+    <string name="pin_chat">대화 고정</string>
+    <string name="unpin_chat">고정 해제</string>
+    <string name="delete_chat">대화 삭제</string>
+    <string name="recent_quizzes">최근 퀴즈</string>
+</resources>
