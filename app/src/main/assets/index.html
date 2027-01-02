@@ -28,20 +28,15 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
-        /* --- APP LOADER SPLASH SCREEN (PREVENTS LOGIN FLASH) --- */
+        /* --- APP LOADER SPLASH SCREEN (PERMANENTLY DISABLED FOR INSTANT RENDER) --- */
         #app-loader-screen {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: #0f172a;
-            z-index: 10000;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            gap: 16px;
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            height: 0 !important;
+            width: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
         }
 
         .loader-logo {
@@ -418,12 +413,14 @@
         }
 
         .fallback-cover-content {
-            display: none;
+            display: flex;
             width: 100%;
             height: 100%;
             padding: 12px 10px;
             flex-direction: column;
             justify-content: space-between;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
         }
 
         .no-cover-img .cover-img { display: none; }
@@ -1066,13 +1063,15 @@
 
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
-            container.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកកម្រិតសិក្សា...</div>`;
+            if (!container) return;
+
+            // Render default levels immediately for instant 0ms startup
+            renderDefaultLevels(container);
 
             try {
                 const snap = await getDocs(collection(db, "study_levels"));
-                cachedLevels = [];
-
-                if (!snap.empty) {
+                if (snap && !snap.empty) {
+                    cachedLevels = [];
                     snap.forEach(docSnap => {
                         const data = docSnap.data();
                         cachedLevels.push({
@@ -1102,11 +1101,9 @@
                         `;
                         container.appendChild(card);
                     });
-                } else {
-                    renderDefaultLevels(container);
                 }
             } catch (e) {
-                renderDefaultLevels(container);
+                // Default levels already rendered
             }
         }
 
@@ -1308,6 +1305,7 @@
 
             const frame = document.createElement("div");
             frame.className = "book-cover-frame";
+            frame.style.background = `linear-gradient(135deg, ${book.color}33, #0f172a)`;
 
             const img = document.createElement("img");
             img.className = "cover-img";
@@ -1315,6 +1313,7 @@
 
             const fallbackDiv = document.createElement("div");
             fallbackDiv.className = "fallback-cover-content";
+            fallbackDiv.style.display = "flex";
             fallbackDiv.innerHTML = `
                 <div class="book-top-tags">
                     <span class="tag-ebook">E-BOOK</span>
@@ -1322,7 +1321,7 @@
                 </div>
                 <div class="book-body">
                     <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
-                    <div class="book-main-title">한국어와<br>한국문화</div>
+                    <div class="book-main-title" style="color:#ffffff;">${book.title}</div>
                 </div>
                 <div class="book-footer-logo">
                     <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo

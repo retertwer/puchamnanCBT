@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
 
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -26,7 +28,15 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
+        /* --- APP LOADER SPLASH SCREEN (PERMANENTLY DISABLED FOR INSTANT RENDER) --- */
         #app-loader-screen {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            height: 0 !important;
+            width: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
         }
 
         .loader-logo {
@@ -279,6 +289,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
             cursor: pointer;
         }
 
@@ -347,7 +359,9 @@
         }
 
         .level-header { display: flex; align-items: center; justify-content: space-between; }
+        .level-icon-box { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
         .level-badge { font-size: 0.75rem; font-weight: 600; color: #64748b; background: #f8fafc; padding: 4px 8px; border-radius: 8px; }
+        .level-title { font-size: 1.1rem; font-weight: 700; }
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
 
@@ -399,12 +413,14 @@
         }
 
         .fallback-cover-content {
-            display: none;
+            display: flex;
             width: 100%;
             height: 100%;
             padding: 12px 10px;
             flex-direction: column;
             justify-content: space-between;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
         }
 
         .no-cover-img .cover-img { display: none; }
@@ -419,24 +435,53 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; text-align: center; }
 
+        /* --- FIREBASE STORAGE BOOK READER VIEW (PREMIUM REDESIGN) --- */
         .book-reader-container {
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
             display: flex;
             flex-direction: column;
             align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        body.light-theme .book-reader-container {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            border: 1px solid rgba(0,0,0,0.05);
         }
 
         .book-page-image-wrapper {
             width: 100%;
+            min-height: 520px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
             overflow: hidden;
             position: relative;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.04);
+            padding: 10px;
+        }
+        body.dark-theme .book-page-image-wrapper {
+            background: #111827;
+            border-color: #374151;
         }
 
         .book-page-img {
             max-width: 100%;
+            max-height: 75vh;
             object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2), 0 2px 6px rgba(0,0,0,0.1);
+            animation: fadeInPage 0.3s ease-out;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .reader-controls-bar {
@@ -444,21 +489,55 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 16px;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        body.light-theme .reader-controls-bar {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #cbd5e1;
         }
 
         .page-nav-btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
             color: white;
             border: none;
             font-weight: 700;
+            font-size: 0.9rem;
             cursor: pointer;
             display: flex;
             align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.2s ease;
+        }
+        .page-nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
         }
         .page-nav-btn:disabled {
+            background: #475569;
+            opacity: 0.5;
             cursor: not-allowed;
+            box-shadow: none;
         }
 
         .page-indicator {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #f8fafc;
+            background: rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 10px;
+        }
+        body.light-theme .page-indicator {
+            color: #0f172a;
+            background: rgba(0,0,0,0.06);
         }
 
         .lang-select-btn {
@@ -980,33 +1059,65 @@
             }
         }
 
+        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (WITH 1.5S TIMEOUT) --- */
 
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
-            container.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកកម្រិតសិក្សា...</div>`;
+            if (!container) return;
+
+            // Render default levels immediately for instant 0ms startup
+            renderDefaultLevels(container);
 
             try {
-                cachedLevels = [];
-
-                if (!snap.empty) {
+                const snap = await getDocs(collection(db, "study_levels"));
+                if (snap && !snap.empty) {
+                    cachedLevels = [];
                     snap.forEach(docSnap => {
                         const data = docSnap.data();
                         cachedLevels.push({
                             docId: docSnap.id,
+                            levelNumber: data.levelNumber || data.id || "1",
+                            levelTitle: data.levelName || `កម្រិត ${data.levelNumber || data.id || '1'}`,
+                            color: data.color || "#4CAF50"
                         });
                     });
 
                     cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
 
-                } else {
-                    renderDefaultLevels(container);
+                    container.innerHTML = "";
+                    cachedLevels.forEach(lvl => {
+                        const card = document.createElement("div");
+                        card.className = "level-card";
+                        card.onclick = () => openLevelLessons(lvl);
+                        card.innerHTML = `
+                            <div class="level-header">
+                                <div class="level-icon-box" style="background:${lvl.color}15; color:${lvl.color};">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <span class="level-badge">LEVEL ${lvl.levelNumber}</span>
+                            </div>
+                            <div class="level-title">${lvl.levelTitle}</div>
+                            <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
+                        `;
+                        container.appendChild(card);
+                    });
                 }
             } catch (e) {
-                renderDefaultLevels(container);
+                // Default levels already rendered
             }
         }
 
+        function renderDefaultLevels(container) {
             container.innerHTML = "";
+            const defaultLevels = [
+                { levelNumber: "1", levelTitle: "កម្រិត ១ (Beginner 1)", color: "#10b981" },
+                { levelNumber: "2", levelTitle: "កម្រិត ២ (Beginner 2)", color: "#3b82f6" },
+                { levelNumber: "3", levelTitle: "កម្រិត ៣ (Intermediate 1)", color: "#f97316" },
+                { levelNumber: "4", levelTitle: "កម្រិត ៤ (Intermediate 2)", color: "#a855f7" },
+                { levelNumber: "5", levelTitle: "កម្រិត ៥ (Advanced)", color: "#ef4444" }
+            ];
+
+            defaultLevels.forEach(lvl => {
                 const card = document.createElement("div");
                 card.className = "level-card";
                 card.onclick = () => openLevelLessons(lvl);
@@ -1015,8 +1126,10 @@
                         <div class="level-icon-box" style="background:${lvl.color}15; color:${lvl.color};">
                             <i class="fa-solid fa-book-open"></i>
                         </div>
+                        <span class="level-badge">LEVEL ${lvl.levelNumber}</span>
                     </div>
                     <div class="level-title">${lvl.levelTitle}</div>
+                    <div class="level-status"><span class="status-dot"></span> ម៉ាស៊ីនដំណើរការ (ACTIVE)</div>
                 `;
                 container.appendChild(card);
             });
@@ -1040,38 +1153,97 @@
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
+            listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន ${lvl.levelTitle}...</div>`;
 
+            const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString();
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 1500));
+            let lessonsDocs = [];
 
             try {
+                const fetchPromise = (async () => {
+                    const subSnap = await getDocs(collection(db, "study_levels", lvl.docId || levelNumStr, "lessons"));
+                    return subSnap.docs;
+                })();
+                lessonsDocs = await Promise.race([fetchPromise, timeoutPromise]);
+            } catch (e) {}
 
+            listContainer.innerHTML = "";
 
+            if (lessonsDocs && lessonsDocs.length > 0) {
+                let index = 1;
+                lessonsDocs.forEach(docSnap => {
+                    const lessonData = docSnap.data();
+                    const title = lessonData.title || lessonData.name || `មេរៀនទី ${index}`;
 
                     const item = document.createElement("div");
                     item.className = "lesson-card";
+                    item.onclick = () => openQuizPractice(docSnap, title);
                     item.innerHTML = `
                         <div class="lesson-card-info">
+                            <div class="lesson-num-badge">${index}</div>
+                            <div class="lesson-card-title">${title}</div>
                         </div>
                         <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
                     `;
+                    listContainer.appendChild(item);
+                    index++;
                 });
             } else {
+                listContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:30px; font-size:0.88rem;">មិនទាន់មានមេរៀនសម្រាប់កម្រិតនេះទេ...</div>`;
             }
         }
 
+        async function openQuizPractice(lessonDocSnap, lessonTitle) {
             switchSubView('view-quiz');
+            document.getElementById("quiz-title-display").textContent = lessonTitle;
 
             const iframe = document.getElementById("quiz-iframe-box");
+            const relatedSection = document.getElementById("related-section-box");
+            const relatedGrid = document.getElementById("related-grid-box");
 
+            const lessonData = lessonDocSnap.data();
+
+            if (lessonData.response) {
+                renderHtmlToIframe(iframe, lessonData.response);
+            } else if (lessonData.url) {
+                iframe.src = lessonData.url;
             }
 
             try {
+                const relatedRef = collection(lessonDocSnap.ref, "related_quizzes");
+                const relatedSnap = await getDocs(relatedRef);
 
+                if (!relatedSnap.empty) {
+                    relatedSection.style.display = "block";
+                    relatedGrid.innerHTML = "";
 
+                    const mainBtn = document.createElement("button");
+                    mainBtn.className = "related-btn active";
+                    mainBtn.textContent = "📘 " + lessonTitle;
+                    mainBtn.onclick = () => {
+                        setActiveBtn(mainBtn);
+                        renderHtmlToIframe(iframe, lessonData.response);
+                    };
+                    relatedGrid.appendChild(mainBtn);
 
+                    relatedSnap.forEach((rDoc, i) => {
+                        const rData = rDoc.data();
+                        const btn = document.createElement("button");
+                        btn.className = "related-btn";
+                        btn.textContent = `📝 ${rData.title || 'Quiz ' + (i + 1)}`;
+                        btn.onclick = () => {
+                            setActiveBtn(btn);
+                            if (rData.response) {
+                                renderHtmlToIframe(iframe, rData.response);
                             }
+                        };
+                        relatedGrid.appendChild(btn);
                     });
+                } else {
+                    relatedSection.style.display = "none";
                 }
             } catch (e) {
+                relatedSection.style.display = "none";
             }
         }
 
@@ -1133,6 +1305,7 @@
 
             const frame = document.createElement("div");
             frame.className = "book-cover-frame";
+            frame.style.background = `linear-gradient(135deg, ${book.color}33, #0f172a)`;
 
             const img = document.createElement("img");
             img.className = "cover-img";
@@ -1140,6 +1313,7 @@
 
             const fallbackDiv = document.createElement("div");
             fallbackDiv.className = "fallback-cover-content";
+            fallbackDiv.style.display = "flex";
             fallbackDiv.innerHTML = `
                 <div class="book-top-tags">
                     <span class="tag-ebook">E-BOOK</span>
@@ -1147,7 +1321,7 @@
                 </div>
                 <div class="book-body">
                     <div class="book-subtext">법무부 사회통합프로그램(KIIP)</div>
-                    <div class="book-main-title">한국어와<br>한국문화</div>
+                    <div class="book-main-title" style="color:#ffffff;">${book.title}</div>
                 </div>
                 <div class="book-footer-logo">
                     <i class="fa-solid fa-landmark"></i> 国立国語院 / Hawoo
@@ -1208,6 +1382,7 @@
             });
         }
 
+        // 100% Firebase Storage Reader with Page Flip & Multi-Lang Fallback
         window.openFirebaseBookReader = function(bookObj) {
             window.currentBookFolder = bookObj.folder;
             window.currentBookTitle = bookObj.title;
@@ -1223,16 +1398,20 @@
             loadBookPageFromFirebase();
         };
 
+        window.loadBookPageFromFirebase = function() {
             const pageImg = document.getElementById("reader-page-img");
             const pageSpinner = document.getElementById("reader-spinner");
             const pageIndicator = document.getElementById("reader-page-indicator");
             const prevBtn = document.getElementById("reader-prev-btn");
             const nextBtn = document.getElementById("reader-next-btn");
 
+            pageSpinner.style.display = "block";
+            pageImg.style.display = "none";
 
             prevBtn.disabled = (window.currentBookPage <= 1);
             nextBtn.disabled = (window.currentBookPage >= window.currentBookMaxPages);
 
+            pageIndicator.textContent = `${window.currentBookPage} / ${window.currentBookMaxPages}`;
 
             possibleLangsForCurrentSession = getPossibleLangFolders(window.currentBookLang);
             currentLangIndex = 0;
@@ -1251,6 +1430,9 @@
             }
 
             const langFolder = possibleLangsForCurrentSession[currentLangIndex];
+            const path = `shared_translations/${window.currentBookFolder}/${langFolder}/page (${window.currentBookPage}).jpg`;
+            const encoded = encodeURIComponent(path);
+            const pageUrl = `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encoded}?alt=media`;
 
             pageImg.src = pageUrl;
             pageImg.onload = () => {
@@ -1266,12 +1448,14 @@
         window.prevBookPage = function() {
             if (window.currentBookPage > 1) {
                 window.currentBookPage--;
+                loadBookPageFromFirebase();
             }
         };
 
         window.nextBookPage = function() {
             if (window.currentBookPage < window.currentBookMaxPages) {
                 window.currentBookPage++;
+                loadBookPageFromFirebase();
             }
         };
 
@@ -1915,6 +2099,7 @@
 
         function initTheme() {
             const savedTheme = localStorage.getItem("theme") || "dark";
+            document.body.classList.remove("dark-theme", "light-theme");
             document.body.classList.add(savedTheme + "-theme");
 
             const toggle = document.getElementById("theme-toggle-btn");
@@ -1925,6 +2110,7 @@
         }
 
         window.toggleAppTheme = function(themeValue) {
+            document.body.classList.remove("dark-theme", "light-theme");
             document.body.classList.add(themeValue + "-theme");
             localStorage.setItem("theme", themeValue);
         };
@@ -1932,6 +2118,7 @@
         function renderHtmlToIframe(iframe, htmlString) {
             const doc = iframe.contentWindow.document;
             doc.open();
+            doc.write(htmlString || "<h3 style='padding:20px; font-family:sans-serif;'>គ្មានទិន្នន័យវិញ្ញាសា</h3>");
             doc.close();
         }
 
@@ -1941,13 +2128,21 @@
         }
 
         window.switchSubView = function(viewId) {
+            document.getElementById("subview-home").style.display = (viewId === 'subview-home') ? 'block' : 'none';
+            document.getElementById("view-lessons").style.display = (viewId === 'view-lessons') ? 'block' : 'none';
+            document.getElementById("view-quiz").style.display = (viewId === 'view-quiz') ? 'block' : 'none';
+            document.getElementById("view-book-reader").style.display = (viewId === 'view-book-reader') ? 'block' : 'none';
+            document.getElementById("view-community").style.display = (viewId === 'view-community') ? 'block' : 'none';
+            document.getElementById("view-private-chat").style.display = (viewId === 'view-private-chat') ? 'block' : 'none';
+            document.getElementById("view-friends-list").style.display = (viewId === 'view-friends-list') ? 'block' : 'none';
+            document.getElementById("view-notifications").style.display = (viewId === 'view-notifications') ? 'block' : 'none';
             window.scrollTo(0, 0);
         };
     </script>
 </head>
 <body class="dark-theme">
 
-    <!-- 0. APP LOADER SPLASH SCREEN (PREVENTS LOGIN FLASH ON REFRESH) -->
+    <!-- 0. APP LOADER SPLASH SCREEN (PERMANENTLY DISABLED FOR INSTANT RENDER) -->
     <div id="app-loader-screen">
         <div class="loader-logo">
             <i class="fa-solid fa-user-graduate"></i>
@@ -2018,8 +2213,13 @@
 
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
+                    <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])">
                         <div class="banner-text">
+                            <span>AR SCANNER</span>
+                            <h3>AR SCANNER</h3>
+                            <p>បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
                         </div>
+                        <div class="banner-icon">
                             <i class="fa-solid fa-camera"></i>
                         </div>
                     </div>
@@ -2047,6 +2247,7 @@
                     <div id="work-books-container" class="books-scroll"></div>
 
                     <div style="text-align: center; padding: 20px 0; opacity: 0.6; font-size: 0.78rem;">
+                        ✨ KIIP Premium App & Web • Live Test 2027 🚀
                     </div>
                 </div>
 
@@ -2059,7 +2260,12 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
+                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH LIGHTNING FAST TIMEOUT -->
                 <div id="view-quiz" style="display: none;">
+                    <div class="page-header-bar">
+                        <button class="back-btn" onclick="switchSubView('view-lessons')"><i class="fa-solid fa-arrow-left"></i></button>
+                        <h3 id="quiz-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">វិញ្ញាសាប្រឡង</h3>
+                        <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()"><i class="fa-solid fa-expand"></i></button>
                     </div>
                     <div class="quiz-view-box">
                         <iframe id="quiz-iframe-box" title="Quiz Frame"></iframe>
@@ -2070,6 +2276,7 @@
                     </div>
                 </div>
 
+                <!-- VIEW 1.4: 100% FIREBASE STORAGE BOOK READER VIEW WITH FULLSCREEN BUTTON -->
                 <div id="view-book-reader" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -2082,11 +2289,14 @@
                     </div>
 
                     <div class="book-reader-container">
+                        <div class="book-page-image-wrapper">
                             <div id="reader-spinner" class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកទំព័រ...</div>
                             <img id="reader-page-img" class="book-page-img" alt="Page view" style="display: none;">
                         </div>
 
+                        <div class="reader-controls-bar">
                             <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
+                            <span id="reader-page-indicator" class="page-indicator">1 / 250</span>
                             <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
@@ -2198,8 +2408,15 @@
                 </div>
             </div>
 
+            <!-- TAB 3: SCAN & LOCAL PDF READER -->
             <div id="tab-scan" class="page-view">
+                <h2>📷 ស្កេនមេរៀន & PDF (AR Scanner & PDF Reader)</h2>
                 <div class="settings-card" style="text-align:center; padding:30px;">
+                    <i class="fa-solid fa-file-pdf" style="font-size:3.5rem; color:#ef4444; margin-bottom:15px;"></i>
+                    <h3>Upload ឯកសារ PDF ឬ រូបថតមេរៀន</h3>
+                    <p style="opacity:0.8; font-size:0.85rem; margin-top:6px;">បើកឯកសារ PDF ផ្ទាល់ខ្លួនពីក្នុងទូរស័ព្ទ រួចប្រើ AI វិភាគមេរៀន</p>
+                    <input type="file" id="local-pdf-input" accept="application/pdf,image/*" style="display:none;" onchange="handlePdfUpload(event)">
+                    <button class="btn-submit" style="margin-top:20px;" onclick="document.getElementById('local-pdf-input').click()">ជ្រើសរើសឯកសារ PDF / រូបភាព</button>
                 </div>
                 <div id="pdf-preview-box" style="margin-top:20px;"></div>
             </div>
@@ -2288,6 +2505,7 @@
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
+            document.getElementById(tabId).classList.add('active');
             if (el) el.classList.add('active');
             window.scrollTo(0, 0);
         }
