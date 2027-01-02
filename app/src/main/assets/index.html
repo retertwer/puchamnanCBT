@@ -36,7 +36,7 @@
             height: 100%;
             background: #0f172a;
             z-index: 10000;
-            display: flex;
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -191,7 +191,7 @@
 
         /* --- MAIN APP SCREEN --- */
         #app-screen {
-            display: none;
+            display: block;
             min-height: 100vh;
             padding-bottom: 75px;
         }
@@ -901,10 +901,10 @@
             const appScreen = document.getElementById("app-screen");
 
             if (loaderScreen) loaderScreen.style.display = "none";
+            if (appScreen) appScreen.style.display = "block";
 
             if (user && !user.isAnonymous) {
-                authScreen.style.display = "none";
-                appScreen.style.display = "block";
+                if (authScreen) authScreen.style.display = "none";
 
                 updateUserUI(user);
                 loadStudyLevels();
@@ -919,29 +919,23 @@
                     makeContainerScrollable(document.getElementById("work-books-container"));
                 }, 500);
             } else {
-                authScreen.style.display = "flex";
-                appScreen.style.display = "none";
+                if (authScreen) authScreen.style.display = "none";
+                loadStudyLevels();
+                renderAppBooks();
+                initTheme();
             }
         });
 
-        // 1.2s Failsafe timeout: Ensure splash screen loader is hidden so app never gets stuck on startup
-        setTimeout(() => {
+        // Instant startup rendering: Ensure app screen is immediately populated
+        document.addEventListener("DOMContentLoaded", () => {
             const loaderScreen = document.getElementById("app-loader-screen");
-            if (loaderScreen && loaderScreen.style.display !== "none") {
-                loaderScreen.style.display = "none";
-                const authScreen = document.getElementById("auth-screen");
-                const appScreen = document.getElementById("app-screen");
-                if (authScreen && appScreen && appScreen.style.display !== "block" && authScreen.style.display !== "flex") {
-                    if (auth && auth.currentUser) {
-                        authScreen.style.display = "none";
-                        appScreen.style.display = "block";
-                    } else {
-                        authScreen.style.display = "flex";
-                        appScreen.style.display = "none";
-                    }
-                }
-            }
-        }, 1200);
+            const appScreen = document.getElementById("app-screen");
+            if (loaderScreen) loaderScreen.style.display = "none";
+            if (appScreen) appScreen.style.display = "block";
+            renderAppBooks();
+            loadStudyLevels();
+            initTheme();
+        });
 
         async function updateUserUI(user) {
             const nameEl = document.getElementById("user-name-display");
