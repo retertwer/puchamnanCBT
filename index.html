@@ -5,15 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KIIP Premium - កម្មវិធីសិក្សាភាសាកូរ៉េ</title>
 
-    <!-- Ultra-Fast Network Prefetch & Preconnect for Firebase & Fonts -->
-    <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
-    <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin>
-    <link rel="dns-prefetch" href="https://firestore.googleapis.com">
-    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap&font-display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -33,9 +26,7 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
-        /* --- APP LOADER SPLASH SCREEN (DISABLED BY DEFAULT TO PREVENT ANY HANG) --- */
         #app-loader-screen {
-            display: none !important;
         }
 
         .loader-logo {
@@ -83,52 +74,6 @@
             background-color: #1e293b !important;
             color: #f8fafc !important;
             border-color: #334155 !important;
-        }
-
-        /* --- GALAXY SPACE THEME --- */
-        body.galaxy-theme {
-            background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090d16 60%, #02040a 100%) !important;
-            color: #f8fafc !important;
-            background-attachment: fixed !important;
-        }
-        body.galaxy-theme .app-header,
-        body.galaxy-theme .bottom-nav,
-        body.galaxy-theme .chat-container,
-        body.galaxy-theme .level-card,
-        body.galaxy-theme .book-cover-frame,
-        body.galaxy-theme .lesson-card,
-        body.galaxy-theme .friend-item-card,
-        body.galaxy-theme .settings-card,
-        body.galaxy-theme .book-reader-container,
-        body.galaxy-theme .quiz-view-box,
-        body.galaxy-theme .banner-card {
-            background: rgba(30, 27, 75, 0.65) !important;
-            backdrop-filter: blur(14px);
-            border-color: rgba(129, 140, 248, 0.25) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(129, 140, 248, 0.08) !important;
-        }
-
-        /* --- NEBULA PURPLE THEME --- */
-        body.nebula-theme {
-            background: radial-gradient(circle at 80% 10%, #3b0764 0%, #180532 50%, #0b0219 100%) !important;
-            color: #fae8ff !important;
-            background-attachment: fixed !important;
-        }
-        body.nebula-theme .app-header,
-        body.nebula-theme .bottom-nav,
-        body.nebula-theme .chat-container,
-        body.nebula-theme .level-card,
-        body.nebula-theme .book-cover-frame,
-        body.nebula-theme .lesson-card,
-        body.nebula-theme .friend-item-card,
-        body.nebula-theme .settings-card,
-        body.nebula-theme .book-reader-container,
-        body.nebula-theme .quiz-view-box,
-        body.nebula-theme .banner-card {
-            background: rgba(59, 7, 100, 0.6) !important;
-            backdrop-filter: blur(14px);
-            border-color: rgba(216, 180, 254, 0.25) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(216, 180, 254, 0.08) !important;
         }
 
         /* --- AUTH SCREEN (HIDDEN BY DEFAULT TO PREVENT FLASH) --- */
@@ -334,17 +279,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0;
-            box-shadow: none;
             cursor: pointer;
-            min-width: 100%;
-            width: 100%;
-            max-width: 100%;
-            scroll-snap-align: start;
-            flex-shrink: 0;
-            box-sizing: border-box;
-            position: relative;
-            overflow: hidden;
         }
 
         .banner-text span {
@@ -405,11 +340,6 @@
             gap: 10px;
         }
 
-        .lesson-list, .levels-grid, .books-scroll {
-            content-visibility: auto;
-            contain-intrinsic-size: 1px 200px;
-        }
-
         .level-card:hover, .level-card:active {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
@@ -417,26 +347,9 @@
         }
 
         .level-header { display: flex; align-items: center; justify-content: space-between; }
-        .level-icon-box { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
         .level-badge { font-size: 0.75rem; font-weight: 600; color: #64748b; background: #f8fafc; padding: 4px 8px; border-radius: 8px; }
-        .level-title { font-size: 1.05rem; font-weight: 700; }
         .level-status { font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 5px; font-weight: 600; }
         .status-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; }
-
-        /* --- BANNER CAROUSEL HORIZONTAL SCROLL (AUTO SLIDE) --- */
-        .banner-carousel-scroll {
-            display: flex;
-            gap: 0;
-            overflow-x: auto;
-            padding: 0;
-            margin-bottom: 16px;
-            scrollbar-width: none;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-        .banner-carousel-scroll::-webkit-scrollbar { display: none; }
 
         /* --- E-BOOKS HORIZONTAL SCROLL (MOUSE WHEEL & DRAG SUPPORTED) --- */
         .books-scroll {
@@ -506,417 +419,46 @@
         .book-footer-logo { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.52rem; color: #64748b; font-weight: 600; }
         .book-card-label { margin-top: 10px; font-size: 0.88rem; font-weight: 700; text-align: center; }
 
-        /* --- QUIZ TOP SUB-QUIZZES / SECTION CHIPS (MATCHING NATIVE APP SCREENSHOT) --- */
-        .quiz-header-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            background: #0f172a;
-            color: #ffffff;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        body.light-theme .quiz-header-bar {
-            background: #ffffff;
-            color: #0f172a;
-            border-bottom-color: #e2e8f0;
-        }
-
-        .quiz-header-bar .back-btn {
-            width: auto;
-            min-width: 38px;
-            padding: 0 10px;
-            flex-shrink: 0;
-            white-space: nowrap;
-        }
-
-        .subquizzes-chips-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            flex: 1;
-            min-width: 0; /* Ensures flex child scrolls properly without being squished */
-            padding: 2px 0;
-            scrollbar-width: none;
-            z-index: 10;
-        }
-        .subquizzes-chips-row::-webkit-scrollbar { display: none; }
-
-        .subquiz-chip {
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            white-space: nowrap;
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        body.light-theme .subquiz-chip {
-            background: #f1f5f9;
-            color: #0f172a;
-            border-color: #cbd5e1;
-        }
-        .subquiz-chip.active, .subquiz-chip.active *, .subquiz-chip.active i, .subquiz-chip.active span {
-            background: linear-gradient(135deg, #fb8500, #ffb703);
-            color: #ffffff !important;
-            border-color: transparent !important;
-            box-shadow: 0 2px 8px rgba(251, 133, 0, 0.4);
-        }
-
-        .quiz-badge-count {
-            background: #ef4444;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 12px;
-            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
-            margin-right: 2px;
-            flex-shrink: 0;
-        }
-
-        /* --- 3-DOTS RELATED QUIZZES DROPDOWN MENU --- */
-        .related-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-left: 4px;
-        }
-        .related-dropdown-box {
-            position: absolute;
-            right: 0;
-            top: 48px;
-            background: #1e293b;
-            color: #f8fafc;
-            border-radius: 14px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            min-width: 250px;
-            z-index: 9999;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            animation: dropdownFade 0.2s ease;
-        }
-        body.light-theme .related-dropdown-box {
-            background: #ffffff;
-            color: #0f172a;
-            border-color: #cbd5e1;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-        }
-        @keyframes dropdownFade {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .related-dropdown-item {
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            text-align: left;
-            background: transparent;
-            color: inherit;
-            border: none;
-            width: 100%;
-        }
-        .related-dropdown-item:hover {
-            background: rgba(59, 130, 246, 0.15);
-            color: #3b82f6;
-        }
-        .related-dropdown-item.active {
-            background: linear-gradient(135deg, #fb8500, #ffb703);
-            color: #ffffff !important;
-        }
-
-        /* --- FIREBASE STORAGE BOOK READER VIEW (PREMIUM REDESIGN) --- */
         .book-reader-container {
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        body.light-theme .book-reader-container {
-            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-            border: 1px solid rgba(0,0,0,0.05);
-        }
-
-        /* --- HIGH PERFORMANCE HTML E-BOOK READER STYLES --- */
-        .html-ebook-reader-box {
-            width: 100%;
-            max-width: 68ch;
-            margin: 0 auto;
-            padding: 24px 20px 80px;
-            font-family: 'Kantumruy Pro', Georgia, serif;
-            font-size: var(--fs, 19px);
-            line-height: var(--lh, 1.7);
-            color: var(--fg, #1d1d1f);
-            background: var(--bg, #faf8f5);
-            border-radius: 16px;
-            overflow-y: auto;
-            max-height: 75vh;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: background 0.3s, color 0.3s;
-        }
-        .html-ebook-reader-box.dark {
-            --bg: #121212;
-            --fg: #e6e6e6;
-        }
-        body.dark-theme .html-ebook-reader-box {
-            --bg: #121212;
-            --fg: #e6e6e6;
         }
 
         .book-page-image-wrapper {
             width: 100%;
-            min-height: 520px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at center, #ffffff 60%, #e2e8f0 100%);
-            border-radius: 20px;
-            border: 1px solid #cbd5e1;
             overflow: hidden;
             position: relative;
-            box-shadow: inset 0 0 35px rgba(0,0,0,0.06), 0 20px 45px rgba(0,0,0,0.18);
-            padding: 14px;
-            perspective: 1400px;
-            cursor: grab;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body.dark-theme .book-page-image-wrapper {
-            background: radial-gradient(circle at center, #1e293b 50%, #0f172a 100%);
-            border-color: #374151;
-        }
-
-        /* Realistic Book Spine Edge Gradient Shadow */
-        .book-page-image-wrapper::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 14px;
-            background: linear-gradient(to right, rgba(0,0,0,0.22), rgba(0,0,0,0));
-            z-index: 5;
-            pointer-events: none;
         }
 
         .book-page-img {
             max-width: 100%;
-            max-height: 75vh;
             object-fit: contain;
-            border-radius: 4px;
-            box-shadow: -6px 0 20px rgba(0,0,0,0.18), 0 12px 35px rgba(0,0,0,0.28);
-            transform-origin: left center;
-            backface-visibility: hidden;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
-            user-drag: none;
-            -webkit-user-drag: none;
-            user-select: none;
-            -webkit-user-select: none;
-            pointer-events: none; /* Disables native browser image ghosting so mouse drag captures smoothly */
-        }
-
-        /* 3D Realistic Page Turn Animations */
-        .book-page-img.page-flip-next {
-            animation: flipPageNext 0.42s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
-        }
-        .book-page-img.page-flip-prev {
-            animation: flipPagePrev 0.42s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
-        }
-
-        @keyframes flipPageNext {
-            0% {
-                transform: rotateY(-38deg) scale(0.95) translateX(25px);
-                opacity: 0.3;
-                box-shadow: -25px 12px 45px rgba(0,0,0,0.45);
-            }
-            100% {
-                transform: rotateY(0deg) scale(1) translateX(0);
-                opacity: 1;
-                box-shadow: -6px 0 20px rgba(0,0,0,0.18), 0 12px 35px rgba(0,0,0,0.28);
-            }
-        }
-
-        @keyframes flipPagePrev {
-            0% {
-                transform: rotateY(38deg) scale(0.95) translateX(-25px);
-                opacity: 0.3;
-                box-shadow: 25px 12px 45px rgba(0,0,0,0.45);
-            }
-            100% {
-                transform: rotateY(0deg) scale(1) translateX(0);
-                opacity: 1;
-                box-shadow: -6px 0 20px rgba(0,0,0,0.18), 0 12px 35px rgba(0,0,0,0.28);
-            }
         }
 
         .reader-controls-bar {
             display: flex;
-            flex-direction: column;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(10px);
-            padding: 12px 16px;
-            border-radius: 16px;
-            gap: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        body.light-theme .reader-controls-bar {
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #cbd5e1;
-        }
-
-        .reader-btns-row {
-            display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            gap: 8px;
-        }
-
-        .reader-slider-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            padding: 2px 4px;
         }
 
         .page-nav-btn {
-            padding: 9px 16px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
             color: white;
             border: none;
             font-weight: 700;
-            font-size: 0.88rem;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .page-nav-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
         }
         .page-nav-btn:disabled {
-            background: #475569;
-            opacity: 0.5;
             cursor: not-allowed;
-            box-shadow: none;
         }
 
         .page-indicator {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #f8fafc;
-        }
-        body.light-theme .page-indicator {
-            color: #0f172a;
-        }
-
-        .page-jump-box {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            background: rgba(255, 255, 255, 0.12);
-            padding: 4px 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        body.light-theme .page-jump-box {
-            background: #ffffff;
-            border-color: #cbd5e1;
-        }
-
-        .page-num-input {
-            width: 40px;
-            background: transparent;
-            border: none;
-            color: inherit;
-            font-weight: 800;
-            font-size: 0.92rem;
-            text-align: center;
-            outline: none;
-        }
-
-        .page-slider {
-            width: 100%;
-            accent-color: #3b82f6;
-            cursor: pointer;
-            height: 6px;
-            border-radius: 4px;
-            margin: 0;
-        }
-
-        /* --- MOBILE RESPONSIVE LAYOUT FOR E-BOOK READER CONTROLS --- */
-        @media (max-width: 640px) {
-            .book-reader-container {
-                padding: 10px 6px;
-                border-radius: 16px;
-                gap: 10px;
-            }
-            .reader-controls-bar {
-                padding: 10px;
-                gap: 8px;
-            }
-            .page-nav-btn {
-                padding: 7px 10px;
-                font-size: 0.8rem;
-                border-radius: 10px;
-                gap: 4px;
-            }
-            .page-jump-box {
-                padding: 2px 6px;
-                border-radius: 8px;
-            }
-            .page-num-input {
-                width: 34px;
-                font-size: 0.82rem;
-            }
-            .page-indicator {
-                font-size: 0.8rem;
-            }
-        }
-            }
-            .page-jump-box {
-                padding: 2px 6px;
-                border-radius: 8px;
-            }
-            .page-num-input {
-                width: 36px;
-                font-size: 0.85rem;
-            }
-            .page-indicator {
-                font-size: 0.82rem;
-            }
-            .page-slider {
-                width: 100%;
-                flex: 100%;
-                order: 10;
-                margin: 6px 0 2px 0;
-            }
         }
 
         .lang-select-btn {
@@ -1271,23 +813,6 @@
             return [langCode, "ko-KR", "km-KH"];
         }
 
-        // Failsafe Timeout: Guarantee loaderScreen is hidden within 1.2s max so app NEVER hangs on splash screen!
-        setTimeout(() => {
-            const loaderScreen = document.getElementById("app-loader-screen");
-            if (loaderScreen && loaderScreen.style.display !== "none") {
-                loaderScreen.style.display = "none";
-                const authScreen = document.getElementById("auth-screen");
-                const appScreen = document.getElementById("app-screen");
-                if (auth.currentUser) {
-                    if (appScreen) appScreen.style.display = "block";
-                    if (authScreen) authScreen.style.display = "none";
-                } else {
-                    if (authScreen) authScreen.style.display = "flex";
-                    if (appScreen) appScreen.style.display = "none";
-                }
-            }
-        }, 1200);
-
         onAuthStateChanged(auth, async (user) => {
             const loaderScreen = document.getElementById("app-loader-screen");
             const authScreen = document.getElementById("auth-screen");
@@ -1435,102 +960,46 @@
             }
         }
 
-        /* --- FEATURE 1: 📚 STUDY LEVELS 1 TO 5 & LESSON QUIZZES (REALTIME FIRESTORE INTEGRATED) --- */
 
         async function loadStudyLevels() {
             const container = document.getElementById("levels-container");
             container.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកកម្រិតសិក្សា...</div>`;
 
-            const defaultColors = {
-                "1": "#10b981",
-                "2": "#3b82f6",
-                "3": "#f97316",
-                "4": "#a855f7",
-                "5": "#ef4444"
-            };
-
-            const trilingualTitles = {
-                "1": "កម្រិត ១ - Level 1 (초급 1)",
-                "2": "កម្រិត ២ - Level 2 (초급 2)",
-                "3": "កម្រិត ៣ - Level 3 (중급 1)",
-                "4": "កម្រិត ៤ - Level 4 (중급 2)",
-                "5": "កម្រិត ៥ - Level 5 (고급)"
-            };
-
             try {
-                // Realtime Sync from Firestore collection "study_levels"
-                onSnapshot(collection(db, "study_levels"), (snap) => {
-                    cachedLevels = [];
+                cachedLevels = [];
 
-                    if (!snap.empty) {
-                        snap.forEach(docSnap => {
-                            const data = docSnap.data();
-                            if (data.isVisible === false) return;
-
-                            const rawNum = data.levelNumber || data.level || data.id || docSnap.id;
-                            const cleanNum = rawNum.toString().replace(/[^0-9]/g, '') || "1";
-                            const title = trilingualTitles[cleanNum] || data.levelName || data.levelTitle || data.title || `កម្រិត ${cleanNum}`;
-                            const color = data.color || defaultColors[cleanNum] || "#4CAF50";
-
-                            cachedLevels.push({
-                                docId: docSnap.id,
-                                levelNumber: cleanNum,
-                                levelTitle: title,
-                                color: color,
-                                status: data.status || "ម៉ាស៊ីនដំណើរការ (ACTIVE)"
-                            });
+                if (!snap.empty) {
+                    snap.forEach(docSnap => {
+                        const data = docSnap.data();
+                        cachedLevels.push({
+                            docId: docSnap.id,
                         });
+                    });
 
-                        cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
+                    cachedLevels.sort((a, b) => (parseInt(a.levelNumber) || 0) - (parseInt(b.levelNumber) || 0));
 
-                        if (cachedLevels.length > 0) {
-                            renderLevelCards(container, cachedLevels);
-                        } else {
-                            renderDefaultLevels(container);
-                        }
-                    } else {
-                        renderDefaultLevels(container);
-                    }
-                }, (error) => {
-                    console.warn("Firestore study_levels onSnapshot error, fallback to default:", error);
+                } else {
                     renderDefaultLevels(container);
-                });
+                }
             } catch (e) {
                 renderDefaultLevels(container);
             }
         }
 
-        function renderLevelCards(container, levels) {
             container.innerHTML = "";
-            levels.forEach(lvl => {
                 const card = document.createElement("div");
                 card.className = "level-card";
                 card.onclick = () => openLevelLessons(lvl);
-                const badgeNum = (lvl.levelNumber || "1").toString().replace(/^LEVEL\s+/i, '');
                 card.innerHTML = `
                     <div class="level-header">
                         <div class="level-icon-box" style="background:${lvl.color}15; color:${lvl.color};">
                             <i class="fa-solid fa-book-open"></i>
                         </div>
-                        <span class="level-badge">LEVEL ${badgeNum}</span>
                     </div>
                     <div class="level-title">${lvl.levelTitle}</div>
-                    <div class="level-status"><span class="status-dot"></span> ${lvl.status || 'ម៉ាស៊ីនដំណើរការ (ACTIVE)'}</div>
                 `;
                 container.appendChild(card);
             });
-        }
-
-        function renderDefaultLevels(container) {
-            const defaultLevels = [
-                { docId: "level_1", levelNumber: "1", levelTitle: "កម្រិត ១ - Level 1 (초급 1)", color: "#10b981", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_2", levelNumber: "2", levelTitle: "កម្រិត ២ - Level 2 (초급 2)", color: "#3b82f6", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_3", levelNumber: "3", levelTitle: "កម្រិត ៣ - Level 3 (중급 1)", color: "#f97316", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_4", levelNumber: "4", levelTitle: "កម្រិត ៤ - Level 4 (중급 2)", color: "#a855f7", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" },
-                { docId: "level_5", levelNumber: "5", levelTitle: "កម្រិត ៥ - Level 5 (고급)", color: "#ef4444", status: "ម៉ាស៊ីនដំណើរការ (ACTIVE)" }
-            ];
-            cachedLevels = defaultLevels;
-            renderLevelCards(container, defaultLevels);
         }
 
         window.filterLevels = function(query) {
@@ -1547,391 +1016,43 @@
             });
         };
 
-        function extractLessonNumber(title) {
-            const match = (title || "").match(/(?:មេរៀនទី|មេរៀន|lesson|제)\s*(\d+)/i);
-            if (match) return parseInt(match[1]) || 0;
-            const digits = (title || "").replace(/[^0-9]/g, '');
-            return digits ? parseInt(digits) || 0 : 999;
-        }
-
         async function openLevelLessons(lvl) {
             switchSubView('view-lessons');
             document.getElementById("lessons-title").textContent = lvl.levelTitle;
             const listContainer = document.getElementById("lessons-list-container");
 
-            const levelNumStr = (lvl.levelNumber || lvl.docId || "1").toString().replace(/[^0-9]/g, '') || "1";
-            const levelNumInt = parseInt(levelNumStr) || 1;
-            const cacheKey = `kiip_lessons_cache_v11_${levelNumStr}`;
-
-            // 1. Instant load from localStorage cache (Stale-While-Revalidate, 0ms lag)
-            const cachedLessonsJson = localStorage.getItem(cacheKey);
-            if (cachedLessonsJson) {
-                try {
-                    renderLessonsList(listContainer, JSON.parse(cachedLessonsJson));
-                } catch (e) {}
-            } else {
-                listContainer.innerHTML = `<div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកមេរៀន...</div>`;
-            }
-
-            const lessonFromDoc = (d) => {
-                const data = d.data();
-                const url = data.url || data.link || "";
-                const response = data.response || "";
-                const title = data.title || data.name || data.lessonTitle || "មេរៀន";
-                if (!url && !response) return null;
-                return { docPath: d.ref.path, title, url, response };
-            };
 
             try {
-                let firestoreLessons = [];
-                let levelDocId = lvl.docId || `level_${levelNumStr}`;
 
-                // 2. Parallel Unified Queries: Execute ALL 6 possible Firestore queries simultaneously (~100ms total)
-                const promises = [
-                    getDocs(collection(db, "study_levels", levelDocId, "lessons")).catch(() => null),
-                    getDocs(collection(db, "study_levels", `level_${levelNumStr}`, "lessons")).catch(() => null),
-                    getDocs(query(collection(db, "lessons"), where("levelNumber", "==", levelNumStr))).catch(() => null),
-                    getDocs(query(collection(db, "lessons"), where("levelNumber", "==", levelNumInt))).catch(() => null),
-                    getDocs(query(collection(db, "lessons"), where("level", "==", levelNumStr))).catch(() => null),
-                    getDocs(query(collection(db, "lessons"), where("level", "==", levelNumInt))).catch(() => null)
-                ];
 
-                const snapshots = await Promise.all(promises);
-                snapshots.forEach(snap => {
-                    if (snap && !snap.empty) {
-                        snap.forEach(d => {
-                            const item = lessonFromDoc(d);
-                            if (item) firestoreLessons.push(item);
-                        });
-                    }
+
+                    const item = document.createElement("div");
+                    item.className = "lesson-card";
+                    item.innerHTML = `
+                        <div class="lesson-card-info">
+                        </div>
+                        <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
+                    `;
                 });
-
-                // Deduplicate by title
-                const seen = new Set();
-                firestoreLessons = firestoreLessons.filter(item => {
-                    const key = item.title.trim();
-                    if (seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                });
-
-                // Sort strictly by lesson number extracted from title (Lesson 1, 2, 3 ... 15)
-                firestoreLessons.sort((a, b) => {
-                    const numA = extractLessonNumber(a.title);
-                    const numB = extractLessonNumber(b.title);
-                    if (numA !== numB) return numA - numB;
-                    return a.title.localeCompare(b.title);
-                });
-
-                console.log(`[openLevelLessons v11 unified] levelNum=${levelNumStr} found ${firestoreLessons.length} lessons`);
-
-                if (firestoreLessons.length > 0) {
-                    localStorage.setItem(cacheKey, JSON.stringify(firestoreLessons));
-                    renderLessonsList(listContainer, firestoreLessons);
-                } else if (!cachedLessonsJson) {
-                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មិនមានមេរៀនក្នុង Firestore សម្រាប់កម្រិតនេះទេ</div>`;
-                }
-            } catch (e) {
-                console.warn("Firestore lessons fetch error:", e);
-                if (!cachedLessonsJson) {
-                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មានបញ្ហាក្នុងការទាញយកមេរៀន</div>`;
-                }
+            } else {
             }
         }
 
-                console.log(`[openLevelLessons v10 fast] levelNum=${levelNumStr} found ${firestoreLessons.length} lessons`);
-
-                if (firestoreLessons.length > 0) {
-                    localStorage.setItem(cacheKey, JSON.stringify(firestoreLessons));
-                    renderLessonsList(listContainer, firestoreLessons);
-                } else if (!cachedLessonsJson) {
-                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មិនមានមេរៀនក្នុង Firestore សម្រាប់កម្រិតនេះទេ</div>`;
-                }
-            } catch (e) {
-                console.warn("Firestore lessons fetch error:", e);
-                if (!cachedLessonsJson) {
-                    listContainer.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">មានបញ្ហាក្នុងការទាញយកមេរៀន</div>`;
-                }
-            }
-        }
-
-        function renderLessonsList(container, lessonsArray) {
-            container.innerHTML = "";
-            lessonsArray.forEach((lessonData, i) => {
-                const item = document.createElement("div");
-                item.className = "lesson-card";
-                item.onclick = lessonData.onClick || (() => {
-                    openQuizPractice(lessonData.docPath || "", lessonData.title, lessonData.response, lessonData.url);
-                });
-                item.innerHTML = `
-                    <div class="lesson-card-info">
-                        <div class="lesson-num-badge">${i + 1}</div>
-                        <div class="lesson-card-title">${lessonData.title}</div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right" style="color:#3b82f6;"></i>
-                `;
-                container.appendChild(item);
-            });
-        }
-
-        window.toggleRelatedQuizzesDropdown = function() {
-            const box = document.getElementById("related-dropdown-content");
-            if (box) {
-                box.style.display = (box.style.display === "block") ? "none" : "block";
-            }
-        };
-
-        window.addEventListener('click', (e) => {
-            const wrapper = document.querySelector('.related-dropdown-wrapper');
-            const box = document.getElementById("related-dropdown-content");
-            if (wrapper && box && !wrapper.contains(e.target)) {
-                box.style.display = "none";
-            }
-        });
-
-        // Renders the top chips bar exactly like the native app:
-        //   [ មេរៀន ]  +  pinned related_quizzes from Firestore
-        function renderSubQuizChips(mainResponse, mainUrl, relatedDocs) {
-            const dropdownContent = document.getElementById("related-dropdown-content");
-            const relatedSection = document.getElementById("related-section-box");
-            const relatedGrid = document.getElementById("related-grid-box");
-            const iframe = document.getElementById("quiz-iframe-box");
-            const badgeCountEl = document.getElementById("quiz-count-badge");
-
-            if (dropdownContent) dropdownContent.innerHTML = "";
-            if (relatedGrid) relatedGrid.innerHTML = "";
-
-            const loadQuizItem = (chip, itemBtn) => {
-                if (dropdownContent) dropdownContent.querySelectorAll(".related-dropdown-item").forEach(b => b.classList.remove("active"));
-                if (relatedGrid) relatedGrid.querySelectorAll(".related-btn").forEach(b => b.classList.remove("active"));
-                if (itemBtn) itemBtn.classList.add("active");
-
-                if (chip.response) {
-                    renderHtmlToIframe(iframe, chip.response);
-                } else if (chip.url) {
-                    iframe.src = chip.url;
-                } else if (chip.aiPrompt) {
-                    renderHtmlToIframe(iframe, `<h3>📌 ${chip.title}</h3><div style='padding:20px; font-family:sans-serif;'><b>AI Prompt:</b> ${chip.aiPrompt}</div>`);
-                } else {
-                    renderHtmlToIframe(iframe, `<h3>📌 ${chip.title}</h3><div style='padding:20px; font-family:sans-serif;'>គ្មានទិន្នន័យបន្ថែម</div>`);
-                }
-                if (dropdownContent) dropdownContent.style.display = "none";
-            };
-
-            // 1. Main lesson item
-            const mainItemBtn = document.createElement("button");
-            mainItemBtn.className = "related-dropdown-item active";
-            mainItemBtn.innerHTML = `<i class="fa-solid fa-book-open"></i> <span>📖 មេរៀនដើម (Main Lesson)</span>`;
-            mainItemBtn.onclick = () => loadQuizItem({ title: "មេរៀន", response: mainResponse, url: mainUrl }, mainItemBtn);
-            if (dropdownContent) dropdownContent.appendChild(mainItemBtn);
-
-            // 2. All related_quizzes from Firestore
-            const list = (relatedDocs || []).filter(q => q.response || q.url || q.aiPrompt).map(q => ({
-                title: q.title || q.name || "វិញ្ញាសាពាក់ព័ន្ធ",
-                response: q.response || "",
-                url: q.url || "",
-                aiPrompt: q.aiPrompt || ""
-            }));
-
-            // Sort related quizzes alphabetically/sequentially by name (title)
-            list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-
-            list.forEach(q => {
-                const itemBtn = document.createElement("button");
-                itemBtn.className = "related-dropdown-item";
-                itemBtn.innerHTML = `<i class="fa-solid fa-thumbtack" style="color:#fb8500;"></i> <span>${q.title}</span>`;
-                itemBtn.onclick = () => loadQuizItem(q, itemBtn);
-
-                if (dropdownContent) dropdownContent.appendChild(itemBtn);
-
-                if (relatedGrid) {
-                    const relBtn = document.createElement("button");
-                    relBtn.className = "related-btn";
-                    relBtn.textContent = q.title;
-                    relBtn.onclick = () => loadQuizItem(q, relBtn);
-                    relatedGrid.appendChild(relBtn);
-                }
-            });
-
-            // Show bottom related box only when there are related quizzes
-            if (relatedSection) {
-                relatedSection.style.display = list.length > 0 ? "block" : "none";
-            }
-
-            // Update quiz count badge dynamically to reflect actual related quizzes count
-            if (badgeCountEl) {
-                badgeCountEl.textContent = list.length;
-                badgeCountEl.style.display = list.length > 0 ? "inline-block" : "none";
-            }
-        }
-
-        let currentQuizUnsubscribe = null;
-
-        async function openQuizPractice(docPath, lessonTitle, response, url) {
             switchSubView('view-quiz');
 
-            if (typeof currentQuizUnsubscribe === 'function') {
-                currentQuizUnsubscribe();
-                currentQuizUnsubscribe = null;
-            }
-
             const iframe = document.getElementById("quiz-iframe-box");
 
-            if (response) {
-                renderHtmlToIframe(iframe, response);
-            } else if (url) {
-                iframe.src = url;
-            }
-
-            // Immediately render main lesson chip so top bar is never empty
-            renderSubQuizChips(response, url, []);
-
-            // Robust resolver for docPath if empty
-            let targetDocPath = docPath;
-            if (!targetDocPath && lessonTitle) {
-                try {
-                    const lessonsSnap = await getDocs(collectionGroup(db, "lessons"));
-                    lessonsSnap.forEach(d => {
-                        const data = d.data();
-                        const t = data.title || data.name || data.lessonTitle || "";
-                        if (t.trim() === lessonTitle.trim()) {
-                            targetDocPath = d.ref.path;
-                        }
-                    });
-                } catch (e) {}
-            }
-
-            // If still no targetDocPath, fetch all related_quizzes globally as a failsafe
-            if (!targetDocPath) {
-                try {
-                    const groupSnap = await getDocs(collectionGroup(db, "related_quizzes"));
-                    const relatedDocs = [];
-                    groupSnap.forEach(d => {
-                        const rData = d.data();
-                        relatedDocs.push({
-                            id: d.id,
-                            title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
-                            response: rData.response || rData.html || rData.content || "",
-                            url: rData.url || rData.link || "",
-                            aiPrompt: rData.aiPrompt || ""
-                        });
-                    });
-                    renderSubQuizChips(response, url, relatedDocs);
-                } catch (e) {}
-                return;
             }
 
             try {
-                const pathSegments = targetDocPath.split("/").filter(Boolean);
-                const lessonRef = doc(db, ...pathSegments);
 
-                // 1. Immediate fetch using getDocs for instant loading
-                try {
-                    const snap = await getDocs(collection(lessonRef, "related_quizzes"));
-                    const relatedDocs = [];
-                    snap.forEach(d => {
-                        const rData = d.data();
-                        if (rData.response || rData.url || rData.aiPrompt) {
-                            relatedDocs.push({
-                                id: d.id,
-                                title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
-                                response: rData.response || rData.html || rData.content || "",
-                                url: rData.url || rData.link || "",
-                                aiPrompt: rData.aiPrompt || ""
-                            });
-                        }
-                    });
 
-                    // Fallback to collectionGroup if direct subcollection is empty
-                    if (relatedDocs.length === 0) {
-                        const groupSnap = await getDocs(collectionGroup(db, "related_quizzes"));
-                        groupSnap.forEach(d => {
-                            const parentPath = d.ref.parent.parent ? d.ref.parent.parent.path : "";
-                            if (parentPath === targetDocPath) {
-                                const rData = d.data();
-                                if (rData.response || rData.url || rData.aiPrompt) {
-                                    relatedDocs.push({
-                                        id: d.id,
-                                        title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
-                                        response: rData.response || rData.html || rData.content || "",
-                                        url: rData.url || rData.link || "",
-                                        aiPrompt: rData.aiPrompt || ""
-                                    });
-                                }
+
                             }
-                        });
-                    }
-
-                    renderSubQuizChips(response, url, relatedDocs);
-                } catch (e) {}
-
-                // 2. Real-time synchronization using onSnapshot for live updates
-                currentQuizUnsubscribe = onSnapshot(collection(lessonRef, "related_quizzes"), (snapshot) => {
-                    const relatedDocs = [];
-                    snapshot.forEach(d => {
-                        const rData = d.data();
-                        if (rData.response || rData.url || rData.aiPrompt) {
-                            relatedDocs.push({
-                                id: d.id,
-                                title: rData.title || rData.name || d.id || "វិញ្ញាសាពាក់ព័ន្ធ",
-                                response: rData.response || rData.html || rData.content || "",
-                                url: rData.url || rData.link || "",
-                                aiPrompt: rData.aiPrompt || ""
-                            });
-                        }
                     });
-                    console.log(`[related_quizzes realtime] targetDocPath=${targetDocPath} count=${relatedDocs.length}`);
-                    if (relatedDocs.length > 0) {
-                        renderSubQuizChips(response, url, relatedDocs);
-                    }
-                }, (error) => {
-                    console.warn("[related_quizzes realtime error]:", error);
-                });
-            } catch (e) {
-                console.warn("[related_quizzes setup error]:", e);
-            }
-        }
-
-        /* --- FEATURE: MOUSE WHEEL + DRAG HORIZONTAL SCROLL (for any horizontal container) --- */
-        function enableHorizontalMouseScroll(container) {
-            if (!container || container.dataset.mouseScrollEnabled === "true") return;
-            container.dataset.mouseScrollEnabled = "true";
-
-            // 1. Mouse Wheel => Horizontal Scroll
-            container.addEventListener("wheel", (e) => {
-                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                    e.preventDefault();
-                    container.scrollLeft += e.deltaY;
                 }
-            }, { passive: false });
-
-            // 2. Mouse Drag => Horizontal Scroll
-            let isDown = false;
-            let startX = 0;
-            let startScrollLeft = 0;
-
-            container.addEventListener('mousedown', (e) => {
-                isDown = true;
-                startX = e.pageX - container.getBoundingClientRect().left;
-                startScrollLeft = container.scrollLeft;
-                container.style.cursor = 'grabbing';
-                e.preventDefault();
-            });
-            container.addEventListener('mouseleave', () => {
-                isDown = false;
-                container.style.cursor = 'grab';
-            });
-            container.addEventListener('mouseup', () => {
-                isDown = false;
-                container.style.cursor = 'grab';
-            });
-            container.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - container.getBoundingClientRect().left;
-                const walk = (x - startX) * 1.5;
-                container.scrollLeft = startScrollLeft - walk;
-            });
+            } catch (e) {
+            }
         }
 
         /* --- FEATURE 3: 📖 FIREBASE STORAGE 100% BOOK & PAGE READER --- */
@@ -2067,110 +1188,6 @@
             });
         }
 
-        /* --- FAST HTML E-BOOK VIEWER ENGINE (DOMParser + Caching + Font Scaling) --- */
-        const EBOOK_STORAGE_KEY = 'html-ebook-viewer-v1';
-        let ebookState = JSON.parse(localStorage.getItem(EBOOK_STORAGE_KEY) || '{"fs":19,"dark":false,"y":0}');
-
-        function applyEbookState() {
-            const htmlBox = document.getElementById("html-ebook-content");
-            if (htmlBox) {
-                htmlBox.style.setProperty('--fs', ebookState.fs + 'px');
-                htmlBox.classList.toggle('dark', ebookState.dark);
-            }
-            localStorage.setItem(EBOOK_STORAGE_KEY, JSON.stringify(ebookState));
-        }
-
-        window.adjustEbookFontSize = function(delta) {
-            ebookState.fs = Math.min(32, Math.max(12, (ebookState.fs || 19) + delta));
-            applyEbookState();
-        };
-
-        window.toggleEbookReaderTheme = function() {
-            ebookState.dark = !ebookState.dark;
-            applyEbookState();
-        };
-
-        window.handleHtmlEbookUpload = async function(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-
-            try {
-                const text = await file.text();
-                renderHtmlEbookText(text, file.name);
-            } catch (err) {
-                alert("មិនអាចអានឯកសារ HTML បានទេ៖ " + err.message);
-            }
-        };
-
-        window.renderHtmlEbookText = function(htmlText, titleName = "HTML E-Book") {
-            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-            doc.querySelectorAll('script').forEach((s) => s.remove());
-
-            const htmlBox = document.getElementById("html-ebook-content");
-            const pageImg = document.getElementById("reader-page-img");
-            const pageSpinner = document.getElementById("reader-spinner");
-            const imgControls = document.getElementById("reader-img-controls");
-
-            if (pageImg) pageImg.style.display = "none";
-            if (pageSpinner) pageSpinner.style.display = "none";
-            if (imgControls) imgControls.style.display = "none";
-
-            if (htmlBox) {
-                htmlBox.style.display = "block";
-                htmlBox.innerHTML = doc.body ? doc.body.innerHTML : htmlText;
-                switchSubView('view-book-reader');
-                document.getElementById("reader-book-title-display").textContent = "📖 " + titleName;
-
-                applyEbookState();
-                setTimeout(() => {
-                    if (ebookState.y) {
-                        htmlBox.scrollTop = ebookState.y;
-                    }
-                }, 50);
-            }
-        };
-
-        // Debounced Scroll Position Storage for HTML Reader
-        let ebookScrollTimer = null;
-        document.addEventListener('DOMContentLoaded', () => {
-            const htmlBox = document.getElementById("html-ebook-content");
-            if (htmlBox) {
-                htmlBox.addEventListener('scroll', () => {
-                    clearTimeout(ebookScrollTimer);
-                    ebookScrollTimer = setTimeout(() => {
-                        ebookState.y = htmlBox.scrollTop;
-                        localStorage.setItem(EBOOK_STORAGE_KEY, JSON.stringify(ebookState));
-                    }, 150);
-                });
-            }
-        });
-
-        // High-Speed Preloading & Language Folder Resolution Engine
-        const resolvedLangFolderMap = {}; // Caches working language folder per book/language
-        const preloadedImageCache = {};   // In-memory Image objects for instant 0ms page flips
-
-        function getPageImageUrl(folder, langFolder, pageNum) {
-            const path = `shared_translations/${folder}/${langFolder}/page (${pageNum}).jpg`;
-            const encoded = encodeURIComponent(path);
-            return `https://firebasestorage.googleapis.com/v0/b/myapplicationquiz2.firebasestorage.app/o/${encoded}?alt=media`;
-        }
-
-        function preloadUpcomingPages(folder, langFolder, currentPage, maxPages) {
-            // Aggressively preload next 5 pages and previous 2 pages into browser memory cache
-            const pagesToPreload = [currentPage + 1, currentPage + 2, currentPage + 3, currentPage + 4, currentPage + 5, currentPage - 1, currentPage - 2];
-            pagesToPreload.forEach(p => {
-                if (p >= 1 && p <= maxPages) {
-                    const cacheKey = `${folder}_${langFolder}_${p}`;
-                    if (!preloadedImageCache[cacheKey]) {
-                        const img = new Image();
-                        img.src = getPageImageUrl(folder, langFolder, p);
-                        preloadedImageCache[cacheKey] = img;
-                    }
-                }
-            });
-        }
-
-        // 100% Ultra-Fast Firebase Storage Reader with Instant Preloading & Direct Page Jump
         window.openFirebaseBookReader = function(bookObj) {
             window.currentBookFolder = bookObj.folder;
             window.currentBookTitle = bookObj.title;
@@ -2181,91 +1198,21 @@
             const langSelect = document.getElementById("reader-lang-select");
             if (langSelect) langSelect.value = "ko-KR";
 
-            const slider = document.getElementById("reader-page-slider");
-            if (slider) {
-                slider.max = window.currentBookMaxPages;
-                slider.value = 1;
-            }
-
-            const input = document.getElementById("reader-page-input");
-            if (input) {
-                input.max = window.currentBookMaxPages;
-                input.value = 1;
-            }
-
             switchSubView('view-book-reader');
             document.getElementById("reader-book-title-display").textContent = "📖 " + window.currentBookTitle;
             loadBookPageFromFirebase();
         };
 
-        let lastFlipDir = 'next';
-
-        function triggerPageFlipAnimation(dir = 'next') {
-            const pageImg = document.getElementById("reader-page-img");
-            if (!pageImg) return;
-            pageImg.classList.remove("page-flip-next", "page-flip-prev");
-            void pageImg.offsetWidth; // Force DOM reflow to re-trigger CSS animation
-            pageImg.classList.add(dir === 'prev' ? "page-flip-prev" : "page-flip-next");
-        }
-
-        window.loadBookPageFromFirebase = function(flipDir = lastFlipDir) {
-            lastFlipDir = flipDir;
             const pageImg = document.getElementById("reader-page-img");
             const pageSpinner = document.getElementById("reader-spinner");
             const pageIndicator = document.getElementById("reader-page-indicator");
-            const pageInput = document.getElementById("reader-page-input");
-            const slider = document.getElementById("reader-page-slider");
             const prevBtn = document.getElementById("reader-prev-btn");
             const nextBtn = document.getElementById("reader-next-btn");
-            const htmlBox = document.getElementById("html-ebook-content");
-            const imgControls = document.getElementById("reader-img-controls");
 
-            if (htmlBox) htmlBox.style.display = "none";
-            if (imgControls) imgControls.style.display = "flex";
 
             prevBtn.disabled = (window.currentBookPage <= 1);
             nextBtn.disabled = (window.currentBookPage >= window.currentBookMaxPages);
 
-            if (pageIndicator) pageIndicator.textContent = `/ ${window.currentBookMaxPages}`;
-            if (pageInput) pageInput.value = window.currentBookPage;
-            if (slider) slider.value = window.currentBookPage;
-
-            // Check if language folder is already resolved for this book
-            const cacheFolderKey = `${window.currentBookFolder}_${window.currentBookLang}`;
-            const knownLangFolder = resolvedLangFolderMap[cacheFolderKey];
-
-            if (knownLangFolder) {
-                const pageUrl = getPageImageUrl(window.currentBookFolder, knownLangFolder, window.currentBookPage);
-                const cacheKey = `${window.currentBookFolder}_${knownLangFolder}_${window.currentBookPage}`;
-                const cachedImgObj = preloadedImageCache[cacheKey];
-
-                if (cachedImgObj && cachedImgObj.complete && cachedImgObj.naturalWidth > 0) {
-                    pageSpinner.style.display = "none";
-                    pageImg.src = pageUrl;
-                    pageImg.style.opacity = "1";
-                    pageImg.style.display = "block";
-                    triggerPageFlipAnimation(flipDir);
-                } else {
-                    pageSpinner.style.display = "block";
-                    pageImg.style.opacity = "0.7";
-                    pageImg.style.display = "block";
-                    pageImg.src = pageUrl;
-                    pageImg.onload = () => {
-                        pageSpinner.style.display = "none";
-                        pageImg.style.opacity = "1";
-                        pageImg.style.display = "block";
-                        triggerPageFlipAnimation(flipDir);
-                    };
-                }
-
-                // Immediately preload surrounding pages for 0ms future turns
-                preloadUpcomingPages(window.currentBookFolder, knownLangFolder, window.currentBookPage, window.currentBookMaxPages);
-                return;
-            }
-
-            // Fallback: resolution needed for candidate language folders
-            pageSpinner.style.display = "block";
-            pageImg.style.display = "none";
 
             possibleLangsForCurrentSession = getPossibleLangFolders(window.currentBookLang);
             currentLangIndex = 0;
@@ -2280,25 +1227,15 @@
             if (currentLangIndex >= possibleLangsForCurrentSession.length) {
                 pageSpinner.style.display = "none";
                 pageImg.style.display = "block";
-                triggerPageFlipAnimation(lastFlipDir);
                 return;
             }
 
             const langFolder = possibleLangsForCurrentSession[currentLangIndex];
-            const pageUrl = getPageImageUrl(window.currentBookFolder, langFolder, window.currentBookPage);
 
             pageImg.src = pageUrl;
             pageImg.onload = () => {
-                // Save working language folder for instant 0ms loads
-                const cacheFolderKey = `${window.currentBookFolder}_${window.currentBookLang}`;
-                resolvedLangFolderMap[cacheFolderKey] = langFolder;
-
                 pageSpinner.style.display = "none";
                 pageImg.style.display = "block";
-                triggerPageFlipAnimation(lastFlipDir);
-
-                // Preload surrounding pages for instant 0ms page turns
-                preloadUpcomingPages(window.currentBookFolder, langFolder, window.currentBookPage, window.currentBookMaxPages);
             };
             pageImg.onerror = () => {
                 currentLangIndex++;
@@ -2306,26 +1243,15 @@
             };
         }
 
-        window.jumpToBookPage = function(pageNum) {
-            const target = Math.max(1, Math.min(window.currentBookMaxPages, parseInt(pageNum) || 1));
-            if (target !== window.currentBookPage) {
-                const flipDir = target > window.currentBookPage ? 'next' : 'prev';
-                window.currentBookPage = target;
-                loadBookPageFromFirebase(flipDir);
-            }
-        };
-
         window.prevBookPage = function() {
             if (window.currentBookPage > 1) {
                 window.currentBookPage--;
-                loadBookPageFromFirebase('prev');
             }
         };
 
         window.nextBookPage = function() {
             if (window.currentBookPage < window.currentBookMaxPages) {
                 window.currentBookPage++;
-                loadBookPageFromFirebase('next');
             }
         };
 
@@ -2333,103 +1259,6 @@
             window.currentBookLang = langCode;
             loadBookPageFromFirebase();
         };
-
-        // Keyboard Shortcuts (Left/Right Arrow Keys) for E-Book Reader
-        document.addEventListener('keydown', (e) => {
-            const readerView = document.getElementById("view-book-reader");
-            if (readerView && readerView.style.display !== "none") {
-                if (e.key === "ArrowLeft") {
-                    prevBookPage();
-                } else if (e.key === "ArrowRight") {
-                    nextBookPage();
-                }
-            }
-        });
-
-        // Interactive Mouse Hold Drag & Touch 3D Page Peel Effect
-        document.addEventListener('DOMContentLoaded', () => {
-            const wrapper = document.getElementById("reader-wrapper");
-            const pageImg = document.getElementById("reader-page-img");
-            if (!wrapper || !pageImg) return;
-
-            let isDragging = false;
-            let dragStartX = 0;
-            let currentDragX = 0;
-
-            function startDrag(clientX) {
-                const readerView = document.getElementById("view-book-reader");
-                if (!readerView || readerView.style.display === "none") return;
-                isDragging = true;
-                dragStartX = clientX;
-                currentDragX = clientX;
-                pageImg.style.transition = 'none'; // Instant responsiveness while dragging mouse
-                wrapper.style.cursor = 'grabbing';
-            }
-
-            function moveDrag(clientX) {
-                if (!isDragging) return;
-                currentDragX = clientX;
-                const deltaX = currentDragX - dragStartX;
-                const wrapperWidth = wrapper.clientWidth || 400;
-                const dragRatio = Math.max(-1, Math.min(1, deltaX / wrapperWidth));
-
-                // Dynamic 3D RotateY peeling according to mouse drag position
-                const rotateYDeg = dragRatio * -48; // -48 deg when dragging left, +48 deg when dragging right
-                const translateXPx = dragRatio * 45;
-                const scaleVal = 1 - Math.abs(dragRatio) * 0.08;
-
-                pageImg.style.transform = `rotateY(${rotateYDeg}deg) translateX(${translateXPx}px) scale(${scaleVal})`;
-                pageImg.style.boxShadow = `${-dragRatio * 35}px 15px 45px rgba(0,0,0,0.38)`;
-            }
-
-            function endDrag() {
-                if (!isDragging) return;
-                isDragging = false;
-                wrapper.style.cursor = 'grab';
-
-                const deltaX = currentDragX - dragStartX;
-                pageImg.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease';
-
-                if (deltaX < -65) {
-                    // Dragged left significantly -> Flip to Next Page
-                    nextBookPage();
-                } else if (deltaX > 65) {
-                    // Dragged right significantly -> Flip to Prev Page
-                    prevBookPage();
-                } else {
-                    // Snap back smoothly
-                    pageImg.style.transform = 'rotateY(0deg) translateX(0) scale(1)';
-                    pageImg.style.boxShadow = '-6px 0 20px rgba(0,0,0,0.18), 0 12px 35px rgba(0,0,0,0.28)';
-                }
-            }
-
-            // Prevent native browser image drag-and-drop ghosting
-            wrapper.ondragstart = (e) => e.preventDefault();
-            pageImg.ondragstart = (e) => e.preventDefault();
-
-            // Mouse Hold Drag Events
-            wrapper.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                startDrag(e.clientX);
-            });
-            window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
-            window.addEventListener('mouseup', () => endDrag());
-
-            // Touch Drag Events for Mobile
-            wrapper.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 1) startDrag(e.touches[0].clientX);
-            }, { passive: true });
-            window.addEventListener('touchmove', (e) => {
-                if (isDragging && e.touches.length === 1) moveDrag(e.touches[0].clientX);
-            }, { passive: true });
-            window.addEventListener('touchend', () => endDrag());
-        });
-
-        // Enable horizontal scrolling & swiping for home banner carousel
-        document.addEventListener('DOMContentLoaded', () => {
-            const bannerCarousel = document.getElementById("banner-carousel");
-            if (bannerCarousel) enableHorizontalMouseScroll(bannerCarousel);
-        });
 
         /* --- FEATURE 4: 🤖 DYNAMIC CLOUD & OBFUSCATED DEFAULT DEEPSEEK AI TUTOR --- */
 
@@ -3066,7 +1895,6 @@
 
         function initTheme() {
             const savedTheme = localStorage.getItem("theme") || "dark";
-            document.body.classList.remove("dark-theme", "light-theme", "galaxy-theme", "nebula-theme");
             document.body.classList.add(savedTheme + "-theme");
 
             const toggle = document.getElementById("theme-toggle-btn");
@@ -3077,74 +1905,14 @@
         }
 
         window.toggleAppTheme = function(themeValue) {
-            document.body.classList.remove("dark-theme", "light-theme", "galaxy-theme", "nebula-theme");
             document.body.classList.add(themeValue + "-theme");
             localStorage.setItem("theme", themeValue);
         };
 
         function renderHtmlToIframe(iframe, htmlString) {
-            if (!iframe) return;
-
-            const isDark = document.body.classList.contains("dark-theme");
-            const bgColor = isDark ? "#0f172a" : "#ffffff";
-            const textColor = isDark ? "#f8fafc" : "#0f172a";
-            const cardBg = isDark ? "#1e293b" : "#f8fafc";
-            const borderColor = isDark ? "rgba(255,255,255,0.12)" : "#e2e8f0";
-
-            let rawHtml = (htmlString || "").trim();
-
-            if (!rawHtml) {
-                rawHtml = `<div style='text-align:center; padding:40px; color:${textColor};'><h3>គ្មានទិន្នន័យវិញ្ញាសា</h3></div>`;
-            }
-
-            let fullDoc = "";
-            if (rawHtml.toLowerCase().includes("<html") && rawHtml.toLowerCase().includes("</html>")) {
-                fullDoc = rawHtml;
-            } else {
-                fullDoc = `<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Kantumruy Pro', 'Noto Sans KR', sans-serif;
-            background-color: ${bgColor};
-            color: ${textColor};
-            padding: 20px;
-            line-height: 1.65;
-            font-size: 1rem;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, h4, h5, h6 { margin-bottom: 12px; color: ${textColor}; font-weight: 700; }
-        p { margin-bottom: 12px; }
-        .card, fieldset, .question-box, div {
-            border-color: ${borderColor};
-        }
-        input, select, button, textarea { font-family: inherit; }
-        button { cursor: pointer; }
-    </style>
-</head>
-<body>
-    ${rawHtml}
-</body>
-</html>`;
-            }
-
-            try {
-                if ('srcdoc' in iframe) {
-                    iframe.srcdoc = fullDoc;
-                } else {
-                    const doc = iframe.contentWindow.document;
-                    doc.open();
-                    doc.write(fullDoc);
-                    doc.close();
-                }
-            } catch (e) {
-                iframe.srcdoc = fullDoc;
-            }
+            const doc = iframe.contentWindow.document;
+            doc.open();
+            doc.close();
         }
 
         function setActiveBtn(activeBtn) {
@@ -3153,12 +1921,6 @@
         }
 
         window.switchSubView = function(viewId) {
-            const subviews = ['subview-home', 'view-lessons', 'view-quiz', 'view-book-reader', 'view-community', 'view-private-chat', 'view-friends-list', 'view-notifications'];
-            subviews.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = (id === viewId) ? 'block' : 'none';
-            });
-            localStorage.setItem("active_subview_id", viewId);
             window.scrollTo(0, 0);
         };
     </script>
@@ -3236,42 +1998,9 @@
 
                 <!-- VIEW 1.1: HOME SCREEN -->
                 <div id="subview-home">
-                    <!-- HORIZONTAL BANNER CAROUSEL (SWIPE RIGHT TO LEFT) -->
-                    <div class="banner-carousel-scroll" id="banner-carousel">
-                        <!-- Card 1: គ្រូបណ្តុះ AI -->
-                        <div class="banner-card" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])" style="background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); position: relative; overflow: hidden; border: none; flex-shrink: 0; min-width: 100%; width: 100%; scroll-snap-align: start; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);">
-                            <div class="banner-text">
-                                <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">⚡ មុខងារថ្មី</span>
-                                <h3 style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">គ្រូបណ្តុះ AI</h3>
-                                <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">ស្វែងរល់ចម្លើយរបស់អ្នកទៅកាន់គ្រូ AI</p>
-                            </div>
-                            <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </div>
+                        <div class="banner-text">
                         </div>
-
-                        <!-- Card 2: 구술시험 AI ហាត់និយាយ (AI Speaking Practice) -->
-                        <div class="banner-card" onclick="switchTab('tab-ai', document.querySelectorAll('.nav-item')[1])" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); position: relative; overflow: hidden; border: none; flex-shrink: 0; min-width: 100%; width: 100%; scroll-snap-align: start; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);">
-                            <div class="banner-text">
-                                <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">구술시험 AI ហាត់និយាយ</span>
-                                <h3 style="font-size: 1.15rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">구술시험 AI ហាត់និយាយ</h3>
-                                <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">ហាត់និយាយ និងត្រៀមប្រឡង 구술시험 ជាមួយ AI</p>
-                            </div>
-                            <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
-                                <i class="fa-solid fa-microphone"></i>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: AR SCANNER -->
-                        <div class="banner-card" onclick="switchTab('tab-scan', document.querySelectorAll('.nav-item')[2])" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); position: relative; overflow: hidden; border: none; flex-shrink: 0; min-width: 100%; width: 100%; scroll-snap-align: start; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);">
-                            <div class="banner-text">
-                                <span style="background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; color: #ffffff;">AR SCANNER</span>
-                                <h3 style="font-size: 1.25rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">AR SCANNER</h3>
-                                <p style="font-size: 0.84rem; color: rgba(255,255,255,0.9); font-weight: 500;">បកប្រែសៀវភៅសិក្សាភាសាតាមកាមេរ៉ា</p>
-                            </div>
-                            <div class="banner-icon" style="font-size: 2.5rem; color: rgba(255,255,255,0.9); position: absolute; right: 20px; top: 50%; transform: translateY(-50%);">
-                                <i class="fa-solid fa-camera"></i>
-                            </div>
+                            <i class="fa-solid fa-camera"></i>
                         </div>
                     </div>
 
@@ -3298,7 +2027,6 @@
                     <div id="work-books-container" class="books-scroll"></div>
 
                     <div style="text-align: center; padding: 20px 0; opacity: 0.6; font-size: 0.78rem;">
-                        ✨ KIIP Premium App & Web • Live Test 2027 🚀
                     </div>
                 </div>
 
@@ -3311,21 +2039,7 @@
                     <div id="lessons-list-container" class="lesson-list"></div>
                 </div>
 
-                <!-- VIEW 1.3: QUIZ PRACTICE SCREEN WITH NATIVE APP TOP BAR & CHIPS -->
                 <div id="view-quiz" style="display: none;">
-                    <div class="page-header-bar quiz-header-bar">
-                        <button class="back-btn" onclick="switchSubView('view-lessons')">
-                            <i class="fa-solid fa-arrow-left"></i> <span style="font-weight:800; font-size:0.95rem; margin-left:4px;">វិញ្ញាសា</span>
-                        </button>
-                        <div style="flex:1;"></div>
-                        <div id="quiz-count-badge" class="quiz-badge-count">0</div>
-                        <button class="icon-btn" id="quiz-fullscreen-btn" onclick="toggleQuizFullScreen()" title="FullScreen"><i class="fa-solid fa-expand"></i></button>
-                        <div class="related-dropdown-wrapper">
-                            <button class="icon-btn" id="related-menu-toggle-btn" onclick="toggleRelatedQuizzesDropdown()" title="វិញ្ញាសាពាក់ព័ន្ធ (Related Quizzes)"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                            <div id="related-dropdown-content" class="related-dropdown-box" style="display: none;">
-                                <!-- Dynamic related quizzes list -->
-                            </div>
-                        </div>
                     </div>
                     <div class="quiz-view-box">
                         <iframe id="quiz-iframe-box" title="Quiz Frame"></iframe>
@@ -3336,16 +2050,10 @@
                     </div>
                 </div>
 
-                <!-- VIEW 1.4: 100% FIREBASE STORAGE & HTML E-BOOK READER VIEW -->
                 <div id="view-book-reader" style="display: none;">
                     <div class="page-header-bar">
                         <button class="back-btn" onclick="switchSubView('subview-home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h3 id="reader-book-title-display" style="font-size:1rem; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">សៀវភៅ E-Book</h3>
-                        <input type="file" id="reader-file-input" accept=".html,.htm,.txt" style="display:none;" onchange="handleHtmlEbookUpload(event)">
-                        <button class="icon-btn" onclick="document.getElementById('reader-file-input').click()" title="បើកឯកសារ .html (Upload HTML)"><i class="fa-solid fa-file-code"></i></button>
-                        <button id="reader-smaller-btn" class="icon-btn" onclick="adjustEbookFontSize(-2)" title="បង្រួមអក្សរ (A-)" style="font-weight:700; font-size:0.85rem;">A-</button>
-                        <button id="reader-larger-btn" class="icon-btn" onclick="adjustEbookFontSize(2)" title="ពង្រីកអក្សរ (A+)" style="font-weight:700; font-size:0.85rem;">A+</button>
-                        <button id="reader-theme-btn" class="icon-btn" onclick="toggleEbookReaderTheme()" title="ប្តូរ Theme Dark/Light"><i class="fa-solid fa-circle-half-stroke"></i></button>
                         <button class="icon-btn" id="book-fullscreen-btn" onclick="toggleBookFullScreen()"><i class="fa-solid fa-expand"></i></button>
                         <select class="lang-select-btn" id="reader-lang-select" onchange="changeBookLang(this.value)">
                             <option value="ko-KR">🇰🇷 កូរ៉េ</option>
@@ -3354,24 +2062,12 @@
                     </div>
 
                     <div class="book-reader-container">
-                        <div class="book-page-image-wrapper" id="reader-wrapper">
                             <div id="reader-spinner" class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> កំពុងទាញយកទំព័រ...</div>
                             <img id="reader-page-img" class="book-page-img" alt="Page view" style="display: none;">
-                            <div id="html-ebook-content" class="html-ebook-reader-box" style="display: none;"></div>
                         </div>
 
-                        <div class="reader-controls-bar" id="reader-img-controls">
-                            <div class="reader-btns-row">
-                                <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
-                                <div class="page-jump-box">
-                                    <input type="number" id="reader-page-input" class="page-num-input" value="1" min="1" max="250" onchange="jumpToBookPage(this.value)" onkeydown="if(event.key==='Enter') jumpToBookPage(this.value)">
-                                    <span id="reader-page-indicator" class="page-indicator">/ 250</span>
-                                </div>
-                                <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
-                            </div>
-                            <div class="reader-slider-row">
-                                <input type="range" id="reader-page-slider" class="page-slider" min="1" max="250" value="1" oninput="jumpToBookPage(this.value)">
-                            </div>
+                            <button id="reader-prev-btn" class="page-nav-btn" onclick="prevBookPage()"><i class="fa-solid fa-chevron-left"></i> ទំព័រមុន</button>
+                            <button id="reader-next-btn" class="page-nav-btn" onclick="nextBookPage()">ទំព័របន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3482,15 +2178,8 @@
                 </div>
             </div>
 
-            <!-- TAB 3: SCAN & LOCAL PDF/HTML E-BOOK READER -->
             <div id="tab-scan" class="page-view">
-                <h2>📷 ស្កេនមេរៀន, PDF & HTML E-Book Reader</h2>
                 <div class="settings-card" style="text-align:center; padding:30px;">
-                    <i class="fa-solid fa-book-open-reader" style="font-size:3.5rem; color:#3b82f6; margin-bottom:15px;"></i>
-                    <h3>Upload ឯកសារ HTML E-Book, PDF ឬ រូបថតមេរៀន</h3>
-                    <p style="opacity:0.8; font-size:0.85rem; margin-top:6px;">បើកឯកសារ HTML / PDF ផ្ទាល់ខ្លួនពីក្នុងទូរស័ព្ទ អានលឿនទាន់ចិត្ត និងប្រើ AI វិភាគមេរៀន</p>
-                    <input type="file" id="local-pdf-input" accept=".html,.htm,application/pdf,image/*" style="display:none;" onchange="handlePdfUpload(event)">
-                    <button class="btn-submit" style="margin-top:20px;" onclick="document.getElementById('local-pdf-input').click()">ជ្រើសរើសឯកសារ HTML / PDF / រូបភាព</button>
                 </div>
                 <div id="pdf-preview-box" style="margin-top:20px;"></div>
             </div>
@@ -3535,8 +2224,6 @@
                         <select id="theme-toggle-btn" class="lang-select-btn" onchange="toggleAppTheme(this.value)">
                             <option value="dark">🌙 Dark Mode</option>
                             <option value="light">☀️ Light Mode</option>
-                            <option value="galaxy">🌌 Galaxy Space</option>
-                            <option value="nebula">✨ Nebula Purple</option>
                         </select>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3581,61 +2268,8 @@
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
-            const targetTab = document.getElementById(tabId);
-            if (targetTab) targetTab.classList.add('active');
             if (el) el.classList.add('active');
-
-            if (tabId === 'tab-home') {
-                switchSubView('subview-home');
-            }
-
             window.scrollTo(0, 0);
-        }
-
-        // Auto-Slide Banner Carousel
-        document.addEventListener('DOMContentLoaded', () => {
-            const carousel = document.getElementById("banner-carousel");
-            if (!carousel) return;
-
-            let scrollIndex = 0;
-            const cards = carousel.querySelectorAll(".banner-card");
-            if (cards.length <= 1) return;
-
-            setInterval(() => {
-                scrollIndex = (scrollIndex + 1) % cards.length;
-                cards[scrollIndex].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-            }, 3500); // Auto slide every 3.5 seconds
-        });
-
-        // PWA High-Performance Cache Service Worker Registration for Instant 0ms Load
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                const swCode = `
-                    const CACHE_NAME = 'kiip-pwa-cache-v1';
-                    self.addEventListener('install', event => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('fetch', event => {
-                        event.respondWith(
-                            caches.match(event.request).then(response => {
-                                return response || fetch(event.request).then(fetchRes => {
-                                    return caches.open(CACHE_NAME).then(cache => {
-                                        if (event.request.url.startsWith('http')) {
-                                            cache.put(event.request, fetchRes.clone());
-                                        }
-                                        return fetchRes;
-                                    });
-                                });
-                            }).catch(() => fetch(event.request))
-                        );
-                    });
-                `;
-                try {
-                    const blob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(blob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                } catch (e) {}
-            });
         }
     </script>
 
